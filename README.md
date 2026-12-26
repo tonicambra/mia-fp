@@ -1,8 +1,8 @@
-# Modelos de Inteligencia Artificial (MIA) — UD3 MLOps
+# Modelos de Inteligencia Artificial (MIA) — UD3 Fundamentos de LLMs y MLOps
 
 Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)**, impartida por Toni Cambra en el CIPFP Mislata. Publicado con GitHub Pages.
 
-## Contenidos — Unidad 3 · MLOps
+## Contenidos — Unidad 3 · Fundamentos de LLMs y MLOps
 
 - [Taller: Inferencia local en CPU con llama.cpp](mia_u3_taller_llama_cpp.html)
 - [Proyecto 1: SmartLLM Router](mia_u3_proyecto_smartllm_router.html)
