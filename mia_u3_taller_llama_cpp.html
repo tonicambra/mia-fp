@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller Práctico: Inferencia Local en CPU con llama.cpp</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter y JetBrains Mono para código -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Transiciones suaves para cambios de vista */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Barra de desplazamiento discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Barra superior móvil -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">
+        λ
+      </div>
+      <div>
+        <span class="block font-semibold text-slate-900 text-sm leading-tight">Taller llama.cpp</span>
+        <span class="block text-[11px] text-slate-500 leading-tight">Modelos de IA · U3 :: Fundamentos de LLMs y MLOps</span>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Overlay móvil -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/30 z-30 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex max-w-7xl mx-auto">
+    <!-- Menú Lateral de Navegación -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <div class="p-6 overflow-y-auto">
+        <!-- Cabecera del menú -->
+        <div class="flex items-start gap-3 mb-8">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm mt-0.5">
+            λ
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-brand-600 mb-0.5">Modelos de IA</span>
+            <h1 class="font-bold text-slate-900 text-base leading-tight">Taller llama.cpp</h1>
+            <p class="text-xs text-slate-500 mt-1 leading-snug">UD3: Fundamentos de LLMs y MLOps</p>
+          </div>
+        </div>
+
+        <!-- Selector rápido de SO global -->
+        <div class="mb-6 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Tu Sistema Operativo</span>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-lg">
+            <button type="button" onclick="setGlobalOS('win')" id="os-btn-win" class="os-toggle py-1.5 px-2 text-xs font-medium rounded-md transition-all bg-white text-slate-900 shadow-sm">
+              Windows
+            </button>
+            <button type="button" onclick="setGlobalOS('unix')" id="os-btn-unix" class="os-toggle py-1.5 px-2 text-xs font-medium rounded-md transition-all text-slate-600 hover:text-slate-900">
+              Linux / macOS
+            </button>
+          </div>
+        </div>
+
+        <!-- Enlaces de navegación por apartados -->
+        <nav class="space-y-1" aria-label="Secciones del taller">
+          <button onclick="navigateTo('intro')" data-page="intro" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-brand-50 text-brand-700">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center font-semibold">0</span>
+              Introducción
+            </span>
+          </button>
+
+          <button onclick="navigateTo('bloque1')" data-page="bloque1" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">1</span>
+              Instalación y Suite
+            </span>
+          </button>
+
+          <button onclick="navigateTo('bloque2')" data-page="bloque2" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">2</span>
+              Lab 1: Cuantización
+            </span>
+          </button>
+
+          <button onclick="navigateTo('bloque3')" data-page="bloque3" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">3</span>
+              Lab 2: CPU y RAM
+            </span>
+          </button>
+
+          <button onclick="navigateTo('bloque4')" data-page="bloque4" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">4</span>
+              Lab 3: Sampling
+            </span>
+          </button>
+
+          <button onclick="navigateTo('bloque5')" data-page="bloque5" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">5</span>
+              API Local (Server)
+            </span>
+          </button>
+
+          <button onclick="navigateTo('chuleta')" data-page="chuleta" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-semibold">#</span>
+              Chuleta de Comandos
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Barra de progreso inferior -->
+      <div class="p-6 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span>Progreso del taller</span>
+          <span id="progress-label" class="font-medium text-slate-700">1 / 7</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 14.28%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 px-6 py-8 sm:px-12 lg:px-16 lg:py-12 max-w-4xl">
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 0: INTRODUCCIÓN                                    -->
+      <!-- ========================================================= -->
+      <section id="page-intro" class="page-section active">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium mb-5">
+          <span>Sesión Práctica · 2h 15min</span>
+          <span>•</span>
+          <span>Ejecución 100% en CPU + RAM</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+          Despliegue e Inferencia Local con <code class="text-brand-600 font-mono text-2xl sm:text-3xl">llama.cpp</code>
+        </h2>
+
+        <p class="text-lg text-slate-600 leading-relaxed mb-8">
+          Aprende a instalar, medir y optimizar modelos grandes de lenguaje (LLM) directamente sobre el procesador y la memoria RAM de tu portátil, sin depender de tarjetas gráficas dedicadas ni servicios en la nube.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mb-10">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Modelo Base</div>
+            <div class="font-semibold text-slate-900">Qwen 2.5 1.5B Instruct</div>
+            <p class="text-xs text-slate-500 mt-1">Ligero (~1.1 GB en Q4_K_M) y rápido en CPU.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Requisitos</div>
+            <div class="font-semibold text-slate-900">Terminal + Python 3</div>
+            <p class="text-xs text-slate-500 mt-1">Compatible con Windows, Linux y macOS.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Modalidad</div>
+            <div class="font-semibold text-slate-900">Laboratorio Guiado</div>
+            <p class="text-xs text-slate-500 mt-1">Sin entrega formal; validación por hitos en clase.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">¿Qué es <code class="font-mono text-lg text-brand-600">llama.cpp</code> y por qué es clave en IA?</h3>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          Históricamente, ejecutar modelos de lenguaje requería servidores con tarjetas gráficas (GPU) de centros de datos y complejos entornos basados en Python y PyTorch con gigabytes de dependencias. <strong><code class="font-mono text-sm">llama.cpp</code></strong>, creado por Georgi Gerganov, cambió este paradigma al reescribir desde cero el motor de inferencia en <strong>C y C++ puro</strong>, sin dependencias externas pesadas.
+        </p>
+
+        <div class="space-y-4 mb-10">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <h4 class="font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              1. Portabilidad extrema y ejecución en CPU
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Está optimizado para aprovechar al máximo las instrucciones vectoriales de los procesadores modernos (como <strong>AVX2</strong> o <strong>AVX-512</strong> en arquitecturas x86 de Intel/AMD, y <strong>NEON</strong> en procesadores ARM como Apple Silicon), permitiendo ejecutar modelos en un portátil convencional sin GPU dedicada.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <h4 class="font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              2. El formato GGUF (GPT-Generated Unified Format)
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Un único fichero <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.gguf</code> empaqueta en su interior tanto los pesos matemáticos de la red neuronal como los metadatos del modelo, el tokenizador y la plantilla de conversación (<em>chat template</em>). Además, permite cargarlo casi instantáneamente mediante mapeo directo en memoria (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">mmap</code>).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <h4 class="font-semibold text-slate-900 mb-1.5 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+              3. Cuantización accesible
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Permite reducir la precisión de los parámetros del modelo (pasando de 16 bits por peso a 8, 4, 3 o incluso 2 bits) para que quepan en la memoria RAM estándar de cualquier equipo manteniendo una calidad de respuesta sorprendentemente alta.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque1')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Comenzar Bloque 1: Instalación
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 1: BLOQUE 1 - INSTALACIÓN Y SUITE                  -->
+      <!-- ========================================================= -->
+      <section id="page-bloque1" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Bloque 1</span>
+          <span>•</span>
+          <span>Duración: 25 min</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Instalación y primer despliegue</h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          En lugar de compilar el proyecto desde el código fuente (lo que requeriría instalar compiladores de C++ y CMake en cada equipo), instalaremos los <strong>binarios oficiales precompilados</strong> mediante gestores de paquetes multiplataforma.
+        </p>
+
+        <!-- 1.1 Requisitos previos -->
+        <h3 class="text-xl font-bold text-slate-900 mb-3">1.1. Requisitos previos y carpeta de trabajo</h3>
+        <p class="text-sm text-slate-600 mb-4">
+          Mostrando instrucciones para <strong class="os-label text-slate-900">Windows (PowerShell)</strong>. Puedes cambiar de sistema en el menú lateral.
+        </p>
+
+        <!-- Vista Windows -->
+        <div class="os-content-win space-y-4 mb-8">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-2">
+            <p><strong>Herramientas necesarias:</strong> <strong>PowerShell</strong> y <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">winget</code> (preinstalado en Windows 11 y Windows 10 reciente). Además, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">curl.exe</code> ya viene incluido.</p>
+            <p class="text-slate-600 text-xs">
+              <strong>Comprobación:</strong> Ejecuta <code class="font-mono">winget --version</code>. Si da error, abre la <strong>Microsoft Store</strong>, busca <em>"Instalador de aplicación"</em> (App Installer) y pulsa Actualizar o Instalar.
+            </p>
+          </div>
+          <div class="code-block relative group">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-sm overflow-x-auto leading-relaxed">mkdir C:\taller-llamacpp\modelos
+cd C:\taller-llamacpp</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <!-- Vista Linux / macOS -->
+        <div class="os-content-unix hidden space-y-4 mb-8">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-2">
+            <p><strong>Herramientas necesarias:</strong> <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">curl</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">git</code> y <strong>Homebrew</strong>.</p>
+            <p class="text-slate-600 text-xs">
+              En Ubuntu/Debian, instala primero los prerrequisitos base si te faltan, y luego Homebrew si <code class="font-mono">brew --version</code> da error:
+            </p>
+          </div>
+          <div class="code-block relative group">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-sm overflow-x-auto leading-relaxed"># 1. Prerrequisitos base en Linux (Ubuntu/Debian)
+sudo apt update && sudo apt install -y build-essential curl git
+
+# 2. Instalar Homebrew (si no está instalado)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 3. Crear carpeta de trabajo
+mkdir -p ~/taller-llamacpp/modelos
+cd ~/taller-llamacpp</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <!-- 1.2 Instalación -->
+        <h3 class="text-xl font-bold text-slate-900 mb-3">1.2. Instalación de <code class="font-mono text-lg text-brand-600">llama.cpp</code></h3>
+
+        <div class="os-content-win space-y-3 mb-8">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-sm overflow-x-auto">winget install llama.cpp</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+          <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200/80 p-3 rounded-xl">
+            <strong>Importante:</strong> Tras finalizar la instalación, <strong>cierra y vuelve a abrir PowerShell</strong> para que reconozca los nuevos comandos en el <code class="font-mono">PATH</code>, y regresa a <code class="font-mono">cd C:\taller-llamacpp</code>.
+          </p>
+        </div>
+
+        <div class="os-content-unix hidden space-y-4 mb-8">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-sm overflow-x-auto">brew install llama.cpp</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+          <details class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 text-sm">
+            <summary class="font-medium text-slate-800 cursor-pointer select-none">Alternativa en Linux sin Homebrew (descarga directa de binario)</summary>
+            <div class="mt-3 code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs overflow-x-auto leading-relaxed">curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest \
+  | grep "browser_download_url.*bin-ubuntu-x64.tar.gz" \
+  | cut -d '"' -f 4 \
+  | xargs curl -L -o llama-bin.tar.gz
+
+mkdir -p ~/.local/bin
+tar -xzf llama-bin.tar.gz -C ~/.local/bin --strip-components=1
+rm llama-bin.tar.gz
+export PATH="$HOME/.local/bin:$PATH"</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 1.3 Anatomía de la suite -->
+        <h3 class="text-xl font-bold text-slate-900 mb-3">1.3. Anatomía de la suite y verificación</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+          Al instalar <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">llama.cpp</code>, obtenemos un conjunto de herramientas especializadas para distintas fases del ciclo de vida de un modelo. Conozcamos los tres ejecutables principales que usaremos hoy:
+        </p>
+
+        <div class="grid gap-3 mb-5">
+          <div class="p-4 rounded-xl border border-slate-200">
+            <div class="font-mono font-semibold text-brand-700 text-sm mb-1">llama-cli (Interfaz de Línea de Comandos)</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Herramienta de interacción directa y pruebas rápidas. Permite cargar un modelo en terminal para mantener una conversación interactiva (detectando automáticamente el modo chat en modelos <em>Instruct</em>), ejecutar un único turno (<code class="font-mono text-xs">-st</code>) o ajustar parámetros de muestreo al vuelo.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200">
+            <div class="font-mono font-semibold text-brand-700 text-sm mb-1">llama-bench (Herramienta de Benchmarking)</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Banco de pruebas sintético diseñado para medir el rendimiento puro del hardware sin el ruido de la interacción humana. Ejecuta cargas estandarizadas (lectura de prompt y generación de tokens) devolviendo métricas objetivas en <strong>tokens por segundo (t/s)</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200">
+            <div class="font-mono font-semibold text-brand-700 text-sm mb-1">llama-server (Servidor HTTP e Interfaz Web)</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Herramienta orientada a producción e integración. Levanta un servidor web ligero que ofrece una <strong>interfaz gráfica web</strong> en el navegador y expone una <strong>API REST compatible con OpenAI</strong> (<code class="font-mono text-xs">/v1/chat/completions</code>).
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-sm overflow-x-auto leading-relaxed">llama-cli --version
+llama-bench --version
+llama-server --version</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <!-- 1.4 Descarga y primera ejecución -->
+        <h3 class="text-xl font-bold text-slate-900 mb-3">1.4. Descarga del modelo base y primera ejecución</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Descargamos <strong>Qwen 2.5 1.5B Instruct</strong> cuantizado en 4 bits (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Q4_K_M</code>, ~1.1 GB) y lanzamos una sesión interactiva. En las versiones actuales, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">llama-cli</code> activa el modo chat automáticamente al detectar un modelo <em>Instruct</em>.
+        </p>
+
+        <div class="os-content-win mb-4">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">curl.exe -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf" -o modelos/qwen2.5-1.5b-q4_k_m.gguf</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <div class="os-content-unix hidden mb-4">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">curl -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf" -o modelos/qwen2.5-1.5b-q4_k_m.gguf</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <div class="code-block relative mb-6">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -sys "Eres un asistente técnico experto en sistemas informáticos. Responde siempre en español de forma concisa."</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <!-- Checkpoint 1 -->
+        <div class="p-5 rounded-2xl bg-brand-50/70 border border-brand-200/70 mb-8">
+          <div class="font-semibold text-brand-900 text-sm mb-1">Checkpoint 1 · Verificación rápida</div>
+          <p class="text-sm text-brand-900/80 leading-relaxed">
+            Escribe un par de preguntas en el prompt interactivo (<code class="font-mono text-xs">&gt;</code>) y pulsa <kbd class="px-1.5 py-0.5 text-xs bg-white rounded border border-brand-200">Ctrl + C</kbd> para salir. En el desglose final de estadísticas, localiza la línea <strong><code class="font-mono text-xs">eval time</code></strong> y anota cuántos <strong>tokens por segundo</strong> genera tu portátil.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('intro')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Anterior
+          </button>
+          <button onclick="navigateTo('bloque2')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Bloque 2: Cuantización
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 2: BLOQUE 2 - LAB 1: CUANTIZACIÓN                  -->
+      <!-- ========================================================= -->
+      <section id="page-bloque2" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Bloque 2 · Laboratorio 1</span>
+          <span>•</span>
+          <span>Duración: 30 min</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">El coste de la cuantización</h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          Los modelos originales se entrenan en 16 bits (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">FP16</code> / <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">BF16</code>), donde cada peso ocupa 2 bytes. La <strong>cuantización</strong> comprime esos pesos a enteros de 8, 4 o 2 bits agrupándolos en bloques con factores de escala. Mediremos qué ganamos (velocidad y ahorro de RAM) y qué perdemos (precisión).
+        </p>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">2.1. Descarga de variantes Q8_0 y Q2_K</h3>
+        <p class="text-sm text-slate-600 mb-4">
+          Descargamos la versión de <strong>8 bits (<code class="font-mono text-xs">Q8_0</code>)</strong>, prácticamente idéntica al modelo original, y la de <strong>2 bits (<code class="font-mono text-xs">Q2_K</code>)</strong>, con compresión extrema:
+        </p>
+
+        <div class="os-content-win mb-8">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">curl.exe -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q8_0.gguf" -o modelos/qwen2.5-1.5b-q8_0.gguf
+
+curl.exe -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q2_k.gguf" -o modelos/qwen2.5-1.5b-q2_k.gguf</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <div class="os-content-unix hidden mb-8">
+          <div class="code-block relative">
+            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">curl -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q8_0.gguf" -o modelos/qwen2.5-1.5b-q8_0.gguf
+
+curl -L "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q2_k.gguf" -o modelos/qwen2.5-1.5b-q2_k.gguf</pre>
+            <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">2.2. Benchmark objetivo con <code class="font-mono text-lg text-brand-600">llama-bench</code></h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">llama-bench</code> separa las dos fases reales de la inferencia, cada una con un cuello de botella de hardware distinto:
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="font-mono font-semibold text-slate-900 text-sm mb-1">pp512 (Prompt Processing)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Lectura de 512 tokens de entrada. Como todo el texto ya es conocido, se procesa en paralelo: limitado por la <strong>potencia de cálculo de tu CPU</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <div class="font-mono font-semibold text-slate-900 text-sm mb-1">tg128 (Token Generation)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Generación de 128 tokens de salida uno a uno. Obliga a leer todo el modelo de RAM en cada palabra: limitado por el <strong>ancho de banda de tu RAM</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-bench -m modelos/qwen2.5-1.5b-q8_0.gguf -m modelos/qwen2.5-1.5b-q4_k_m.gguf -m modelos/qwen2.5-1.5b-q2_k.gguf -p 512 -n 128</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">2.3. Prueba cualitativa de degradación</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Abre tu monitor del sistema (Administrador de Tareas / Monitor de Actividad) para observar la RAM y ejecuta una misma pregunta técnica en modo de turno único (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">-st</code>) comparando <code class="font-mono text-xs">Q8_0</code> frente a <code class="font-mono text-xs">Q2_K</code>:
+        </p>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">llama-cli -m modelos/qwen2.5-1.5b-q8_0.gguf -st -n 200 -p "Explica paso a paso cómo funciona el handshake de 3 vías en TCP/IP y pon un ejemplo."
+
+llama-cli -m modelos/qwen2.5-1.5b-q2_k.gguf -st -n 200 -p "Explica paso a paso cómo funciona el handshake de 3 vías en TCP/IP y pon un ejemplo."</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <!-- Checkpoint 2 -->
+        <div class="p-5 rounded-2xl bg-brand-50/70 border border-brand-200/70 mb-8">
+          <div class="font-semibold text-brand-900 text-sm mb-2">Checkpoint 2 · Preguntas de análisis</div>
+          <ul class="list-disc list-inside text-sm text-brand-900/80 space-y-1.5">
+            <li>Observando la tabla de <code class="font-mono text-xs">llama-bench</code>, ¿por qué <code class="font-mono text-xs">pp512</code> es muchísimo más rápido que <code class="font-mono text-xs">tg128</code>?</li>
+            <li>¿Cuánto mejora la velocidad de generación (<code class="font-mono text-xs">tg128</code>) al pasar de <code class="font-mono text-xs">Q8_0</code> a <code class="font-mono text-xs">Q4_K_M</code>?</li>
+            <li>Al bajar a <code class="font-mono text-xs">Q2_K</code>, ¿compensa el ahorro de memoria o el texto empieza a cometer errores técnicos?</li>
+          </ul>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque1')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Bloque 1
+          </button>
+          <button onclick="navigateTo('bloque3')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Bloque 3: CPU y Memoria
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 3: BLOQUE 3 - LAB 2: HILOS Y MEMORIA               -->
+      <!-- ========================================================= -->
+      <section id="page-bloque3" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Bloque 3 · Laboratorio 2</span>
+          <span>•</span>
+          <span>Duración: 30 min</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Hilos de CPU y Memoria de Contexto</h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          En CPU, asignar demasiados hilos o reservar una ventana de contexto desproporcionada puede degradar el rendimiento a la mitad o agotar la memoria RAM del equipo. Vamos a encontrar la configuración óptima de tu portátil.
+        </p>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">3.1. Experimentando con los hilos de ejecución (<code class="font-mono text-lg text-brand-600">-t</code>)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          Los procesadores modernos combinan núcleos de rendimiento (<em>P-Cores</em>), núcleos de eficiencia (<em>E-Cores</em>) e hilos lógicos (<em>Hyper-Threading/SMT</em>). Si lanzamos demasiados hilos con <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">-t</code>, compiten por el mismo bus de memoria RAM y frenan la inferencia. Ejecuta esta batería de pruebas:
+        </p>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-bench -m modelos/qwen2.5-1.5b-q4_k_m.gguf -t 1,2,4,8,12,16 -p 256 -n 128</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">3.2. Impacto de la ventana de contexto (<code class="font-mono text-lg text-brand-600">-c</code>) y KV Cache</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+          Para recordar el historial de conversación sin recalcularlo en cada turno, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">llama.cpp</code> reserva en RAM la <strong>KV Cache</strong> (<em>Key-Value Cache</em>) al arrancar según el parámetro <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">-c</code>. Observa el consumo de RAM en tu monitor del sistema en estos tres pasos:
+        </p>
+
+        <div class="space-y-4 mb-8">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Paso 1 · Contexto estándar (2048 tokens)</div>
+            <div class="code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st -c 2048 -n 50 -p "Resume en dos líneas qué es la memoria caché."</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Paso 2 · Contexto ampliado (32768 tokens en FP16)</div>
+            <div class="code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st -c 32768 -n 50 -p "Resume en dos líneas qué es la memoria caché."</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Paso 3 · Optimización: Cuantización de KV Cache a 8 bits (-ctk / -ctv)</div>
+            <div class="code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st -c 32768 -ctk q8_0 -ctv q8_0 -n 50 -p "Resume en dos líneas qué es la memoria caché."</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkpoint 3 -->
+        <div class="p-5 rounded-2xl bg-brand-50/70 border border-brand-200/70 mb-8">
+          <div class="font-semibold text-brand-900 text-sm mb-1">Checkpoint 3 · Tu configuración óptima</div>
+          <p class="text-sm text-brand-900/80 leading-relaxed">
+            Anota el número de hilos (<code class="font-mono text-xs">-t</code>) con el que obtuviste mayor velocidad en <code class="font-mono text-xs">tg128</code>. Lo usaremos en el Bloque 5 para configurar nuestro servidor web.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque2')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Bloque 2
+          </button>
+          <button onclick="navigateTo('bloque4')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Bloque 4: Sampling
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 4: BLOQUE 4 - LAB 3: SAMPLING                      -->
+      <!-- ========================================================= -->
+      <section id="page-bloque4" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Bloque 4 · Laboratorio 3</span>
+          <span>•</span>
+          <span>Duración: 20 min</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Parámetros de muestreo (<em>Sampling</em>)</h2>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          Un modelo de lenguaje calcula una distribución de probabilidad sobre más de 150.000 tokens posibles en cada paso. El módulo de <strong>muestreo (<em>sampling</em>)</strong> decide cómo filtrar y escoger el siguiente token según la tarea.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-3 mb-8">
+          <div class="p-4 rounded-xl border border-slate-200">
+            <code class="font-mono text-sm font-semibold text-brand-700">--temp</code>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Escala las probabilidades. <code class="font-mono">0.0</code> es 100% determinista (elige siempre el más probable). Valores altos (<code class="font-mono">&gt; 0.8</code>) aumentan la variedad y creatividad.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200">
+            <code class="font-mono text-sm font-semibold text-brand-700">--top-k</code>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Limita la elección exclusivamente a los <code class="font-mono">K</code> tokens más probables, descartando toda la cola de palabras improbables.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200">
+            <code class="font-mono text-sm font-semibold text-brand-700">--top-p (Nucleus)</code>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Selecciona el grupo mínimo de tokens cuya probabilidad acumulada sume <code class="font-mono">P</code> (ej. <code class="font-mono">0.95</code> = 95%). Se adapta dinámicamente a la seguridad del modelo.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200">
+            <code class="font-mono text-sm font-semibold text-brand-700">--repeat-penalty</code>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Penaliza tokens que ya aparecieron recientemente para evitar que el modelo entre en bucles repetitivos.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">4.1. Determinismo vs. creatividad</h3>
+
+        <div class="space-y-4 mb-8">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Escenario A · Extracción estructurada JSON (Temperatura 0.0)</div>
+            <p class="text-xs text-slate-600 mb-2">Ejecútalo dos veces seguidas y comprueba que produce exactamente la misma salida carácter por carácter:</p>
+            <div class="code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st --temp 0.0 -n 120 -p "Extrae en formato JSON puro (sin bloques markdown) el nombre, puesto y años de experiencia de este texto: 'Me llamo Laura Gómez, trabajo como administradora de sistemas Linux desde hace 6 años.' JSON:"</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Escenario B · Generación creativa (Temperatura 1.3 + Top-P + Top-K)</div>
+            <div class="code-block relative">
+              <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st --temp 1.3 --top-p 0.95 --top-k 60 -n 150 -p "Inventa tres nombres originales y su eslogan para una empresa de ciberseguridad especializada en IA:"</pre>
+              <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">4.2. Reto rápido: Provocar y curar un bucle</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+          Si bajamos <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">--repeat-penalty</code> por debajo de <code class="font-mono text-xs">1.0</code> (por ejemplo a <code class="font-mono text-xs">0.8</code>), premiamos que el modelo repita palabras previas. Compruébalo y luego cúralo subiéndolo a <code class="font-mono text-xs">1.15</code>:
+        </p>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">llama-cli -m modelos/qwen2.5-1.5b-q4_k_m.gguf -st --temp 0.2 --repeat-penalty 0.8 -n 200 -p "Enumera motivos por los que es importante hacer copias de seguridad:"</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque3')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Bloque 3
+          </button>
+          <button onclick="navigateTo('bloque5')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Bloque 5: API Local
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 5: BLOQUE 5 - LLAMA-SERVER Y API PYTHON            -->
+      <!-- ========================================================= -->
+      <section id="page-bloque5" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Bloque 5 · Integración</span>
+          <span>•</span>
+          <span>Duración: 30 min</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">De herramienta de consola a API local</h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          <code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">llama-server</code> transforma nuestro fichero GGUF en un microservicio HTTP compatible con la <strong>API de OpenAI</strong>. Cualquier librería o aplicación diseñada para conectarse a GPT en la nube puede apuntar a <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">http://localhost:8080/v1</code> con privacidad total y coste cero.
+        </p>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">5.1. Levantar el servidor local</h3>
+        <p class="text-sm text-slate-600 mb-3">
+          Sustituye <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">&lt;TUS_HILOS_OPTIMOS&gt;</code> por el valor óptimo que encontraste en el Bloque 3 (por ejemplo <code class="font-mono text-xs">4</code> u <code class="font-mono text-xs">8</code>):
+        </p>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">llama-server -m modelos/qwen2.5-1.5b-q4_k_m.gguf -c 4096 -t &lt;TUS_HILOS_OPTIMOS&gt; --port 8080</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">5.2. Prueba desde la interfaz web integrada</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-8">
+          Sin cerrar la terminal del servidor, abre en tu navegador <a href="http://localhost:8080" target="_blank" rel="noopener" class="text-brand-600 font-mono font-medium underline hover:text-brand-700">http://localhost:8080</a>. Envía una consulta desde la interfaz web embebida y observa en la terminal cómo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">llama-server</code> registra las peticiones <code class="font-mono text-xs">POST /v1/chat/completions</code> y reutiliza la caché de contexto.
+        </p>
+
+        <h3 class="text-xl font-bold text-slate-900 mb-3">5.3. Consumo desde Python (sin dependencias externas)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+          Abre una <strong>segunda terminal</strong> en la carpeta <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">taller-llamacpp</code> y crea el archivo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">cliente_local.py</code> utilizando únicamente la librería estándar de Python:
+        </p>
+
+        <div class="code-block relative mb-4">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">import json
+import urllib.request
+
+URL = "http://localhost:8080/v1/chat/completions"
+
+payload = {
+    "model": "qwen2.5-1.5b",
+    "messages": [
+        {
+            "role": "system",
+            "content": "Eres un auditor de seguridad informática. Analiza comandos y responde de forma breve y técnica."
+        },
+        {
+            "role": "user",
+            "content": "Explica qué riesgo tiene ejecutar: chmod -R 777 /var/www/html"
+        }
+    ],
+    "temperature": 0.2,
+    "max_tokens": 200
+}
+
+req = urllib.request.Request(
+    URL,
+    data=json.dumps(payload).encode("utf-8"),
+    headers={"Content-Type": "application/json"},
+    method="POST"
+)
+
+with urllib.request.urlopen(req) as response:
+    resultado = json.loads(response.read().decode("utf-8"))
+    respuesta_ia = resultado["choices"][0]["message"]["content"]
+    tokens_usados = resultado["usage"]["total_tokens"]
+
+    print("--- RESPUESTA DEL MODELO LOCAL ---")
+    print(respuesta_ia)
+    print(f"\n[Tokens totales procesados: {tokens_usados}]")</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <div class="code-block relative mb-8">
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto">python cliente_local.py</pre>
+          <button onclick="copyCode(this)" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors">Copiar</button>
+        </div>
+
+        <!-- Reto final -->
+        <div class="p-5 rounded-2xl bg-brand-50/70 border border-brand-200/70 mb-8">
+          <div class="font-semibold text-brand-900 text-sm mb-2">5.4. Reto final · Clasificador automático de incidencias</div>
+          <ol class="list-decimal list-inside text-sm text-brand-900/80 space-y-1.5">
+            <li>Modifica el <code class="font-mono text-xs">system</code> prompt de <code class="font-mono text-xs">cliente_local.py</code> para que devuelva <strong>únicamente</strong> una de estas tres etiquetas exactas: <code class="font-mono text-xs">URGENTE</code>, <code class="font-mono text-xs">SOPORTE_TECNICO</code> o <code class="font-mono text-xs">CONSULTA_GENERAL</code>.</li>
+            <li>Ajusta <code class="font-mono text-xs">temperature</code> a <code class="font-mono text-xs">0.0</code> y <code class="font-mono text-xs">max_tokens</code> a <code class="font-mono text-xs">10</code>.</li>
+            <li>Pruébalo con mensajes reales como <em>"El servidor de producción ha caído y nadie puede facturar"</em>.</li>
+          </ol>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque4')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Bloque 4
+          </button>
+          <button onclick="navigateTo('chuleta')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm">
+            Ver Chuleta de Comandos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PÁGINA 6: CHULETA DE COMANDOS                             -->
+      <!-- ========================================================= -->
+      <section id="page-chuleta" class="page-section">
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2">
+          <span>Referencia Rápida</span>
+          <span>•</span>
+          <span>Guía de bolsillo</span>
+        </div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-4">Chuleta de comandos esenciales</h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          Resumen de los ejecutables y flags principales vistos durante el taller para tus futuros proyectos de inferencia local.
+        </p>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl mb-8">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Herramienta / Flag</th>
+                <th class="py-3.5 px-4">Función principal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">llama-cli -m modelo.gguf</td>
+                <td class="py-3.5 px-4 text-slate-600">Inicia un chat interactivo en consola (detecta plantilla <em>Instruct</em> automáticamente).</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">llama-cli -m modelo.gguf -st -p "..."</td>
+                <td class="py-3.5 px-4 text-slate-600">Ejecuta un único turno (<em>single-turn</em>) y devuelve el control a la terminal al terminar.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">llama-bench -m modelo.gguf</td>
+                <td class="py-3.5 px-4 text-slate-600">Mide rendimiento objetivo de lectura de prompt (<code class="font-mono text-xs">pp</code>) y generación de tokens (<code class="font-mono text-xs">tg</code>).</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">llama-server -m modelo.gguf --port 8080</td>
+                <td class="py-3.5 px-4 text-slate-600">Levanta servidor HTTP con interfaz web + API REST compatible con OpenAI.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">-t N</td>
+                <td class="py-3.5 px-4 text-slate-600">Número de hilos de CPU utilizados durante la inferencia.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">-c N</td>
+                <td class="py-3.5 px-4 text-slate-600">Tamaño máximo de la ventana de contexto en tokens (impacta directamente en la RAM).</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">-ctk q8_0 -ctv q8_0</td>
+                <td class="py-3.5 px-4 text-slate-600">Cuantiza la <em>KV Cache</em> a 8 bits para ahorrar memoria RAM en contextos largos.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-4 font-mono text-xs text-brand-700 font-medium whitespace-nowrap">--temp X</td>
+                <td class="py-3.5 px-4 text-slate-600">Controla la aleatoriedad del muestreo (<code class="font-mono text-xs">0.0</code> = determinista, <code class="font-mono text-xs">&gt; 0.8</code> = creativo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('bloque5')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Bloque 5
+          </button>
+          <button onclick="navigateTo('intro')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-medium text-sm hover:bg-slate-800 transition-colors">
+            Volver al inicio
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Orden de las páginas para calcular progreso
+    const PAGES = ['intro', 'bloque1', 'bloque2', 'bloque3', 'bloque4', 'bloque5', 'chuleta'];
+
+    /**
+     * Cambia la página activa, actualiza el menú y la barra de progreso
+     */
+    function navigateTo(pageId) {
+      if (!PAGES.includes(pageId)) pageId = 'intro';
+
+      // Ocultar todas las secciones y mostrar la elegida
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Actualizar estado activo en enlaces del menú
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isCurrent = link.dataset.page === pageId;
+        const badge = link.querySelector('span span:first-child');
+        if (isCurrent) {
+          link.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+          link.classList.add('bg-brand-50', 'text-brand-700');
+          if (badge) {
+            badge.classList.remove('bg-slate-100', 'text-slate-600');
+            badge.classList.add('bg-brand-600', 'text-white');
+          }
+        } else {
+          link.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+          link.classList.remove('bg-brand-50', 'text-brand-700');
+          if (badge) {
+            badge.classList.add('bg-slate-100', 'text-slate-600');
+            badge.classList.remove('bg-brand-600', 'text-white');
+          }
+        }
+      });
+
+      // Actualizar barra de progreso
+      const index = PAGES.indexOf(pageId);
+      const pct = ((index + 1) / PAGES.length) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `${index + 1} / ${PAGES.length}`;
+
+      // Cerrar menú móvil si está abierto y hacer scroll arriba
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Cambia globalmente las instrucciones entre Windows y Linux/macOS
+     */
+    function setGlobalOS(os) {
+      const winBtn = document.getElementById('os-btn-win');
+      const unixBtn = document.getElementById('os-btn-unix');
+
+      if (os === 'win') {
+        winBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        winBtn.classList.remove('text-slate-600');
+        unixBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        unixBtn.classList.add('text-slate-600');
+
+        document.querySelectorAll('.os-content-win').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.os-content-unix').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.os-label').forEach(el => el.textContent = 'Windows (PowerShell)');
+      } else {
+        unixBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        unixBtn.classList.remove('text-slate-600');
+        winBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        winBtn.classList.add('text-slate-600');
+
+        document.querySelectorAll('.os-content-unix').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.os-content-win').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.os-label').forEach(el => el.textContent = 'Linux / macOS (Terminal)');
+      }
+    }
+
+    /**
+     * Copia el contenido del bloque <pre> al portapapeles usando execCommand
+     */
+    function copyCode(button) {
+      const pre = button.parentElement.querySelector('pre');
+      if (!pre) return;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = pre.innerText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        const originalText = button.textContent;
+        button.textContent = '¡Copiado!';
+        button.classList.add('bg-emerald-600', 'text-white');
+        button.classList.remove('bg-slate-800', 'text-slate-300');
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('bg-emerald-600', 'text-white');
+          button.classList.add('bg-slate-800', 'text-slate-300');
+        }, 1600);
+      } catch (err) {
+        button.textContent = 'Error';
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Gestión del menú responsive en móvil
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobile-overlay');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+
+    function openMobileMenu() {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+
+    function closeMobileMenu() {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    }
+
+    menuBtn.addEventListener('click', openMobileMenu);
+    overlay.addEventListener('click', closeMobileMenu);
+  </script>
+</body>
+</html>

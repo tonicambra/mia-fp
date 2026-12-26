@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto 1: SmartLLM Router — Enrutador Híbrido Inteligente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Classroom Projector Mode */
+    body.classroom-mode {
+      font-size: 1.125rem;
+    }
+    body.classroom-mode p,
+    body.classroom-mode li {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+    /* Interactive Architecture Nodes */
+    .arch-node {
+      transition: all 0.25s ease;
+    }
+    .arch-node:hover {
+      transform: translateY(-2px);
+    }
+    .node-active-indigo {
+      border-color: #4f46e5 !important;
+      background-color: #eef2ff !important;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+    }
+    .node-active-sky {
+      border-color: #0284c7 !important;
+      background-color: #f0f9ff !important;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+    }
+    .node-active-emerald {
+      border-color: #059669 !important;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.16);
+    }
+    .node-active-amber {
+      border-color: #d97706 !important;
+      background-color: #fffbeb !important;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+    }
+    .node-error-rose {
+      border-color: #e11d48 !important;
+      background-color: #fff1f2 !important;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Course Badge -->
+        <button type="button" onclick="navigateTo('objetivos')" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs group-hover:bg-indigo-700 transition">
+            AI
+          </span>
+          <div class="leading-tight">
+            <span class="block text-xs font-bold uppercase tracking-wider text-indigo-600">Bloque 2 · Proyecto 1</span>
+            <span class="block text-sm sm:text-base font-extrabold text-slate-900">SmartLLM Router</span>
+          </div>
+        </button>
+
+        <!-- Desktop Page Tabs (6 separate views) -->
+        <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80">
+          <button type="button" onclick="navigateTo('objetivos')" id="nav-objetivos" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs border border-slate-200/80 transition">
+            1. Hoja de ruta y objetivos
+          </button>
+          <button type="button" onclick="navigateTo('arquitectura')" id="nav-arquitectura" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+            2. Arquitectura
+          </button>
+          <button type="button" onclick="navigateTo('sesion1')" id="nav-sesion1" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+            3. Sesión 1 (2 h)
+          </button>
+          <button type="button" onclick="navigateTo('sesion2')" id="nav-sesion2" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+            4. Sesión 2 (2,5 h)
+          </button>
+          <button type="button" onclick="navigateTo('sesion3')" id="nav-sesion3" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+            5. Sesión 3 (2 h)
+          </button>
+          <button type="button" onclick="navigateTo('evaluacion')" id="nav-evaluacion" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition">
+            6. Evaluación
+          </button>
+        </nav>
+
+        <!-- Right Controls: Progress + Modo Aula -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="progress-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            0 / 7 fases
+          </span>
+          <button type="button" onclick="toggleClassroomMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 border border-slate-200 text-xs font-bold transition" title="Ampliar tipografía para proyección en aula">
+            <span>🖥️</span>
+            <span>Modo Aula</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Horizontal Scroll Tabs -->
+      <nav aria-label="Navegación móvil" class="flex xl:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5">
+        <button type="button" onclick="navigateTo('objetivos')" id="mob-objetivos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+          1. Hoja de ruta y objetivos
+        </button>
+        <button type="button" onclick="navigateTo('arquitectura')" id="mob-arquitectura" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">
+          2. Arquitectura
+        </button>
+        <button type="button" onclick="navigateTo('sesion1')" id="mob-sesion1" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">
+          3. Sesión 1 (2 h)
+        </button>
+        <button type="button" onclick="navigateTo('sesion2')" id="mob-sesion2" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">
+          4. Sesión 2 (2,5 h)
+        </button>
+        <button type="button" onclick="navigateTo('sesion3')" id="mob-sesion3" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">
+          5. Sesión 3 (2 h)
+        </button>
+        <button type="button" onclick="navigateTo('evaluacion')" id="mob-evaluacion" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">
+          6. Evaluación
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOJA DE RUTA SECUENCIAL Y OBJETIVOS                           -->
+    <!-- ===================================================================== -->
+    <section id="page-objetivos" class="view-section active space-y-6">
+      <!-- Compact Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/80 border border-indigo-100 p-5 sm:p-7 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold tracking-wide">
+            Curso de Especialización en IA (FP)
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200 text-xs font-semibold">
+              Bloque 2: Fundamentos de los LLMs
+            </span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+              Duración taller: 6,5 horas (3 sesiones)
+            </span>
+          </div>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          Proyecto 1: <span class="text-indigo-600">SmartLLM Router</span>
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-700 max-w-4xl leading-relaxed">
+          Construcción de un sistema de enrutamiento dinámico e híbrido de prompts orquestado en <strong>n8n</strong> entre modelos locales en intranet (<strong>vLLM</strong>) y modelos cloud (<strong>OpenRouter</strong>), con contabilidad de costes (<strong>FinOps</strong>), tolerancia a fallos y auditoría ambiental (<strong>Green AI</strong>).
+        </p>
+      </div>
+
+      <!-- PROTAGONIST SECTION: Hoja de Ruta Secuencial Horizontal de las 3 Sesiones -->
+      <div class="rounded-3xl bg-gradient-to-b from-slate-50/90 to-white border-2 border-indigo-100 p-5 sm:p-7 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block">Itinerario práctico del taller · 6,5 horas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Hoja de ruta secuencial por sesiones</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Mini Horizontal Sequence Indicator -->
+            <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">
+              <span class="text-sky-700">1. MVP Local</span>
+              <span class="text-slate-400">→</span>
+              <span class="text-indigo-700">2. Cloud &amp; FinOps</span>
+              <span class="text-slate-400">→</span>
+              <span class="text-emerald-700">3. Green AI</span>
+              <span class="text-slate-400">→</span>
+              <span class="text-slate-600">Prueba U2</span>
+            </div>
+            <button type="button" onclick="navigateTo('arquitectura')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold shadow-2xs transition">
+              <span>🗺️ Ver arquitectura</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sequential Horizontal Rows (Left-to-Right Reading Flow) -->
+        <div class="space-y-3.5">
+
+          <!-- Row 1: Sesión 1 -->
+          <div class="rounded-2xl bg-white border-2 border-sky-200 hover:border-sky-400 p-4 sm:p-5 shadow-2xs transition flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+            <!-- Left: Step & Duration -->
+            <div class="lg:w-60 shrink-0 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-2xs">
+                01
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Sesión 1</span>
+                  <span class="text-[11px] font-bold text-sky-900 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-lg">⏱ 2 h</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mt-1">
+                  MVP local y clasificación
+                </h3>
+              </div>
+            </div>
+
+            <!-- Center: Summary + Horizontal Phase Pills -->
+            <div class="flex-1 lg:border-x lg:border-slate-100 lg:px-5 space-y-2.5">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Construir el webhook de entrada en <strong>n8n</strong>, programar el clasificador determinista y conectar los servidores locales <strong>vLLM</strong> a coste cero.
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="jumpToPhase('sesion1', 'fase-1')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-sky-700 font-bold">F1</span>
+                  <span>Webhook POST</span>
+                  <span class="text-sky-600">→</span>
+                </button>
+                <button type="button" onclick="jumpToPhase('sesion1', 'fase-2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-sky-700 font-bold">F2</span>
+                  <span>Clasificador Python/JS</span>
+                  <span class="text-sky-600">→</span>
+                </button>
+                <button type="button" onclick="jumpToPhase('sesion1', 'fase-3')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/90 hover:border-sky-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-sky-700 font-bold">F3</span>
+                  <span>Inferencia vLLM local</span>
+                  <span class="text-sky-600">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Aules Deliverable + Action -->
+            <div class="lg:w-52 shrink-0 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+              <div class="text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2">
+                <span>🛑 Reflexión 1</span>
+                <span class="font-extrabold">Aules 1/3</span>
+              </div>
+              <button type="button" onclick="navigateTo('sesion1')" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-2xs transition text-center whitespace-nowrap">
+                Ir a Sesión 1 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Sesión 2 -->
+          <div class="rounded-2xl bg-white border-2 border-indigo-200 hover:border-indigo-400 p-4 sm:p-5 shadow-2xs transition flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+            <!-- Left: Step & Duration -->
+            <div class="lg:w-60 shrink-0 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-2xs">
+                02
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Sesión 2</span>
+                  <span class="text-[11px] font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg">⏱ 2,5 h</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mt-1">
+                  Cloud, FinOps y resiliencia
+                </h3>
+              </div>
+            </div>
+
+            <!-- Center: Summary + Horizontal Phase Pills -->
+            <div class="flex-1 lg:border-x lg:border-slate-100 lg:px-5 space-y-2.5">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Integrar la rama cloud con <strong>OpenRouter</strong>, calcular costes reales frente a teóricos (FinOps) y activar el <em>fallback</em> ante caídas locales.
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="jumpToPhase('sesion2', 'fase-4')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-indigo-700 font-bold">F4</span>
+                  <span>Rama OpenRouter</span>
+                  <span class="text-indigo-600">→</span>
+                </button>
+                <button type="button" onclick="jumpToPhase('sesion2', 'fase-5')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-indigo-700 font-bold">F5</span>
+                  <span>Contabilidad FinOps</span>
+                  <span class="text-indigo-600">→</span>
+                </button>
+                <button type="button" onclick="jumpToPhase('sesion2', 'fase-6')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/90 hover:border-indigo-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-indigo-700 font-bold">F6</span>
+                  <span>Fallback activo</span>
+                  <span class="text-indigo-600">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Aules Deliverable + Action -->
+            <div class="lg:w-52 shrink-0 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+              <div class="text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2">
+                <span>🛑 Reflexión 2</span>
+                <span class="font-extrabold">Aules 2/3</span>
+              </div>
+              <button type="button" onclick="navigateTo('sesion2')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-2xs transition text-center whitespace-nowrap">
+                Ir a Sesión 2 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 3: Sesión 3 -->
+          <div class="rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-400 p-4 sm:p-5 shadow-2xs transition flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+            <!-- Left: Step & Duration -->
+            <div class="lg:w-60 shrink-0 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-2xs">
+                03
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Sesión 3</span>
+                  <span class="text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">⏱ 2 h</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mt-1">
+                  Persistencia y auditoría Green AI
+                </h3>
+              </div>
+            </div>
+
+            <!-- Center: Summary + Horizontal Phase Pills -->
+            <div class="flex-1 lg:border-x lg:border-slate-100 lg:px-5 space-y-2.5">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Persistir las 10 métricas de auditoría en <strong>Google Sheets / CSV</strong> y evaluar la huella de carbono en <strong>ML CO2 Impact</strong>.
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="jumpToPhase('sesion3', 'fase-7')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-300 text-xs font-semibold text-slate-700 transition">
+                  <span class="text-emerald-700 font-bold">F7</span>
+                  <span>Histórico (10 campos)</span>
+                  <span class="text-emerald-600">→</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs font-semibold text-emerald-900">
+                  🌱 Auditoría CO2 y factura eléctrica
+                </span>
+                <button type="button" onclick="navigateTo('evaluacion')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200/80 text-xs font-semibold text-indigo-900 transition">
+                  <span>🎓 Cierre: Prueba U2 →</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Aules Deliverable + Action -->
+            <div class="lg:w-52 shrink-0 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+              <div class="text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2">
+                <span>🛑 Reflexión 3</span>
+                <span class="font-extrabold">Aules 3/3</span>
+              </div>
+              <button type="button" onclick="navigateTo('sesion3')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition text-center whitespace-nowrap">
+                Ir a Sesión 3 →
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Compact Summary Strip: Objetivo del proyecto + Requisitos previos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Objetivo resumido -->
+        <div class="lg:col-span-8 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Objetivo del proyecto (síntesis)</h2>
+            <span class="text-[11px] font-semibold text-slate-500">Orquestación híbrida en <strong>n8n</strong></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-indigo-700">1. Webhook:</strong> Recibir peticiones JSON (<code class="font-mono text-[11px]">user_id</code>, <code class="font-mono text-[11px]">query</code>).
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-indigo-700">2. Clasificador:</strong> Evaluar complejidad en Python/JS (&lt; 1 ms).
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-sky-700">3. APIs híbridas:</strong> Conectar <strong>vLLM local</strong> y <strong>OpenRouter</strong>.
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-emerald-700">4. FinOps:</strong> Calcular coste real, teórico y ahorro.
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-amber-700">5. Resiliencia:</strong> <em>Fallback</em> automático ante fallos locales.
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong class="text-indigo-700">6. Histórico:</strong> Persistir métricas en <strong>Sheets / CSV</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Requisitos previos resumidos -->
+        <div class="lg:col-span-4 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Requisitos previos</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs text-slate-700">
+            <div class="px-3 py-2 rounded-xl bg-indigo-50/60 border border-indigo-100 font-medium">
+              • Instancia activa de <strong>n8n</strong> (Docker, cloud o centro)
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-sky-50/60 border border-sky-100 font-medium">
+              • <strong>Servidores vLLM</strong> activos en la intranet del instituto
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-50/60 border border-emerald-100 font-medium">
+              • Cuenta y API Key en proveedor cloud (<strong>OpenRouter</strong>)
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-100 font-medium">
+              • <strong>Google Sheets</strong> (Drive) o escritura <strong>CSV local</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 1 Bottom Navigation -->
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="navigateTo('arquitectura')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Siguiente: Arquitectura general del sistema</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: ARQUITECTURA GENERAL DEL SISTEMA (DIAGRAMA INTERACTIVO)       -->
+    <!-- ===================================================================== -->
+    <section id="page-arquitectura" class="view-section space-y-6">
+      <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block">Diseño del pipeline en n8n</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Arquitectura general del sistema</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              El flujo de datos estructurado en n8n seguirá el siguiente esquema lógico. Pulsa los botones de simulación para visualizar cada ruta o haz clic en cualquier nodo para ir a su fase.
+            </p>
+          </div>
+          <!-- Simulation Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="simulateFlow('local')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-2xs transition">
+              ▶ Ruta Local (vLLM)
+            </button>
+            <button type="button" onclick="simulateFlow('cloud')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition">
+              ▶ Ruta Cloud (OpenRouter)
+            </button>
+            <button type="button" onclick="simulateFlow('fallback')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-2xs transition">
+              ⚡ Simular Fallo + Fallback
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Simulation Status Banner -->
+        <div id="sim-status" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Selecciona una simulación arriba para recorrer el pipeline paso a paso, o pulsa un nodo para saltar a su configuración.</span>
+        </div>
+
+        <!-- Interactive Pipeline Diagram -->
+        <div class="rounded-3xl bg-gradient-to-b from-slate-50/90 to-white border border-slate-200 p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">Pipeline de Procesamiento de Datos Inteligente</span>
+          </div>
+
+          <div class="max-w-3xl mx-auto flex flex-col items-center space-y-4">
+            <!-- Node 1: Webhook -->
+            <button type="button" id="node-webhook" onclick="jumpToPhase('sesion1', 'fase-1')" class="arch-node w-full sm:w-96 p-4 rounded-2xl bg-white border-2 border-indigo-200 shadow-2xs flex items-center gap-3.5 text-left">
+              <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-lg shrink-0">🔗</div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Fase 1 · Entrada</span>
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base block whitespace-nowrap">[ Webhook de entrada ]</span>
+                <span class="text-xs text-slate-500 block">POST JSON: user_id, query</span>
+              </div>
+            </button>
+
+            <div class="text-slate-400 font-bold text-lg leading-none">↓</div>
+
+            <!-- Node 2: Clasificador -->
+            <button type="button" id="node-clasificador" onclick="jumpToPhase('sesion1', 'fase-2')" class="arch-node w-full sm:w-96 p-4 rounded-2xl bg-white border-2 border-indigo-200 shadow-2xs flex items-center gap-3.5 text-left">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-lg shrink-0">🐍</div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Fase 2 · MLOps Determinista</span>
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base block whitespace-nowrap">[ Código Python: clasificador ]</span>
+                <span class="text-xs text-slate-500 block">Evalúa complejidad → is_complex</span>
+              </div>
+            </button>
+
+            <!-- Branch Labels -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <!-- Left Branch: OpenRouter -->
+              <div class="flex flex-col items-center space-y-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-xs font-bold">
+                  is_complex == True
+                </span>
+                <div class="text-emerald-500 font-bold">↓</div>
+                <button type="button" id="node-cloud" onclick="jumpToPhase('sesion2', 'fase-4')" class="arch-node w-full p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-2xs flex items-center gap-3.5 text-left">
+                  <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg shrink-0">☁️</div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Fase 4 · Cloud API</span>
+                    <span class="font-extrabold text-slate-900 text-sm sm:text-base">[ HTTP: OpenRouter ]</span>
+                    <span class="text-xs text-slate-500 block">Modelo avanzado en la nube</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Right Branch: vLLM local -->
+              <div class="flex flex-col items-center space-y-2">
+                <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-mono text-xs font-bold">
+                  is_complex == False
+                </span>
+                <div class="text-sky-500 font-bold">↓</div>
+                <button type="button" id="node-local" onclick="jumpToPhase('sesion1', 'fase-3')" class="arch-node w-full p-4 rounded-2xl bg-white border-2 border-sky-200 shadow-2xs flex items-center gap-3.5 text-left relative">
+                  <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-bold">Local Network</span>
+                  <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-lg shrink-0">🖥️</div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 block">Fase 3 · Intranet Instituto</span>
+                    <span class="font-extrabold text-slate-900 text-sm sm:text-base">[ HTTP: vLLM local ]</span>
+                    <span class="text-xs text-slate-500 block">ia3060 / ia5090 / ial40s</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Fallback Notice -->
+            <button type="button" id="node-fallback" onclick="jumpToPhase('sesion2', 'fase-6')" class="arch-node w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-50 border border-dashed border-amber-400 text-xs font-semibold text-amber-900 flex items-center justify-center gap-2">
+              <span>⚡</span>
+              <span>(En caso de fallo en vLLM local) → <strong>Fallback conmutación</strong> hacia OpenRouter (Fase 6)</span>
+            </button>
+
+            <div class="text-slate-400 font-bold text-lg leading-none">↓</div>
+
+            <!-- Node 4: FinOps -->
+            <button type="button" id="node-finops" onclick="jumpToPhase('sesion2', 'fase-5')" class="arch-node w-full sm:w-96 p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-2xs flex items-center gap-3.5 text-left">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-lg shrink-0">📊</div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Fase 5 · Financial Operations</span>
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base block whitespace-nowrap">[ Código Python / JS: FinOps ]</span>
+                <span class="text-xs text-slate-500 block">Coste real, teórico y ahorro</span>
+              </div>
+            </button>
+
+            <div class="text-slate-400 font-bold text-lg leading-none">↓</div>
+
+            <!-- Node 5: Storage -->
+            <button type="button" id="node-storage" onclick="jumpToPhase('sesion3', 'fase-7')" class="arch-node w-full sm:w-96 p-4 rounded-2xl bg-white border-2 border-indigo-200 shadow-2xs flex items-center gap-3.5 text-left">
+              <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-lg shrink-0">📑</div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Fase 7 · Auditoría</span>
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base block whitespace-nowrap">[ Google Sheets / CSV ]</span>
+                <span class="text-xs text-slate-500 block">10 métricas persistidas</span>
+              </div>
+            </button>
+
+            <div class="text-slate-400 font-bold text-lg leading-none">↓</div>
+
+            <!-- Node 6: Green AI Energy Audit -->
+            <button type="button" id="node-greenai" onclick="jumpToPhase('sesion3', 'parada-reflexion-3')" class="arch-node w-full sm:w-96 p-4 rounded-2xl bg-white border-2 border-emerald-200 shadow-2xs flex items-center gap-3.5 text-left">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-lg shrink-0">🌱</div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Sesión 3 · Sostenibilidad Green AI</span>
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base block whitespace-nowrap">[ Auditoría de gasto energético ]</span>
+                <span class="text-xs text-slate-500 block">ML CO2 Impact y factura eléctrica (€/kWh)</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2 Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('objetivos')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-bold transition">
+          <span>←</span>
+          <span>Anterior: Hoja de ruta y objetivos</span>
+        </button>
+        <button type="button" onclick="navigateTo('sesion1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Siguiente: Sesión 1 (MVP Local · 2 h)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: SESIÓN 1 (2 HORAS) · FASES 1, 2, 3 + PARADA DE REFLEXIÓN 1    -->
+    <!-- ===================================================================== -->
+    <section id="page-sesion1" class="view-section space-y-6">
+      <!-- Session 1 Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-sky-50 via-white to-indigo-50 border border-sky-200 p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold uppercase tracking-wider">Sesión 1 · Duración: 2 horas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">MVP local y clasificación funcional</h2>
+          </div>
+          <span class="text-xs font-bold text-sky-900 bg-white border border-sky-200 px-3 py-1.5 rounded-xl">Fases 1 a 3 + Entrega 1</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          En esta primera sesión de desarrollo rápido, has de programar la función de enrutamiento de peticiones de entrada para decidir el camino eficiente de procesamiento, lo cual supone conectar directamente la API del LLM local de la intranet para obtener lo que se denomina un <strong>Producto Mínimo Viable (MVP)</strong> funcional y operativo en local.
+        </p>
+      </div>
+
+      <!-- FASE 1 -->
+      <article id="fase-1" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs">FASE 1</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Configuración del webhook y estructura JSON de entrada</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="1" onchange="togglePhaseDone(1, this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="p-3.5 rounded-2xl bg-indigo-50/60 border-l-4 border-indigo-500 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          En esta fase crearás el punto de entrada HTTP del sistema en n8n y validarás la recepción de peticiones JSON externas antes de programar la lógica de decisión.
+        </p>
+
+        <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+          <li>Crea un nuevo flujo de trabajo (<em>workflow</em>) en blanco en <strong>n8n</strong>.</li>
+          <li>Añade un nodo de tipo <strong>Webhook</strong> que escuche peticiones de tipo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">HTTP POST</code>.</li>
+          <li>Configura el webhook para aceptar un payload JSON con las claves: <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">user_id</code> y <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">query</code>.</li>
+          <li>
+            Utiliza el comando <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">cURL</code> disponible en Linux (en Windows deberás instalarlo) para hacer una primera prueba de conectividad al endpoint recién creado. Ayúdate de la IA para componer el cURL si lo necesitas.
+            <span class="block mt-1 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <strong>Justificación:</strong> Cabe confirmar que el webhook recibe el payload antes de procesarlo, ya que evita errores de diagnóstico en pasos posteriores.
+            </span>
+          </li>
+        </ol>
+
+        <!-- Copyable Sample Payload -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-600">Payload JSON de prueba</span>
+            <button type="button" onclick="copyTextToClipboard('{\n  &quot;user_id&quot;: &quot;alumno_01&quot;,\n  &quot;query&quot;: &quot;Resume qué es un modelo de lenguaje en dos frases.&quot;\n}', 'Payload JSON copiado')" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+              Copiar JSON
+            </button>
+          </div>
+          <pre class="font-mono text-xs text-slate-800 overflow-x-auto">{
+  "user_id": "alumno_01",
+  "query": "Resume qué es un modelo de lenguaje en dos frases."
+}</pre>
+        </div>
+      </article>
+
+      <!-- FASE 2 -->
+      <article id="fase-2" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs">FASE 2</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Programación del clasificador inteligente en Python</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="2" onchange="togglePhaseDone(2, this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="p-3.5 rounded-2xl bg-indigo-50/60 border-l-4 border-indigo-500 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          En esta fase implementarás un filtro determinista previo que sanea el texto de entrada y decide sin gastar tokens ni VRAM qué consultas pueden resolverse en local y cuáles requieren escalar a la nube.
+        </p>
+
+        <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+          <li>Conecta la salida del Webhook a un nodo de tipo <strong>Code (Código)</strong> y selecciona el lenguaje: <strong>Python</strong> o <strong>Javascript</strong>.</li>
+          <li>
+            Escribe un script (ayúdate de la IA, si lo necesitas) que analice el campo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">query</code>. Debes de antemano pensar y definir <strong>tres criterios lógicos propios</strong> que te permitan evaluar la complejidad de la consulta y decidir la ruta adecuada de forma previa a la codificación del script. No hay una fórmula única, así que reflexiona sobre qué hace que una consulta sea "difícil".
+            <div class="mt-2 space-y-2">
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950">
+                <strong>Pista de implementación:</strong> Piensa en cómo el volumen de texto influye en el contexto, qué tipo de vocabulario técnico podría requerir un modelo con mayor razonamiento lógico o qué sucedería si la aplicación recibe un texto vacío o corrupto por accidente. Define reglas deterministas.
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs text-indigo-950">
+                <strong>Justificación teórica (MLOps):</strong> Resolver esta clasificación temprana mediante código determinista reduce a cero el consumo de VRAM, el gasto en tokens y añade menos de 1 milisegundo de latencia en comparación con delegar esta decisión a un LLM.
+              </div>
+            </div>
+          </li>
+          <li>El script debe devolver el JSON original añadiendo el texto limpio en <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">query_sanitizada</code>, un nuevo campo booleano <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">is_complex</code> (<code class="font-mono text-xs">True</code> o <code class="font-mono text-xs">False</code>) y un campo explicativo <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">reason</code> detallando la decisión tomada.</li>
+          <li>Añade un nodo condicional de tipo <strong>Switch</strong> o <strong>IF</strong> en n8n que evalúe el campo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">is_complex</code>.</li>
+          <li>
+            Dispara el flujo con diferentes payloads desde la terminal para verificar el enrutamiento.
+            <span class="block mt-1 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <strong>Justificación:</strong> El uso de diferentes payloads permite verificar si la lógica de clasificación redirige correctamente el tráfico hacia la rama local o la nube (revisa el historial de ejecuciones en n8n).
+            </span>
+          </li>
+        </ol>
+      </article>
+
+      <!-- FASE 3 -->
+      <article id="fase-3" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs">FASE 3</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Conexión de la rama local (servidor local vLLM)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="3" onchange="togglePhaseDone(3, this.checked)" class="rounded text-sky-600 focus:ring-sky-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="p-3.5 rounded-2xl bg-sky-50/70 border-l-4 border-sky-500 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          En esta fase conectarás la rama de baja complejidad con uno de los servidores de inferencia vLLM alojados en la intranet del instituto para completar un MVP funcional a coste cero.
+        </p>
+
+        <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+          <li>En la rama correspondiente a <code class="font-mono text-xs bg-sky-50 text-sky-800 px-1.5 py-0.5 rounded border border-sky-200">is_complex == False</code>, añade un nodo de tipo <strong>HTTP Request</strong>.</li>
+          <li>
+            Configúralo para enviar una petición de tipo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">POST</code> a uno de los servidores locales de IA de la intranet del instituto. Estas son las opciones a tu alcance:
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
+              <!-- Servidor A -->
+              <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-sky-900">Servidor A (RTX 3060)</span>
+                  <button type="button" onclick="copyTextToClipboard('http://ia3060.cip.fpmislata.com/v1/chat/completions', 'URL Servidor A copiada')" class="text-[11px] font-semibold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200">Copiar URL</button>
+                </div>
+                <p class="font-mono text-[11px] text-slate-700 break-all">http://ia3060.cip.fpmislata.com/v1/chat/completions</p>
+                <p class="text-xs text-slate-700">Modelo: <code class="font-mono font-bold text-slate-900">Qwen/Qwen3.5-9B</code></p>
+              </div>
+              <!-- Servidor B -->
+              <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-sky-900">Servidor B (RTX 5090)</span>
+                  <button type="button" onclick="copyTextToClipboard('http://ia5090.cip.fpmislata.com/v1/chat/completions', 'URL Servidor B copiada')" class="text-[11px] font-semibold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200">Copiar URL</button>
+                </div>
+                <p class="font-mono text-[11px] text-slate-700 break-all">http://ia5090.cip.fpmislata.com/v1/chat/completions</p>
+                <p class="text-xs text-slate-700">Modelo: <code class="font-mono font-bold text-slate-900">google/gemma-4-26B-A4B-it</code></p>
+              </div>
+              <!-- Servidor C -->
+              <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-sky-900">Servidor C (NVIDIA L40S)</span>
+                  <button type="button" onclick="copyTextToClipboard('http://ial40s.cip.fpmislata.com/v1/chat/completions', 'URL Servidor C copiada')" class="text-[11px] font-semibold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200">Copiar URL</button>
+                </div>
+                <p class="font-mono text-[11px] text-slate-700 break-all">http://ial40s.cip.fpmislata.com/v1/chat/completions</p>
+                <p class="text-xs text-slate-700">Modelo: <code class="font-mono font-bold text-slate-900">Qwen/Qwen3.8-27B-FP8</code></p>
+              </div>
+            </div>
+          </li>
+          <li>
+            Los parámetros que debes incluir en el cuerpo de la petición deben seguir el formato oficial de la API de OpenAI:
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 my-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-600">Body JSON · Estándar OpenAI (vLLM)</span>
+                <button type="button" onclick="copyTextToClipboard('{\n  &quot;model&quot;: &quot;nombre_modelo&quot;,\n  &quot;messages&quot;: [\n    {\n      &quot;role&quot;: &quot;user&quot;,\n      &quot;content&quot;: &quot;={{ $json.query_sanitizada }}&quot;\n    }\n  ],\n  &quot;stream&quot;: false\n}', 'Body JSON local copiado')" class="text-xs font-semibold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                  Copiar Body JSON
+                </button>
+              </div>
+              <pre class="font-mono text-xs text-slate-800 overflow-x-auto">{
+  "model": "nombre_modelo",
+  "messages": [
+    {
+      "role": "user",
+      "content": "={{ $json.query_sanitizada }}"
+    }
+  ],
+  "stream": false
+}</pre>
+            </div>
+          </li>
+          <li>Envía una consulta de prueba simple al Webhook inicial y verifica que el flujo viaja por la rama local y el servidor de <strong>vLLM</strong> devuelve una respuesta estructurada.</li>
+        </ol>
+      </article>
+
+      <!-- Parada de reflexión 1 -->
+      <aside class="rounded-3xl bg-gradient-to-br from-rose-50/80 via-white to-amber-50/60 border-2 border-rose-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rose-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center text-lg shrink-0" aria-hidden="true">🛑</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 block">Checkpoint · Entrega 1 de 3 para Aules</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Parada de reflexión 1: La lógica del clasificador y el coste local</h3>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">Sesión 1</span>
+        </div>
+
+        <!-- Student Identification (Synced across all 3 sessions) -->
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="student-name-1" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Nombre y apellidos del alumno/a
+            </label>
+            <input id="student-name-1" type="text" placeholder="Ej. Laura García Martínez" oninput="syncStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right shrink-0">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Autoguardado activo
+            </span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base font-medium text-slate-800">
+          Antes de continuar, responde individualmente a estas preguntas y descarga el fichero de texto para subirlo a la tarea correspondiente en <strong>Aules</strong>:
+        </p>
+
+        <ol class="space-y-4">
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-rose-100 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div>
+              <strong class="text-slate-900">1. Eficiencia del pipeline:</strong> ¿Por qué es mucho más eficiente usar un script rápido de Python local para clasificar la complejidad del texto en lugar de realizar una llamada previa a un LLM ultra-ligero para que decida qué ruta tomar? Razona la respuesta basándote en latencia de red, coste de computación y consumo de memoria de la GPU local.
+            </div>
+            <div>
+              <label for="ref-1-1" class="sr-only">Respuesta a la pregunta 1 de la Sesión 1</label>
+              <textarea id="ref-1-1" rows="4" placeholder="Escribe aquí tu respuesta razonada sobre latencia, coste y VRAM..." oninput="saveReflection('ref-1-1', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-1-1" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-rose-100 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div>
+              <strong class="text-slate-900">2. Seguridad frente a datos corruptos:</strong> Si un usuario envía un prompt vacío, sin la propiedad <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">query</code> o simplemente presiona la tecla espacio diez veces en el formulario, ¿cómo reaccionará un script de Python básico autogenerado por una IA sin controles? ¿Por qué es fundamental la sanitización en la fase previa del pipeline?
+            </div>
+            <div>
+              <label for="ref-1-2" class="sr-only">Respuesta a la pregunta 2 de la Sesión 1</label>
+              <textarea id="ref-1-2" rows="4" placeholder="Escribe aquí tu análisis sobre entradas vacías, errores de ejecución y sanitización..." oninput="saveReflection('ref-1-2', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-1-2" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Non-blocking validation notice -->
+        <div id="warn-session-1" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3"></div>
+
+        <!-- Aules Download Bar -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-rose-100">
+          <span class="text-xs text-slate-600">
+            Archivo generado: <code class="font-mono bg-white px-2 py-0.5 rounded border border-slate-200">Entrega_Sesion1_SmartLLM.txt</code>
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyReflectionTxt(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold shadow-2xs transition">
+              Copiar texto
+            </button>
+            <button type="button" onclick="downloadReflectionTxt(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Descargar entrega Sesión 1 para Aules (.txt)</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Page 3 Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('arquitectura')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-bold transition">
+          <span>←</span>
+          <span>Anterior: Arquitectura</span>
+        </button>
+        <button type="button" onclick="navigateTo('sesion2')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Siguiente: Sesión 2 (FinOps y Fallos · 2,5 h)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: SESIÓN 2 (2,5 HORAS) · FASES 4, 5, 6 + PARADA DE REFLEXIÓN 2  -->
+    <!-- ===================================================================== -->
+    <section id="page-sesion2" class="view-section space-y-6">
+      <!-- Session 2 Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-50 via-white to-amber-50/70 border border-indigo-200 p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold uppercase tracking-wider">Sesión 2 · Duración: 2,5 horas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Escalado a la nube, analítica de costes y resiliencia activa</h2>
+          </div>
+          <span class="text-xs font-bold text-indigo-900 bg-white border border-indigo-200 px-3 py-1.5 rounded-xl">Fases 4 a 6 + Entrega 2</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          En esta segunda sesión integraremos el proveedor externo en la nube para consultas complejas, realizaremos los cálculos contables unificados de los servicios (FinOps) y desplegaremos mecanismos de redundancia activa ante caídas de red en los servidores locales.
+        </p>
+      </div>
+
+      <!-- FASE 4 -->
+      <article id="fase-4" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs">FASE 4</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Conexión de la rama cloud (OpenRouter)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="4" onchange="togglePhaseDone(4, this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="p-3.5 rounded-2xl bg-emerald-50/70 border-l-4 border-emerald-500 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          En esta fase conectarás la rama de alta complejidad con un proveedor externo en la nube (OpenRouter), gestionando de forma segura las credenciales de autenticación en n8n.
+        </p>
+
+        <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+          <li>En la rama correspondiente a <code class="font-mono text-xs bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded border border-emerald-200">is_complex == True</code> del nodo condicional, añade un nodo de tipo <strong>HTTP Request</strong>.</li>
+          <li>Configúralo para enviar una petición <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">POST</code> a la dirección de inferencia de <strong>OpenRouter</strong> en la nube (averigua qué URL hay que utilizar en este caso: <code class="font-mono text-xs text-slate-600">https://openrouter.ai/api/v1/chat/completions</code>).</li>
+          <li>
+            Configura las cabeceras (<em>headers</em>) de red requeridas para la autenticación de forma segura.
+            <div class="my-2 p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs text-indigo-950">
+              <strong>Buenas prácticas de MLOps:</strong> En lugar de escribir tu API key de OpenRouter como texto plano dentro del nodo, configúrala utilizando el sistema nativo de variables de entorno de n8n o su gestor de credenciales.
+            </div>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm mt-1">
+              <li><code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">Authorization</code> con el valor <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">Bearer clave_api_segura</code></li>
+              <li><code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">Content-Type</code> con el valor <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">application/json</code></li>
+            </ul>
+          </li>
+          <li>
+            El cuerpo de la petición debe seguir el esquema estándar de OpenAI:
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 my-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-600">Body JSON · Estándar OpenAI (OpenRouter)</span>
+                <button type="button" onclick="copyTextToClipboard('{\n  &quot;model&quot;: &quot;openai/gpt-4o-mini&quot;,\n  &quot;messages&quot;: [\n    {\n      &quot;role&quot;: &quot;user&quot;,\n      &quot;content&quot;: &quot;={{ $json.query_sanitizada }}&quot;\n    }\n  ]\n}', 'Body JSON cloud copiado')" class="text-xs font-semibold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                  Copiar Body JSON
+                </button>
+              </div>
+              <pre class="font-mono text-xs text-slate-800 overflow-x-auto">{
+  "model": "openai/gpt-4o-mini",
+  "messages": [
+    {
+      "role": "user",
+      "content": "={{ $json.query_sanitizada }}"
+    }
+  ]
+}</pre>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <!-- FASE 5 -->
+      <article id="fase-5" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs">FASE 5</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Análisis contable de costes (FinOps)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="5" onchange="togglePhaseDone(5, this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          El reto técnico clave que debes resolver se relaciona con la identificación del proveedor y la extracción de métricas de uso: tanto el servidor local (basado en <strong>vLLM</strong>) como el proveedor externo (si es <strong>OpenRouter</strong>) implementan el estándar de la API de OpenAI, por lo que ambos devuelven los tokens consumidos con exactamente la misma estructura JSON.
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          En esta fase debes procesar estas respuestas —identificando qué servicio ha respondido mediante el campo <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">model</code> o una etiqueta previa— para calcular el coste exacto de cada transacción. El tratamiento de las respuestas puedes realizarlo mediante un script JavaScript (ayúdate de la IA en su diseño) que sea capaz de procesarlas.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+          <div class="p-4 rounded-2xl bg-sky-50/50 border border-sky-200">
+            <strong class="text-sky-900 block mb-1">Estructura de respuesta de vLLM (estándar OpenAI)</strong>
+            Entrega los tokens consumidos dentro de un objeto secundario llamado <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-sky-200">usage</code>, con las claves <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-sky-200">prompt_tokens</code> (tokens de entrada) y <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-sky-200">completion_tokens</code> (tokens de salida). El coste directo de API en el servidor local se considera gratuito (<strong>0,00 euros por millón de tokens</strong>), aunque en la <strong>Sesión 3</strong> añadirás su <strong>factura eléctrica</strong> como gasto operativo real.
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200">
+            <strong class="text-emerald-900 block mb-1">Estructura de respuesta de OpenRouter (estándar OpenAI)</strong>
+            Entrega los tokens con el mismo esquema, dentro del objeto <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-emerald-200">usage</code> mediante las claves <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-emerald-200">prompt_tokens</code> y <code class="font-mono text-xs bg-white px-1 py-0.5 rounded border border-emerald-200">completion_tokens</code>. La tarifa del proveedor externo de referencia es de <strong>1,50 euros por millón de tokens de entrada</strong> y de <strong>10,00 euros por millón de tokens de salida</strong>.
+          </div>
+        </div>
+
+        <!-- Formulas Box -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 font-mono text-xs sm:text-sm text-slate-800">
+          <div>
+            <span class="font-bold text-emerald-700">Coste_real_nube</span> = (Tokens_entrada / 1.000.000 × 1,50) + (Tokens_salida / 1.000.000 × 10,00)
+          </div>
+          <div>
+            <span class="font-bold text-indigo-700">Coste_teorico_en_nube</span> = (Tokens_entrada_totales / 1.000.000 × 1,50) + (Tokens_salida_totales / 1.000.000 × 10,00)
+          </div>
+        </div>
+
+        <!-- Interactive Live FinOps Simulator -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-white to-indigo-50/50 border border-emerald-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Simulador interactivo FinOps (Aula)</span>
+            <span class="text-xs text-slate-500">Comprueba tus cálculos de la Fase 5</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="calc-provider" class="block text-xs font-bold text-slate-700 mb-1">Proveedor ejecutado</label>
+              <select id="calc-provider" onchange="updateFinOpsCalc()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900">
+                <option value="vllm">vLLM local (0,00 €)</option>
+                <option value="openrouter">OpenRouter (Cloud / Fallback)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-in" class="block text-xs font-bold text-slate-700 mb-1">prompt_tokens (entrada)</label>
+              <input id="calc-in" type="number" min="0" value="1200" oninput="updateFinOpsCalc()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-mono text-slate-900" />
+            </div>
+            <div>
+              <label for="calc-out" class="block text-xs font-bold text-slate-700 mb-1">completion_tokens (salida)</label>
+              <input id="calc-out" type="number" min="0" value="450" oninput="updateFinOpsCalc()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-mono text-slate-900" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[11px] font-semibold text-slate-500 block">Coste real de la llamada</span>
+              <span id="res-real" class="font-mono font-extrabold text-base text-slate-900">0,000000 €</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="text-[11px] font-semibold text-slate-500 block">Coste teórico en nube</span>
+              <span id="res-teorico" class="font-mono font-extrabold text-base text-indigo-700">0,006300 €</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-600 text-white">
+              <span class="text-[11px] font-semibold text-emerald-100 block">Ahorro en esta consulta</span>
+              <span id="res-ahorro" class="font-mono font-extrabold text-base">0,006300 €</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FASE 6 -->
+      <article id="fase-6" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs">FASE 6</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Tolerancia activa a fallos (Resiliencia)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="6" onchange="togglePhaseDone(6, this.checked)" class="rounded text-amber-600 focus:ring-amber-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <p class="p-3.5 rounded-2xl bg-amber-50/70 border-l-4 border-amber-500 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          En esta fase dotarás al enrutador de alta disponibilidad configurando la captura de errores HTTP en el nodo local y redirigiendo automáticamente las peticiones fallidas hacia la nube sin interrumpir el servicio.
+        </p>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          ¿Qué ocurre si el servidor local de <strong>vLLM</strong> se apaga por mantenimiento o sufre un bloqueo? En producción, la aplicación no puede dejar de funcionar.
+        </p>
+
+        <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+          <li>Ve a los ajustes del nodo <strong>HTTP Request</strong> de la llamada a <strong>vLLM</strong> local. Activa la opción de <strong>"Continuar en caso de fallo"</strong>.</li>
+          <li>Conecta un nodo condicional después de la llamada a <strong>vLLM</strong> que evalúe si la llamada HTTP ha devuelto un error o si el código de estado de red es diferente de <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">200</code>.</li>
+          <li>Si se detecta un fallo, el flujo debe desviarse de forma inmediata, automática y transparente hacia el nodo de la llamada de <strong>OpenRouter</strong> en la nube. El nodo que calculará los costes debe registrar esta transacción de emergencia con la nota de <strong>incidencia de fallback activa</strong>.</li>
+        </ol>
+      </article>
+
+      <!-- Parada de reflexión 2 -->
+      <aside class="rounded-3xl bg-gradient-to-br from-rose-50/80 via-white to-amber-50/60 border-2 border-rose-200 p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rose-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center text-lg shrink-0" aria-hidden="true">🛑</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 block">Checkpoint · Entrega 2 de 3 para Aules</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Parada de reflexión 2: Escalado a la nube, FinOps y resiliencia</h3>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">Sesión 2</span>
+        </div>
+
+        <!-- Student Identification -->
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="student-name-2" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Nombre y apellidos del alumno/a
+            </label>
+            <input id="student-name-2" type="text" placeholder="Ej. Laura García Martínez" oninput="syncStudentName(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+          <div class="text-xs text-slate-500 sm:text-right shrink-0">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Autoguardado activo
+            </span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base font-medium text-slate-800">
+          Tras probar el <em>fallback</em> de resiliencia hacia la nube, responde de forma individual a estas cuestiones y descarga el fichero de texto para subirlo a <strong>Aules</strong>:
+        </p>
+
+        <ol class="space-y-4">
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-rose-100 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div>
+              <strong class="text-slate-900">1. La física de las APIs:</strong> Compara los esquemas de llamada de <strong>vLLM</strong> (intranet) y <strong>OpenRouter</strong> (internet). ¿Qué implicaciones éticas y de privacidad de datos de clientes corporativos tiene alojar y procesar la información en una infraestructura local frente a enviarla a un endpoint externo de un tercero en la nube pública?
+            </div>
+            <div>
+              <label for="ref-2-1" class="sr-only">Respuesta a la pregunta 1 de la Sesión 2</label>
+              <textarea id="ref-2-1" rows="4" placeholder="Escribe aquí tu análisis sobre soberanía del dato, intranet vs. cloud pública y RGPD..." oninput="saveReflection('ref-2-1', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-2-1" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-rose-100 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div>
+              <strong class="text-slate-900">2. Consecuencias de la resiliencia en FinOps:</strong> Al simular una caída de <strong>vLLM</strong> y activarse el <em>fallback</em> hacia <strong>OpenRouter</strong>, ¿cómo impacta este desvío de emergencia en la contabilidad del presupuesto de FinOps mensual del proyecto? Si un servicio local está caído una semana, ¿qué problema de costes podría surgir?
+            </div>
+            <div>
+              <label for="ref-2-2" class="sr-only">Respuesta a la pregunta 2 de la Sesión 2</label>
+              <textarea id="ref-2-2" rows="4" placeholder="Escribe aquí tu respuesta sobre el impacto presupuestario de las conmutaciones prolongadas..." oninput="saveReflection('ref-2-2', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-2-2" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Non-blocking validation notice -->
+        <div id="warn-session-2" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3"></div>
+
+        <!-- Aules Download Bar -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-rose-100">
+          <span class="text-xs text-slate-600">
+            Archivo generado: <code class="font-mono bg-white px-2 py-0.5 rounded border border-slate-200">Entrega_Sesion2_SmartLLM.txt</code>
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyReflectionTxt(2)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold shadow-2xs transition">
+              Copiar texto
+            </button>
+            <button type="button" onclick="downloadReflectionTxt(2)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Descargar entrega Sesión 2 para Aules (.txt)</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Page 4 Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('sesion1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-bold transition">
+          <span>←</span>
+          <span>Anterior: Sesión 1 (MVP Local)</span>
+        </button>
+        <button type="button" onclick="navigateTo('sesion3')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Siguiente: Sesión 3 (Persistencia y Green AI · 2 h)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: SESIÓN 3 (2 HORAS) · FASE 7 + PARADA DE REFLEXIÓN 3           -->
+    <!-- ===================================================================== -->
+    <section id="page-sesion3" class="view-section space-y-6">
+      <!-- Session 3 Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-50 via-white to-indigo-50 border border-emerald-200 p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wider">Sesión 3 · Duración: 2 horas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Persistencia de analíticas y auditoría ambiental</h2>
+          </div>
+          <span class="text-xs font-bold text-emerald-900 bg-white border border-emerald-200 px-3 py-1.5 rounded-xl">Fase 7 + Entrega 3</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          En esta tercera y última sesión de taller consolidaremos la persistencia del histórico de auditoría en Google Sheets o CSV y evaluaremos el impacto energético y de huella de carbono de nuestra arquitectura híbrida.
+        </p>
+      </div>
+
+      <!-- FASE 7 -->
+      <article id="fase-7" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs">FASE 7</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Almacenamiento de analíticas e histórico</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            <input type="checkbox" data-phase="7" onchange="togglePhaseDone(7, this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Fase completada</span>
+          </label>
+        </div>
+
+        <!-- Guided Activity with ML CO2 Impact & Electricity Bill -->
+        <div class="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-4 text-sm sm:text-base text-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Auditoría ambiental y factura eléctrica · Green AI &amp; FinOps</span>
+            <a href="https://mlco2.github.io/impact/#compute" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition">
+              <span>Abrir Machine Learning CO2 Impact</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+          <p class="leading-relaxed">
+            Tras completar el almacenamiento histórico de analíticas, accede a la calculadora <a href="https://mlco2.github.io/impact/#compute" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-800 underline hover:text-emerald-950">Machine Learning CO2 Impact</a> y realiza una breve simulación comparativa suponiendo que tu sistema entra en producción durante <strong>100 horas mensuales</strong> de inferencia:
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Escenario A (Local - Intranet):</strong> Selecciona el hardware <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">L40S</code> (correspondiente al <em>Servidor C</em> del instituto), proveedor <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">Private Infrastructure</code> y el factor de emisión de la red eléctrica española (<code class="font-mono text-xs">≈ 0,16 kgCO2eq/kWh</code>). <em>(Nota: Si utilizaste el Servidor A o B, usa <code class="font-mono text-xs">RTX 3080</code> o <code class="font-mono text-xs">RTX 4090</code> como referencia equivalente en el desplegable).</em></li>
+            <li><strong>Escenario B (Cloud):</strong> Mantén el mismo hardware y horas de uso, pero selecciona un proveedor en la nube (por ejemplo, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">Google Cloud Platform</code> o <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">Amazon Web Services</code>) en una región europea (como <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">europe-west1</code> o <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">europe-west4</code>).</li>
+          </ul>
+
+          <!-- Electricity Bill Calculation Sub-block -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-emerald-200/90 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Cálculo de la factura energética (OPEX eléctrico añadido a la inferencia)</span>
+              <span class="text-[11px] font-semibold text-slate-500">Coste real local = 0,00 € (API) + Factura eléctrica (€)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Aunque ejecutar un modelo en local no genera gastos por token (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">0,00 €</code>), sí conlleva un <strong>coste eléctrico directo</strong> que debe sumarse a la contabilidad de inferencia. Calcula el consumo en kilovatios-hora (<code class="font-mono text-xs">kWh</code>) y el importe de la factura eléctrica para esas <strong>100 horas mensuales</strong> aplicando la potencia térmica (<code class="font-mono text-xs">TDP</code>) de tu servidor y el factor <strong>PUE</strong> de la sala (<code class="font-mono text-xs">≈ 1,5</code> incluyendo refrigeración y SAI):
+            </p>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
+              <div><strong class="text-emerald-700">Consumo_eléctrico (kWh)</strong> = (TDP_W / 1.000) × Horas_uso × PUE</div>
+              <div><strong class="text-indigo-700">Factura_energética (€)</strong> = Consumo_eléctrico (kWh) × Tarifa_eléctrica (€/kWh)</div>
+            </div>
+
+            <!-- Didactic Clarification on PUE -->
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs text-slate-700 leading-relaxed space-y-1.5">
+              <div class="font-extrabold text-indigo-900">
+                ℹ️ ¿Qué significa el factor PUE (<em>Power Usage Effectiveness</em>)?
+              </div>
+              <p>
+                El <strong>PUE</strong> (<em>Eficacia en el Uso de la Energía</em>) mide cuánta energía total necesita una sala o centro de datos por cada vatio que consume el hardware informático (<code class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-indigo-200">PUE = Energía total sala / Energía equipos TI</code>). Incluye el gasto adicional de <strong>aire acondicionado, sistemas de alimentación ininterrumpida (SAI/UPS), ventilación y pérdidas eléctricas</strong>.
+              </p>
+              <p>
+                Un valor ideal teórico sería <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-indigo-200">1,0</code> (0 % de sobrecoste auxiliar). Mientras que los centros de datos hiperescalares alcanzan un PUE de <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-indigo-200">1,1 – 1,2</code>, una sala de servidores local suele situarse en <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-indigo-200">1,5 – 1,8</code> (es decir, por cada <code class="font-mono text-[11px]">1 kWh</code> que consume la GPU, se gastan otros <code class="font-mono text-[11px]">0,5 – 0,8 kWh</code> extra en refrigeración y respaldo). Por ello, multiplicar por el PUE refleja el consumo real que llega al contador eléctrico.
+              </p>
+            </div>
+
+            <!-- Interactive Electricity Bill Calculator -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1">
+              <div>
+                <label for="energy-gpu" class="block text-xs font-bold text-slate-700 mb-1">Servidor local (TDP)</label>
+                <select id="energy-gpu" onchange="updateEnergyCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900">
+                  <option value="170">ia3060 · RTX 3060 (170 W)</option>
+                  <option value="350" selected>ial40s · L40S (350 W)</option>
+                  <option value="575">ia5090 · RTX 5090 (575 W)</option>
+                </select>
+              </div>
+              <div>
+                <label for="energy-hours" class="block text-xs font-bold text-slate-700 mb-1">Horas mensuales</label>
+                <input id="energy-hours" type="number" min="1" value="100" oninput="updateEnergyCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900" />
+              </div>
+              <div>
+                <label for="energy-pue" class="block text-xs font-bold text-slate-700 mb-1">Factor PUE sala</label>
+                <input id="energy-pue" type="number" min="1" step="0.1" value="1.5" oninput="updateEnergyCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900" />
+              </div>
+              <div>
+                <label for="energy-rate" class="block text-xs font-bold text-slate-700 mb-1">Tarifa (€/kWh)</label>
+                <input id="energy-rate" type="number" min="0" step="0.01" value="0.16" oninput="updateEnergyCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-500 block">Consumo total (con PUE)</span>
+                <span id="res-energy-kwh" class="font-mono font-extrabold text-sm sm:text-base text-slate-900">52,50 kWh</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="text-[11px] font-semibold text-amber-800 block">Factura energética añadida</span>
+                <span id="res-energy-cost" class="font-mono font-extrabold text-sm sm:text-base text-amber-900">8,40 €</span>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-600 text-white">
+                <span class="text-[11px] font-semibold text-indigo-100 block">Coste total local (API + Luz)</span>
+                <span id="res-energy-total" class="font-mono font-extrabold text-sm sm:text-base">8,40 € / mes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base font-medium text-slate-800">
+          Con los datos obtenidos en tu flujo, en la calculadora web y en el cálculo eléctrico, responde de forma individual a estas cuestiones y descarga el fichero de texto para subirlo a <strong>Aules</strong>:
+        </p>
+
+        <ol class="space-y-4">
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-rose-100 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div>
+              <strong class="text-slate-900">1. Normalización de formatos:</strong> Si <strong>vLLM</strong> y <strong>OpenRouter</strong> devuelven el texto en claves diferentes (por ejemplo, vLLM te entrega el texto en <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">message.content</code> y OpenRouter en <code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">choices[0].message.content</code>), ¿por qué es crítico unificar las respuestas bajo una sola clave estándar (<code class="font-mono text-xs bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded border border-slate-200">ia_response</code>) antes del nodo de almacenamiento persistente?
+            </div>
+            <div>
+              <label for="ref-3-1" class="sr-only">Respuesta a la pregunta 1 de la Sesión 3</label>
+              <textarea id="ref-3-1" rows="4" placeholder="Escribe aquí tu explicación sobre normalización de esquemas y persistencia..." oninput="saveReflection('ref-3-1', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-3-1" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+          <li class="p-4 sm:p-5 rounded-2xl bg-white border border-emerald-200 shadow-2xs text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+            <div class="space-y-2">
+              <div>
+                <strong class="text-slate-900">2. Huella de carbono, factura energética y dimensionamiento (<em>Green AI</em> &amp; FinOps):</strong> A partir de los resultados de <strong>ML CO2 Impact</strong> (<em>Carbon Emitted</em>, <em>Carbon Already Offset</em> y equivalencias) y del cálculo de la <strong>factura eléctrica</strong>:
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>¿Qué diferencias observas entre ejecutar el modelo en infraestructura privada frente a un centro de datos cloud europeo con compensación de emisiones?</li>
+                <li>Compara la <strong>factura energética mensual</strong> de los tres servidores del instituto (<code class="font-mono text-xs">ia3060</code>, <code class="font-mono text-xs">ial40s</code> e <code class="font-mono text-xs">ia5090</code>) para 100 horas de uso. Aunque el coste directo en tokens sea <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded border border-slate-200">0,00 €</code>, ¿cómo cambia la rentabilidad real cuando sumas el coste eléctrico (OPEX) y qué papel juega el <strong>PUE</strong> de una sala local frente a un centro de datos hiperescalar?</li>
+              </ul>
+            </div>
+            <div>
+              <label for="ref-3-2" class="sr-only">Respuesta a la pregunta 2 de la Sesión 3</label>
+              <textarea id="ref-3-2" rows="5" placeholder="Incluye aquí los resultados de ML CO2 Impact, el importe de la factura eléctrica calculada (€) para tu servidor y tus conclusiones sobre TDP, PUE y coste real de inferencia..." oninput="saveReflection('ref-3-2', this.value)" class="w-full p-3.5 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 transition"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="count-ref-3-2" class="text-[11px] font-mono text-slate-400">0 caracteres</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Non-blocking validation notice -->
+        <div id="warn-session-3" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3"></div>
+
+        <!-- Aules Download Bar -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-rose-100">
+          <span class="text-xs text-slate-600">
+            Archivo generado: <code class="font-mono bg-white px-2 py-0.5 rounded border border-slate-200">Entrega_Sesion3_SmartLLM.txt</code>
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyReflectionTxt(3)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold shadow-2xs transition">
+              Copiar texto
+            </button>
+            <button type="button" onclick="downloadReflectionTxt(3)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Descargar entrega Sesión 3 para Aules (.txt)</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Page 5 Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('sesion2')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-bold transition">
+          <span>←</span>
+          <span>Anterior: Sesión 2 (FinOps y Fallos)</span>
+        </button>
+        <button type="button" onclick="navigateTo('evaluacion')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Siguiente: Pautas de Evaluación</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: PAUTAS DE EVALUACIÓN (PRUEBA U2 & ENTREGAS AULES)             -->
+    <!-- ===================================================================== -->
+    <section id="page-evaluacion" class="view-section space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-50/80 via-white to-emerald-50/60 border border-indigo-200 p-6 sm:p-8 shadow-2xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block">Cierre del proyecto</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pautas de evaluación</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Prueba U2 · Sesión posterior</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-indigo-100 shadow-2xs space-y-2.5">
+          <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+            El proyecto será evaluado en el contexto de la <strong>"Prueba U2"</strong> (en una sesión posterior tras completar las 6,5 horas de taller), donde habrás de contestar a una serie de preguntas orientadas a verificar la realización y comprensión del trabajo realizado.
+          </p>
+          <p class="text-xs sm:text-sm text-rose-800 bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-xl font-medium">
+            📤 <strong>Entregas individuales en Aules:</strong> Recuerda subir a la plataforma <strong>Aules</strong> los 3 ficheros <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-rose-200">.txt</code> descargados en las Paradas de reflexión de las Sesiones 1, 2 y 3.
+          </p>
+        </div>
+
+        <!-- 4 Pillars Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-indigo-200 shadow-2xs space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">1. MLOps</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Enrutamiento Determinista</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sanitización de entrada y clasificación temprana con latencia &lt; 1 ms y consumo 0 de VRAM antes de invocar ningún LLM.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-emerald-200 shadow-2xs space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">2. FinOps</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Contabilidad de Tokens</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Extracción de <code class="font-mono text-xs">usage</code>, cálculo de coste real frente a coste teórico en la nube y registro de ahorro por consulta.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-amber-200 shadow-2xs space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">3. Resiliencia</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Fallback Activo</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Continuidad de servicio ante caídas de los servidores locales <strong>vLLM</strong> mediante conmutación transparente a <strong>OpenRouter</strong>.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-sky-200 shadow-2xs space-y-2">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">4. Green AI</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Huella de Carbono y Factura</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Auditoría en <strong>ML CO2 Impact</strong>, cálculo de factura eléctrica (€/kWh) según TDP y análisis del PUE entre sala local y nube.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 6 Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('sesion3')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-bold transition">
+          <span>←</span>
+          <span>Anterior: Sesión 3 (Persistencia y Green AI)</span>
+        </button>
+        <button type="button" onclick="navigateTo('objetivos')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-xs transition">
+          <span>Volver al inicio (Hoja de ruta y objetivos)</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg">
+      Acción completada
+    </div>
+  </div>
+
+  <script>
+    // 1. Multi-page Navigation Controller
+    const PAGES = ['objetivos', 'arquitectura', 'sesion1', 'sesion2', 'sesion3', 'evaluacion'];
+
+    function navigateTo(pageId, scrollTargetId = null) {
+      if (!PAGES.includes(pageId)) pageId = 'objetivos';
+
+      PAGES.forEach((id) => {
+        const section = document.getElementById(`page-${id}`);
+        if (section) {
+          section.classList.toggle('active', id === pageId);
+        }
+
+        const navBtn = document.getElementById(`nav-${id}`);
+        if (navBtn) {
+          if (id === pageId) {
+            navBtn.className = 'nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs border border-slate-200/80 transition';
+          } else {
+            navBtn.className = 'nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/60 transition';
+          }
+        }
+
+        const mobBtn = document.getElementById(`mob-${id}`);
+        if (mobBtn) {
+          if (id === pageId) {
+            mobBtn.className = 'mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+          } else {
+            mobBtn.className = 'mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition';
+          }
+        }
+      });
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToPhase(pageId, phaseAnchor) {
+      navigateTo(pageId, phaseAnchor);
+    }
+
+    // 2. Classroom Projector Mode
+    function toggleClassroomMode() {
+      document.body.classList.toggle('classroom-mode');
+      const active = document.body.classList.contains('classroom-mode');
+      showToast(active ? 'Modo Aula activado (tipografía ampliada)' : 'Modo Aula desactivado');
+    }
+
+    // 3. Toast Notification Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // 4. Safe Clipboard Copy (execCommand fallback for sandboxed iframes)
+    function copyTextToClipboard(text, successMsg = 'Copiado al portapapeles') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 5. Phase Completion Checklist Persistence
+    function getCompletedPhases() {
+      try {
+        return JSON.parse(localStorage.getItem('smartllm_phases_v1') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function togglePhaseDone(phaseNum, isDone) {
+      const state = getCompletedPhases();
+      state[phaseNum] = isDone;
+      try {
+        localStorage.setItem('smartllm_phases_v1', JSON.stringify(state));
+      } catch (e) {}
+      updateProgressCounter();
+    }
+
+    function updateProgressCounter() {
+      const state = getCompletedPhases();
+      let doneCount = 0;
+      for (let i = 1; i <= 7; i++) {
+        const cb = document.querySelector(`input[type="checkbox"][data-phase="${i}"]`);
+        if (cb) cb.checked = !!state[i];
+        if (state[i]) doneCount++;
+      }
+      const badge = document.getElementById('progress-badge');
+      if (badge) badge.textContent = `${doneCount} / 7 fases`;
+    }
+
+    // 6. Interactive Pipeline Simulation (Architecture Page)
+    let simTimers = [];
+    function resetArchNodes() {
+      simTimers.forEach((t) => clearTimeout(t));
+      simTimers = [];
+      ['node-webhook', 'node-clasificador', 'node-cloud', 'node-local', 'node-fallback', 'node-finops', 'node-storage', 'node-greenai'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('node-active-indigo', 'node-active-sky', 'node-active-emerald', 'node-active-amber', 'node-error-rose');
+        }
+      });
+    }
+
+    function simulateFlow(mode) {
+      resetArchNodes();
+      const status = document.getElementById('sim-status');
+      const setStatus = (html) => { if (status) status.innerHTML = html; };
+
+      const highlight = (id, cls) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add(cls);
+      };
+
+      highlight('node-webhook', 'node-active-indigo');
+      setStatus('<span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span><span><strong>Paso 1:</strong> Webhook recibe POST con <code>user_id</code> y <code>query</code>.</span>');
+
+      simTimers.push(setTimeout(() => {
+        highlight('node-clasificador', 'node-active-indigo');
+        if (mode === 'local') {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-sky-600 shrink-0"></span><span><strong>Paso 2:</strong> Clasificador determina <code>is_complex == False</code> (&lt; 1 ms, 0 VRAM).</span>');
+        } else if (mode === 'cloud') {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 2:</strong> Clasificador determina <code>is_complex == True</code> (consulta compleja).</span>');
+        } else {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0"></span><span><strong>Paso 2:</strong> Clasificador determina <code>is_complex == False</code> e intenta ruta local.</span>');
+        }
+      }, 650));
+
+      simTimers.push(setTimeout(() => {
+        if (mode === 'local') {
+          highlight('node-local', 'node-active-sky');
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-sky-600 shrink-0"></span><span><strong>Paso 3:</strong> Servidor local <strong>vLLM</strong> (intranet) responde a coste <strong>0,00 €</strong>.</span>');
+        } else if (mode === 'cloud') {
+          highlight('node-cloud', 'node-active-emerald');
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 3:</strong> <strong>OpenRouter</strong> en la nube procesa la consulta compleja.</span>');
+        } else {
+          highlight('node-local', 'node-error-rose');
+          highlight('node-fallback', 'node-active-amber');
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span><span><strong>Paso 3:</strong> ¡Fallo detectado en <strong>vLLM local</strong> (HTTP != 200)! Activando <em>fallback</em>...</span>');
+        }
+      }, 1350));
+
+      if (mode === 'fallback') {
+        simTimers.push(setTimeout(() => {
+          highlight('node-cloud', 'node-active-amber');
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0"></span><span><strong>Paso 3b:</strong> Petición redirigida automáticamente a <strong>OpenRouter</strong> con marca de incidencia.</span>');
+        }, 2050));
+      }
+
+      const finopsDelay = mode === 'fallback' ? 2750 : 2050;
+      simTimers.push(setTimeout(() => {
+        highlight('node-finops', 'node-active-emerald');
+        setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 4:</strong> Nodo <strong>FinOps</strong> parsea <code>usage.prompt_tokens</code> y <code>completion_tokens</code>.</span>');
+      }, finopsDelay));
+
+      simTimers.push(setTimeout(() => {
+        highlight('node-storage', 'node-active-indigo');
+        setStatus('<span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span><span><strong>Paso 5:</strong> Registro guardado en <strong>Google Sheets / CSV</strong> con las 10 métricas de auditoría.</span>');
+      }, finopsDelay + 650));
+
+      simTimers.push(setTimeout(() => {
+        highlight('node-greenai', 'node-active-emerald');
+        if (mode === 'local') {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 6:</strong> Auditoría de <strong>gasto energético</strong> calcula la factura eléctrica (€/kWh) y la huella CO₂ en <strong>ML CO2 Impact</strong>.</span>');
+        } else if (mode === 'cloud') {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 6:</strong> Auditoría de <strong>gasto energético</strong> compara emisiones, compensación cloud y coste energético frente a local.</span>');
+        } else {
+          setStatus('<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span><span><strong>Paso 6:</strong> Auditoría de <strong>gasto energético</strong> registra el impacto eléctrico y de carbono del desvío a la nube.</span>');
+        }
+      }, finopsDelay + 1300));
+    }
+
+    // 6b. Interactive Electricity Bill Calculator (Sesión 3)
+    function updateEnergyCalc() {
+      const gpuEl = document.getElementById('energy-gpu');
+      const hoursEl = document.getElementById('energy-hours');
+      const pueEl = document.getElementById('energy-pue');
+      const rateEl = document.getElementById('energy-rate');
+      if (!gpuEl || !hoursEl || !pueEl || !rateEl) return;
+
+      const tdpW = Math.max(0, parseFloat(gpuEl.value) || 0);
+      const hours = Math.max(0, parseFloat(hoursEl.value) || 0);
+      const pue = Math.max(1, parseFloat(pueEl.value) || 1);
+      const rate = Math.max(0, parseFloat(rateEl.value) || 0);
+
+      const kwh = (tdpW / 1000) * hours * pue;
+      const cost = kwh * rate;
+
+      const fmt = (n) => n.toFixed(2).replace('.', ',');
+      const kwhOut = document.getElementById('res-energy-kwh');
+      const costOut = document.getElementById('res-energy-cost');
+      const totalOut = document.getElementById('res-energy-total');
+
+      if (kwhOut) kwhOut.textContent = `${fmt(kwh)} kWh`;
+      if (costOut) costOut.textContent = `${fmt(cost)} €`;
+      if (totalOut) totalOut.textContent = `${fmt(cost)} € / mes`;
+    }
+
+    // 7. Interactive FinOps Calculator (Fase 5)
+// ... existing code ... -->

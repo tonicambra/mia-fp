@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50 text-slate-800">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller Práctico: Dentro del Transformer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            accent: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    /* Modern light scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .subtle-shadow {
+      box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-50/60 text-slate-800 selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Navigation & Interactive Workshop Timer -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-500 flex items-center justify-center font-bold text-white shadow-md shadow-brand-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-wider font-semibold text-brand-700 block leading-tight">U3 :: Fundamentos de LLM y MLOps</span>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Del PLN a los Transformers</h1>
+        </div>
+      </div>
+
+      <!-- Workshop Phase Stopwatch & Quick Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Live Videos Quick Links -->
+        <div class="flex items-center gap-1.5">
+          <a href="https://www.youtube.com/watch?v=aL-EmKuB078" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center gap-1 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2 sm:px-2.5 py-2 rounded-xl text-xs font-semibold transition-all"
+             title="Vídeo Parte 1: ¿Qué es un TRANSFORMER?">
+            <svg class="w-3.5 h-3.5 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            <span class="hidden sm:inline">Vídeo 1</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=xi94v_jl26U" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center gap-1 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2 sm:px-2.5 py-2 rounded-xl text-xs font-semibold transition-all"
+             title="Vídeo Parte 2: ¿Por qué estas REDES NEURONALES son tan POTENTES?">
+            <svg class="w-3.5 h-3.5 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            <span class="hidden sm:inline">Vídeo 2</span>
+          </a>
+        </div>
+
+        <!-- Live Tool Launch Button -->
+        <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm shadow-brand-600/30">
+          <span>Abrir Simulador</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+
+        <!-- Timer Box -->
+        <div class="bg-slate-100/90 border border-slate-200 rounded-xl px-3 py-1.5 flex items-center gap-2 text-slate-700">
+          <svg class="w-4 h-4 text-brand-600 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-mono text-xs sm:text-sm font-bold text-slate-900">30:00</span>
+          <div class="flex items-center gap-1 border-l border-slate-300 pl-2">
+            <button id="toggleTimerBtn" title="Iniciar/Pausar Temporizador" class="text-slate-500 hover:text-slate-900 p-1 transition-colors">
+              <svg id="playIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="resetTimerBtn" title="Reiniciar a 30:00" class="text-slate-500 hover:text-slate-900 p-1 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Briefing & Pedagogical Bridge Card -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/60 border border-indigo-100/90 p-6 sm:p-8 subtle-shadow">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 flex flex-col lg:flex-row gap-6 lg:items-center justify-between">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100/80 border border-brand-200 text-brand-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+            Bloque 3 · Trabajo Práctico Individual (30 min)
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <span class="bg-gradient-to-r from-brand-600 via-indigo-600 to-accent-600 bg-clip-text text-transparent">Desmontando la Caja Negra del GPT</span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            En el vídeo comprobamos que cada token recibe un vector inicial fijo desde una tabla de consulta. Pero el lenguaje depende del entorno: la palabra 
+            <strong class="text-brand-700 font-bold bg-brand-50 px-1 rounded">"banco"</strong> cambia radicalmente si va seguida de <em>"de peces"</em>, <em>"central de reserva"</em> o <em>"del parque"</em>.
+          </p>
+          <div class="p-3.5 bg-white/90 border border-slate-200/90 rounded-xl text-xs sm:text-sm text-slate-600 flex items-start gap-3 shadow-sm">
+            <span class="text-brand-600 text-lg">💡</span>
+            <div>
+              <span class="font-semibold text-slate-900">Objetivo del Taller:</span> Manipular un modelo <strong>GPT-2 Small real</strong> corriendo en tu propio navegador mediante <em>Transformer Explainer</em>. Sin cálculos matemáticos: observarás visualmente cómo las palabras transfieren datos entre sí y cómo se modula la probabilidad de salida.
+            </div>
+          </div>
+        </div>
+
+        <!-- Modalidad Individual Badge -->
+        <div class="flex-shrink-0 lg:w-72 bg-white/90 border border-slate-200 rounded-xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Modalidad de Trabajo</span>
+            <span class="text-xs bg-brand-50 text-brand-700 border border-brand-200 px-2 py-0.5 rounded-md font-semibold">Individual</span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <span class="font-bold text-brand-700 block">💻 Práctica autónoma</span>
+            <span class="text-slate-600 leading-relaxed block">Explora el modelo a tu propio ritmo, formula tus propias frases y anota tus observaciones técnicas en la hoja de resultados.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs for the 3 Missions + Deliverable -->
+    <div class="space-y-3">
+      <!-- Progress Roadmap Header -->
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1 font-medium">
+        <span>Progreso de la sesión: <strong id="progressPercentage" class="text-brand-600 font-bold">0%</strong> completado</span>
+        <span class="hidden sm:inline">Tiempo total recomendado: 30 minutos</span>
+      </div>
+      <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-brand-600 to-accent-500 h-full w-0 transition-all duration-300"></div>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2">
+        <button onclick="switchTab('quiz')" id="tabBtn-quiz" 
+                class="tab-btn active text-left p-3.5 rounded-xl border border-brand-500 bg-brand-50/80 text-brand-900 font-medium transition-all flex flex-col gap-1 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase font-bold text-red-600">Paso Previo</span>
+            <span id="quizBadgeTab" class="text-xs bg-red-100 text-red-700 border border-red-200 px-2 py-0.5 rounded-full font-semibold">10 Preguntas</span>
+          </div>
+          <span class="text-sm font-semibold truncate">Cuestionario Vídeo Dot CSV</span>
+        </button>
+
+        <button onclick="switchTab('fase1')" id="tabBtn-fase1" 
+                class="tab-btn text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100/70 opacity-60 cursor-not-allowed text-slate-400 font-medium transition-all flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase font-bold text-slate-400">Fase A · 5 min</span>
+            <span id="badge-fase1" class="text-xs bg-slate-200/80 text-slate-500 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">🔒 Bloqueado</span>
+          </div>
+          <span class="text-sm font-semibold truncate">Aduana de Entrada: Tokens</span>
+        </button>
+
+        <button onclick="switchTab('fase2')" id="tabBtn-fase2" 
+                class="tab-btn text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100/70 opacity-60 cursor-not-allowed text-slate-400 font-medium transition-all flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase font-bold text-slate-400">Fase B · 15 min</span>
+            <span id="badge-fase2" class="text-xs bg-slate-200/80 text-slate-500 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">🔒 Bloqueado</span>
+          </div>
+          <span class="text-sm font-semibold truncate">Sala de Máquinas: Atención</span>
+        </button>
+
+        <button onclick="switchTab('fase3')" id="tabBtn-fase3" 
+                class="tab-btn text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100/70 opacity-60 cursor-not-allowed text-slate-400 font-medium transition-all flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase font-bold text-slate-400">Fase C · 10 min</span>
+            <span id="badge-fase3" class="text-xs bg-slate-200/80 text-slate-500 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">🔒 Bloqueado</span>
+          </div>
+          <span class="text-sm font-semibold truncate">Mesa de Mezclas: Muestreo</span>
+        </button>
+
+        <button onclick="switchTab('fase4')" id="tabBtn-fase4" 
+                class="tab-btn text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100/70 opacity-60 cursor-not-allowed text-slate-400 font-medium transition-all flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase font-bold text-slate-400">Entregable</span>
+            <span id="badge-fase4" class="text-xs bg-slate-200/80 text-slate-500 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">🔒 Bloqueado</span>
+          </div>
+          <span class="text-sm font-semibold truncate">Hoja con resultados</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 0: CUESTIONARIO PREVIO (Vídeo Dot CSV) -->
+    <div id="tabContent-quiz" class="tab-pane space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-bold">Fase Previa Obligatoria</span>
+              <span class="text-slate-500 text-xs font-medium">Autoevaluación de Conceptos</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Cuestionario Previo: Comprobando los 2 Vídeos de Dot CSV</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Basado fielmente en la serie completa sobre Transformers de Carlos Santana (Dot CSV):
+              <span class="block sm:inline font-semibold text-slate-700 mt-1 sm:mt-0">
+                [<a href="https://www.youtube.com/watch?v=aL-EmKuB078" target="_blank" class="text-brand-600 hover:text-brand-700 underline">Vídeo 1: ¿Qué es un TRANSFORMER?</a>] y 
+                [<a href="https://www.youtube.com/watch?v=xi94v_jl26U" target="_blank" class="text-brand-600 hover:text-brand-700 underline">Vídeo 2: ¿Por qué son tan POTENTES?</a>]
+              </span>
+            </p>
+          </div>
+
+          <!-- Score Card Widget -->
+          <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 px-4 py-3 rounded-xl">
+            <div>
+              <span class="text-xs uppercase font-bold text-slate-400 block">Tu Puntuación</span>
+              <div class="flex items-baseline gap-1">
+                <span id="quizScoreCount" class="text-2xl font-black text-brand-600">0</span>
+                <span class="text-slate-400 text-sm font-bold">/ 10</span>
+              </div>
+            </div>
+            <div id="quizStatusIcon" class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions Banner -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-red-50/70 via-white to-amber-50/60 border border-red-200/80 flex items-start gap-3 text-xs sm:text-sm text-slate-700">
+          <span class="text-red-500 text-lg">🎯</span>
+          <div>
+            <strong class="text-slate-900">Requisito para el taller:</strong> Responde a estas 10 preguntas para verificar que has asimilado los fundamentos explicados en el vídeo. Cada opción te dará <em>retroalimentación inmediata y justificada</em>. Al finalizar, desbloquearás el paso a los hitos de experimentación con el simulador.
+          </div>
+        </div>
+
+        <!-- 10 Questions Dynamic Container -->
+        <div id="quizContainer" class="space-y-6">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Quiz Completion Gateway Banner -->
+        <div id="quizCompletionBanner" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all">
+          <div class="flex items-center gap-3">
+            <div id="quizBadgeStatus" class="w-9 h-9 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">
+              0/10
+            </div>
+            <div>
+              <h4 id="quizBannerTitle" class="text-sm font-bold text-slate-800">Cuestionario en curso</h4>
+              <p id="quizBannerSubtitle" class="text-xs text-slate-500">Responde a todas las preguntas para desbloquear el acceso guiado al simulador.</p>
+            </div>
+          </div>
+          <button id="btnContinueToSim" onclick="goToSimulatorHito1()" 
+                  class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-300 text-slate-600 font-semibold text-xs sm:text-sm cursor-not-allowed transition-all inline-flex items-center justify-center gap-2">
+            <span>Comenzar Taller con el Simulador (Hito 1)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 1: MISIÓN 1 (Tokens & Embeddings) -->
+    <div id="tabContent-fase1" class="tab-pane hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-accent-50 border border-accent-200 text-accent-700 text-xs font-bold">Fase A · 5 minutos</span>
+              <span class="text-slate-500 text-xs font-medium">Entrada del modelo</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Hito 1: La Aduana del Texto (Tokens y Embeddings)</h3>
+          </div>
+          <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-brand-600 hover:text-brand-700 underline font-semibold">
+            Ir al bloque "Embedding" en el simulador &rarr;
+          </a>
+        </div>
+
+        <!-- Concepto clave & instrucciones -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h4 class="text-sm font-bold text-accent-700 flex items-center gap-2">
+              <svg class="w-4 h-4 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              ¿Qué debemos entender aquí?
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Un modelo de lenguaje no comprende letras sueltas ni palabras como tal. Divide el texto en fragmentos llamados <strong class="text-slate-900">tokens</strong> (mediante BPE - Byte Pair Encoding) y a cada uno le asigna una lista de 768 números iniciales (<strong class="text-slate-900">embedding</strong>) que actúa como sus "coordenadas" de significado inicial.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h4 class="text-sm font-bold text-brand-700 flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+              Pasos en Transformer Explainer:
+            </h4>
+            <ol class="text-xs sm:text-sm text-slate-600 space-y-1 list-decimal list-inside">
+              <li>Haz clic en el cuadro de texto superior e introduce tus frases.</li>
+              <li>Pasa el ratón por encima del bloque izquierdo <strong class="text-slate-900">Embedding</strong>.</li>
+              <li>Observa los colores de los tokens y la tira del mapa de calor numérico (768 valores).</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Retos de Exploración Guiada -->
+        <div class="space-y-4">
+          <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">!</span>
+            Retos del Hito 1 (Probar en vivo)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Reto 1 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-brand-700 uppercase tracking-wide">Reto 1 · Granularidad BPE</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Escribe palabras compuestas o técnicas en español: <br>
+                <code class="text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded text-xs font-semibold">"Polimorfismo"</code>, 
+                <code class="text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded text-xs font-semibold">"Desestructuración"</code> o 
+                <code class="text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded text-xs font-semibold">"Supercomputación"</code>.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Fíjate en:</strong> ¿En cuántas cajas de color (*tokens*) divide el modelo esa única palabra? ¿Conserva el espacio o las tildes como parte del token?
+              </div>
+            </div>
+
+            <!-- Reto 2 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-brand-700 uppercase tracking-wide">Reto 2 · Vector de Embedding</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Coloca el cursor sobre la tira rectangular de números (el vector) de cualquiera de los tokens generados.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Fíjate en:</strong> Cada casilla es un número decimal entre -1.0 y 1.0. Esos 768 números son fijos para esa palabra independientemente de dónde esté situada en la frase.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta de Control para la Pareja -->
+        <div class="p-4 rounded-xl bg-brand-50/60 border border-brand-200 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-brand-900">Pregunta de Control (Reflexión individual):</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 italic">
+            "¿Por qué los creadores del modelo prefirieron usar un tokenizador por subpalabras (BPE) en lugar de guardar palabras enteras de diccionario o ir letra a letra?"
+          </p>
+          <div class="pt-1">
+            <button onclick="toggleAnswer('ans1')" class="text-xs text-brand-600 hover:text-brand-700 font-semibold flex items-center gap-1">
+              <span>Ver pista pedagógica</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="ans1" class="hidden mt-2 p-3 rounded-lg bg-white border border-brand-200 text-xs text-slate-600 space-y-1 shadow-xs">
+              <strong class="text-brand-800">Equilibrio óptimo:</strong> Si usáramos palabras completas, el vocabulario sería infinito y fallaría con palabras nuevas (error <em>Out Of Vocabulary</em>). Si usáramos letras individuales, las secuencias serían gigantescas y el coste computacional saturaría la memoria. Las subpalabras combinan lo mejor de ambos mundos.
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('fase2')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+            <span>Siguiente Fase: Mecanismo de Atención (15 min)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: MISIÓN 2 (Mecanismo de Atención) -->
+    <div id="tabContent-fase2" class="tab-pane hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold">Fase B · 15 minutos</span>
+              <span class="text-slate-500 text-xs font-medium">Contextualización interna</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Hito 2: La Sala de Máquinas (Mecanismo de Atención)</h3>
+          </div>
+          <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-brand-600 hover:text-brand-700 underline font-semibold">
+            Ir al bloque "Self Attention" en el simulador &rarr;
+          </a>
+        </div>
+
+        <!-- Concepto clave & instrucciones -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h4 class="text-sm font-bold text-purple-700 flex items-center gap-2">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              La gran idea: Las palabras se hablan
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Los embeddings iniciales son ciegos al contexto. El bloque de <strong class="text-slate-900">Autoatención (Self-Attention)</strong> calcula cuánto debe influir cada palabra en las demás. No memoricéis matrices: mirad los colores. <em>Un color lila más intenso significa mayor transferencia de información</em>.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h4 class="text-sm font-bold text-brand-700 flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+              Recomendación para este ejercicio:
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Dado que GPT-2 Small fue entrenado con un corpus mayoritariamente en inglés, para apreciar la atención semántica con nitidez introduce frases cortas como:
+              <br><code class="text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded text-xs font-semibold">"The blue robot fixed the old machine"</code> o <code class="text-brand-700 bg-brand-50 border border-brand-200 px-1.5 py-0.5 rounded text-xs font-semibold">"The bank of the river was wet"</code>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Retos de la Misión 2 -->
+        <div class="space-y-4">
+          <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">!</span>
+            Retos del Hito 2 (Exploración guiada)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Reto A -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-purple-700 uppercase tracking-wide">Reto 1 · Quién mira a quién</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Pasa el ratón sobre un sustantivo (ej. <em class="text-slate-900 font-medium">"robot"</em> o <em class="text-slate-900 font-medium">"machine"</em>).
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Observa:</strong> Sigue las líneas hacia las columnas superiores de la cuadrícula (**Attention Pattern**). ¿Qué palabras brillan con mayor intensidad lila? ¿El adjetivo envía información hacia su sustantivo?
+              </div>
+            </div>
+
+            <!-- Reto B -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-purple-700 uppercase tracking-wide">Reto 2 · Especialización</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Cambia de cabeza utilizando las flechas inferiores: <code class="text-xs bg-slate-100 border border-slate-200 px-1 rounded font-semibold text-slate-700">Head 1</code>, <code class="text-xs bg-slate-100 border border-slate-200 px-1 rounded font-semibold text-slate-700">Head 2</code> ... hasta la 12.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Observa:</strong> Una cabeza conecta palabras contiguas (sintaxis local), otra mira hacia el inicio de la frase y otra conecta entidades. Cada cabeza "se especializa" en un tipo de relación.
+              </div>
+            </div>
+
+            <!-- Reto C -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-purple-700 uppercase tracking-wide">Reto 3 · Profundidad</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Cambia de bloque: salta de <code class="text-xs bg-slate-100 border border-slate-200 px-1 rounded font-semibold text-slate-700">Block 1</code> al <code class="text-xs bg-slate-100 border border-slate-200 px-1 rounded font-semibold text-slate-700">Block 6</code> o <code class="text-xs bg-slate-100 border border-slate-200 px-1 rounded font-semibold text-slate-700">12</code>.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Observa:</strong> En capas iniciales se atienden patrones gramaticales simples. En capas profundas, los vectores ya han integrado contexto abstracto de toda la oración.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta de Control para la Pareja -->
+        <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
+          <span class="text-sm font-bold text-purple-900">Pregunta de Control (Reflexión individual):</span>
+          <p class="text-xs sm:text-sm text-slate-700 italic">
+            "Si el modelo tuviera una única cabeza de atención en lugar de 12 cabezas en paralelo, ¿qué capacidad perdería al interpretar un texto largo y complejo?"
+          </p>
+          <div class="pt-1">
+            <button onclick="toggleAnswer('ans2')" class="text-xs text-purple-700 hover:text-purple-800 font-semibold flex items-center gap-1">
+              <span>Ver pista pedagógica</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="ans2" class="hidden mt-2 p-3 rounded-lg bg-white border border-purple-200 text-xs text-slate-600 space-y-1 shadow-xs">
+              <strong class="text-purple-800">Múltiples perspectivas simultáneas:</strong> Una única cabeza se vería forzada a promediar todas las relaciones lingüísticas en una sola matriz (perdiendo matices). Al tener 12 cabezas, una puede centrarse en concordancias sujeto-verbo, otra en relaciones temporales y otra en resolver pronombres ("él", "suya") al mismo tiempo sin interferir entre sí.
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="switchTab('fase1')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all border border-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Fase Anterior</span>
+          </button>
+          <button onclick="switchTab('fase3')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+            <span>Siguiente Fase: Hiperparámetros y Muestreo (10 min)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: MISIÓN 3 (Probabilidades y Muestreo) -->
+    <div id="tabContent-fase3" class="tab-pane hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">Fase C · 10 minutos</span>
+              <span class="text-slate-500 text-xs font-medium">Salida y generación</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Hito 3: La Mesa de Mezclas (Probabilidades y Muestreo)</h3>
+          </div>
+          <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-brand-600 hover:text-brand-700 underline font-semibold">
+            Ir a "Probabilities / Softmax" en el simulador &rarr;
+          </a>
+        </div>
+
+        <!-- Guía Conceptual Expandida: Lo que no vimos en el vídeo de Dot CSV -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/50 border border-emerald-200/90 space-y-4 shadow-xs">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider">Conceptos Clave de Inferencia</span>
+            <span class="text-xs text-slate-500 font-medium">De las matrices del modelo a la palabra final generada</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+            ¿Cómo decide la IA qué palabra escribir? (El paso que faltaba en el vídeo)
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            En el vídeo de Dot CSV vimos cómo el Transformer procesa las palabras mediante atención y redes feed-forward hasta su última capa. Sin embargo, el vídeo se detiene antes de abordar un aspecto esencial para el desarrollo práctico: <strong>cómo un modelo generativo selecciona el siguiente token durante la inferencia</strong>. Esta etapa no forma parte de los pesos neuronales fijos, sino de la <em>estrategia de muestreo (decoding)</em> que configuramos como desarrolladores.
+          </p>
+
+          <!-- Cuadrícula pedagógica de los 4 conceptos -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            
+            <!-- Tarjeta 1: Logits y Softmax -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-mono font-bold text-xs">1</span>
+                <h5 class="text-xs sm:text-sm font-bold text-slate-900">Logits vs. Probabilidades (Softmax)</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                La última capa proyecta el vector final del texto contra los 50.257 tokens del vocabulario de GPT-2. Cada palabra recibe una puntuación numérica en bruto llamada <strong>logit</strong> (pueden ser números como <code class="bg-slate-100 text-slate-700 px-1 py-0.5 rounded text-[11px] font-mono">-136.68</code> o <code class="bg-slate-100 text-slate-700 px-1 py-0.5 rounded text-[11px] font-mono">15.2</code>).
+              </p>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                👉 <strong>Softmax:</strong> Transforma esos logits en una ruleta de porcentajes que suman exactamente <strong>100%</strong>, convirtiendo las puntuaciones en probabilidades reales de elección.
+              </div>
+            </div>
+
+            <!-- Tarjeta 2: Temperatura -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-mono font-bold text-xs">2</span>
+                <h5 class="text-xs sm:text-sm font-bold text-slate-900">Temperatura (T): Modulador de la Curva</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Matemáticamente, la temperatura <em>divide los logits antes de Softmax</em> (<code class="bg-slate-100 text-slate-700 px-1 py-0.5 rounded text-[11px] font-mono">logit / T</code>). Altera la distancia relativa entre el candidato más votado y los demás:
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                <li><strong>T = 0 (Greedy / Determinista):</strong> El favorito acapara casi el 100%. Salida predecible y estricta.</li>
+                <li><strong>T = 0.7 - 0.8:</strong> Equilibrio ideal entre cohesión lógica y riqueza léxica.</li>
+                <li><strong>T ≥ 1.3 (Caótico):</strong> Aplana la curva; los tokens raros ganan opciones y el texto se vuelve impredecible o incoherente.</li>
+              </ul>
+            </div>
+
+            <!-- Tarjeta 3: Top-k y Top-p -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center font-mono font-bold text-xs">3</span>
+                <h5 class="text-xs sm:text-sm font-bold text-slate-900">Filtros de Seguridad: Top-k y Top-p</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Evitan que el modelo seleccione palabras disparatadas de la "cola larga" del vocabulario:
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1.5">
+                <li><strong class="text-slate-900">Top-k:</strong> Conserva únicamente los <em>k</em> candidatos con mayor probabilidad (ej. los 5 mejores) y descarta todos los demás fijándolos a probabilidad 0%.</li>
+                <li><strong class="text-slate-900">Top-p (Nucleus):</strong> Suma las probabilidades de los mejores tokens hasta alcanzar un porcentaje acumulado (ej. 90%). El número de candidatos admitidos varía de forma dinámica.</li>
+              </ul>
+            </div>
+
+            <!-- Tarjeta 4: Inferencia vs Entrenamiento -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center font-mono font-bold text-xs">4</span>
+                <h5 class="text-xs sm:text-sm font-bold text-slate-900">Parámetros de Inferencia vs. Pesos</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Es fundamental comprender que <strong>mover la temperatura o el Top-k no reentrena la red ni modifica sus matrices de pesos</strong>.
+              </p>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                💡 <em>Analogía técnica:</em> El Transformer es el motor que calcula las opciones; la Temperatura y el Top-k son la <strong>caja de cambios exterior</strong> con la que el programador ajusta el comportamiento del sistema.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Mini Simulador de Temperatura Interactivo incrustado -->
+        <div class="bg-white border border-brand-200 rounded-xl p-5 space-y-3 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-brand-800 uppercase tracking-wide">Mini-Laboratorio Interactivo de Temperatura</span>
+            <span id="tempValueBadge" class="text-xs font-mono font-bold bg-brand-50 border border-brand-200 text-brand-700 px-2 py-0.5 rounded">T = 0.8</span>
+          </div>
+          
+          <div class="space-y-1">
+            <label class="text-xs text-slate-500 flex justify-between font-medium">
+              <span>Deslizador de Temperatura:</span>
+              <span class="text-slate-400 text-[11px]">0.0 (determinista) &rarr; 2.0 (caótico)</span>
+            </label>
+            <input id="demoTempSlider" type="range" min="0" max="2" step="0.1" value="0.8" oninput="updateDemoSoftmax(this.value)" 
+                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600">
+          </div>
+
+          <!-- Barras reactivas de probabilidad -->
+          <div class="space-y-2 pt-1 text-xs">
+            <div class="space-y-1">
+              <div class="flex justify-between text-slate-700">
+                <span class="font-mono text-brand-700 font-semibold">1. "fixed" (candidato más probable)</span>
+                <span id="prob1" class="font-mono font-bold text-slate-900">54.2%</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                <div id="bar1" class="h-full bg-brand-600 transition-all duration-200" style="width: 54.2%;"></div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-slate-700">
+                <span class="font-mono text-slate-600">2. "repaired" (segundo candidato)</span>
+                <span id="prob2" class="font-mono font-bold text-slate-900">31.4%</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                <div id="bar2" class="h-full bg-indigo-500 transition-all duration-200" style="width: 31.4%;"></div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-slate-700">
+                <span class="font-mono text-slate-500">3. "destroyed" (candidato raro)</span>
+                <span id="prob3" class="font-mono font-bold text-slate-900">14.4%</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                <div id="bar3" class="h-full bg-slate-400 transition-all duration-200" style="width: 14.4%;"></div>
+              </div>
+            </div>
+          </div>
+          <p id="tempExplanation" class="text-[11px] text-brand-800 italic pt-1 leading-snug">
+            Mueve el deslizador para ver cómo cambia la diferencia entre el 1º y los siguientes candidatos.
+          </p>
+        </div>
+
+        <!-- Retos Prácticos en Transformer Explainer -->
+        <div class="space-y-4">
+          <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs font-bold">!</span>
+            Retos del Hito 3 (Ejecutar en Transformer Explainer)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Reto 1 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wide">Reto 1 · El Freno Determinista</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Pon la <strong class="text-slate-900">Temperature en 0.0</strong> en la barra superior. Pulsa <code class="text-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded font-semibold text-slate-800">Generate</code> tres veces seguidas borrando el token generado.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Comprueba:</strong> ¿Cambia alguna vez la palabra elegida? ¿A qué porcentaje sube la barra de probabilidad del primer candidato?
+              </div>
+            </div>
+
+            <!-- Reto 2 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wide">Reto 2 · Curva Aplanada</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Sube la <strong class="text-slate-900">Temperature a 1.3 o 1.5</strong>.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Comprueba:</strong> Fíjate en la tabla de probabilidades de la derecha. ¿La distancia porcentual entre el 1º y el 5º candidato se amplía o se reduce? ¿Por qué la salida puede volverse incoherente?
+              </div>
+            </div>
+
+            <!-- Reto 3 -->
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wide">Reto 3 · Filtros Top-k y Top-p</span>
+                <input type="checkbox" onchange="updateProgress()" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Activa el muestreo <strong class="text-slate-900">Top-k con k = 3</strong> y observa la columna de la fórmula.
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                🔍 <strong>Comprueba:</strong> ¿Qué valor reciben los candidatos situados a partir del puesto 4? (Pasan a recibir probabilidad 0% o logit $-\infty$).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso de Uso Profesional en FP -->
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <span class="text-sm font-bold text-emerald-900">Caso de Uso Profesional (Perfil Técnico):</span>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Una empresa te contrata para implementar dos soluciones LLM:
+            <br>
+            <strong>A)</strong> Un generador de consultas SQL estrictas a partir de esquemas relacionales.
+            <br>
+            <strong>B)</strong> Un agente para lluvia de ideas de campañas publicitarias.
+            <br>
+            <em>¿Qué configuración de Temperatura y Top-k aplicarías a cada uno y por qué? Analízalo antes de rellenar la hoja.</em>
+          </p>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="switchTab('fase2')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all border border-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Fase Anterior</span>
+          </button>
+          <button onclick="switchTab('fase4')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+            <span>Ir al Entregable Digital</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: ENTREGABLE / HOJA DE MISIÓN DIGITAL -->
+    <div id="tabContent-fase4" class="tab-pane hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">Fase D · Cierre (3 min)</span>
+              <span class="text-slate-500 text-xs font-medium">Registro técnico de resultados</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Hoja del taller: Explorando un Transformer en Vivo</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copySubmissionToClipboard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 transition-all">
+              <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              <span>Copiar al Portapapeles</span>
+            </button>
+            <button onclick="downloadSubmissionText()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Descargar .TXT</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          Rellena los campos con tus hallazgos directamente en este formulario. Puedes descargar el archivo o copiarlo al portapapeles para pegarlo en la entrega de Aules o tu cuaderno técnico.
+        </p>
+
+        <!-- Formulario Interactivo -->
+        <form id="missionForm" class="space-y-6" onsubmit="event.preventDefault()">
+          
+          <!-- Metadatos del Alumno -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-slate-700">Nombre y Apellidos del Alumno/a:</label>
+              <input type="text" id="teamMembers" placeholder="Ej. Ana García" 
+                     class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-slate-700">Grupo / Fecha:</label>
+              <input type="text" id="teamDate" value="CE Inteligencia Artificial - CIPFP Mislata" 
+                     class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+            </div>
+          </div>
+
+          <!-- Sección 0: Cuestionario Previo (Autoevaluación del Vídeo) -->
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between text-sm font-bold text-red-700">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-800 flex items-center justify-center text-xs font-bold">0</span>
+                <span>EVALUACIÓN PREVIA DEL VÍDEO (Dot CSV)</span>
+              </div>
+              <span id="formQuizScoreDisplay" class="text-xs font-mono font-bold bg-white px-2.5 py-1 rounded-md border border-slate-200 text-slate-700">
+                Puntuación: 0 / 10
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Este resultado se actualiza automáticamente con las respuestas que hayas marcado en la pestaña inicial de autoevaluación.
+            </p>
+          </div>
+
+          <!-- Sección 1: Tokenización -->
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-accent-700">
+              <span class="w-5 h-5 rounded-full bg-accent-100 text-accent-800 flex items-center justify-center text-xs font-bold">1</span>
+              TOKENIZACIÓN & EMBEDDINGS (Fase A)
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2 space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Texto / Frase probada en el simulador:</label>
+                <input type="text" id="q1_text" placeholder="Ej. El polimorfismo facilita la extensibilidad" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Nº Palabras vs. Nº Tokens:</label>
+                <input type="text" id="q1_counts" placeholder="Ej. 5 palabras / 9 tokens" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs text-slate-600 font-medium">¿Qué palabra fue fragmentada en más piezas y por qué crees que ocurrió?:</label>
+              <textarea id="q1_reflection" rows="2" placeholder="Escribe tu conclusión rápida..." 
+                        class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"></textarea>
+            </div>
+          </div>
+
+          <!-- Sección 2: Mecanismo de Atención -->
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-purple-700">
+              <span class="w-5 h-5 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-xs font-bold">2</span>
+              MECANISMO DE ATENCIÓN (Fase B)
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs text-slate-600 font-medium">En tu frase, ¿qué palabra recibe mayor peso de atención sobre el sustantivo principal?:</label>
+              <input type="text" id="q2_highestAttention" placeholder="Ej. 'blue' y 'old' reciben mayor peso sobre 'robot'" 
+                     class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs text-slate-600 font-medium">Al cambiar entre diferentes Cabezas (ej. Cabeza 1 vs. Cabeza 5 o 7), ¿qué diferencias de conexión has observado?:</label>
+              <textarea id="q2_headsDiff" rows="2" placeholder="Ej. La Cabeza 1 conecta palabras contiguas mientras la Cabeza 7 atiende al inicio de la frase..." 
+                        class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"></textarea>
+            </div>
+          </div>
+
+          <!-- Sección 3: Parámetros de Generación -->
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-emerald-700">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">3</span>
+              PARÁMETROS DE GENERACIÓN & MUESTREO (Fase C)
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Token candidato nº 1 antes de pulsar Generate:</label>
+                <input type="text" id="q3_topCandidate" placeholder="Ej. 'fixed' (52.6%)" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Con Temperatura = 0, ¿cambia el resultado al generar 3 veces?:</label>
+                <input type="text" id="q3_t0Behavior" placeholder="Ej. No cambia, siempre es 100% determinista" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs text-slate-600 font-medium">Con Temperatura = 1.3, ¿qué le sucede a la diferencia entre el 1º y los siguientes candidatos?:</label>
+              <textarea id="q3_tHighBehavior" rows="2" placeholder="Ej. La distribución se aplana y los tokens infrecuentes ganan opciones de salir..." 
+                        class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"></textarea>
+            </div>
+          </div>
+
+          <!-- Sección 4: Conclusión Profesional -->
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-amber-700">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">4</span>
+              CONCLUSIÓN DE APLICACIÓN TÉCNICA
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Configuración bot SQL (código estricto):</label>
+                <input type="text" id="q4_sqlConfig" placeholder="Ej. Temp = 0.0 o 0.1 | Top-k = 1 o 2" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs text-slate-600 font-medium">Configuración bot Brainstorming creativo:</label>
+                <input type="text" id="q4_creativeConfig" placeholder="Ej. Temp = 0.8 o 1.1 | Top-p = 0.9" 
+                       class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Aula Help & Troubleshooting Accordion -->
+    <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <details class="group">
+        <summary class="flex justify-between items-center font-semibold cursor-pointer list-none text-slate-700 text-xs sm:text-sm">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>¿Problemas en el aula técnica? Guía de Incidencias Frecuentes</span>
+          </span>
+          <span class="transition group-open:rotate-180 text-slate-500">
+            <svg fill="none" height="20" stroke="currentColor" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </span>
+        </summary>
+        <div class="text-slate-600 text-xs mt-3 pt-3 border-t border-slate-100 space-y-2 leading-relaxed">
+          <p><strong class="text-slate-900">1. El simulador va lento en el PC del aula:</strong> Reduce la frase en el cuadro superior a un máximo de 5 o 6 palabras. Esto aligera enormemente la matriz de cálculo en GPUs compartidas o modestas.</p>
+          <p><strong class="text-slate-900">2. Frases en español dan comportamientos raros:</strong> GPT-2 Small fue entrenado con texto en inglés. Al escribir en español genera muchos más subtokens. Es normal y pedagógico: para ver la atención semántica con claridad, prueba con inglés básico.</p>
+          <p><strong class="text-slate-900">3. ¿Qué hago si me pierdo en las matrices numéricas?:</strong> No intentes memorizar las multiplicaciones $Q \times K^T$. Mira la intensidad del color lila: más oscuro = mayor atención.</p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Toast message notification box -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-white border border-brand-300 text-slate-800 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
+    <div class="w-2.5 h-2.5 rounded-full bg-brand-600"></div>
+    <span id="toastMessage" class="text-xs sm:text-sm font-medium">Notificación</span>
+  </div>
+
+  <script>
+    // 10 Faithful Questions based strictly on the 2 Dot CSV videos:
+    // Video 1 (aL-EmKuB078) & Video 2 (xi94v_jl26U).
+    // Options balanced in length; correct answers distributed evenly across indices 0, 1, 2, 3.
+    const quizQuestions = [
+      {
+        id: 1,
+        source: "Vídeo 1",
+        question: "1. Según explica Dot CSV en el primer vídeo, ¿cuál era la principal limitación de las Redes Neuronales Recurrentes (RNNs y LSTMs)?",
+        options: [
+          "Su incapacidad matemática para generar vectores densos de embedding sin recurrir a diccionarios sintácticos externos.",
+          "La imposibilidad de aplicar funciones de activación no lineales en aquellas oraciones con más de diez palabras consecutivas.",
+          "Su procesamiento estrictamente secuencial palabra por palabra, lo que impedía aprovechar la paralelización masiva de las GPUs.",
+          "Su dependencia obligada de capas convolucionales bidimensionales que saturaban el ancho de banda de la memoria del sistema."
+        ],
+        correct: 2,
+        explanation: "En las RNNs y LSTMs, procesar la palabra t exige haber completado el cálculo de la palabra t-1. Este cuello de botella secuencial impedía aprovechar el cálculo paralelo masivo de las GPUs y condensaba todo el historial en un vector fijo con pérdida de información a largo plazo."
+      },
+      {
+        id: 2,
+        source: "Vídeo 1",
+        question: "2. ¿Qué propuesta disruptiva introdujo el artículo de Google de 2017 titulado 'Attention Is All You Need'?",
+        options: [
+          "Añadir compuertas de memoria adicionales en cada celda LSTM para acelerar los cálculos de recurrencia temporal.",
+          "Eliminar completamente la recurrencia y las convoluciones, basando toda la arquitectura en mecanismos de atención en paralelo.",
+          "Reemplazar los vectores continuos por matrices booleanas fijas calculadas previamente con algoritmos TF-IDF tradicionales.",
+          "Combinar redes autorregresivas unidireccionales con clasificadores bayesianos clásicos para minimizar la latencia de respuesta."
+        ],
+        correct: 1,
+        explanation: "Vaswani et al. (Google, 2017) propusieron eliminar por completo los bucles de recurrencia y las operaciones convolucionales, demostrando que un mecanismo de atención paralelizable era suficiente para capturar relaciones entre palabras con mayor velocidad y precisión."
+      },
+      {
+        id: 3,
+        source: "Vídeo 1",
+        question: "3. En la analogía de Dot CSV con motores de búsqueda o bases de datos, ¿qué papel cumple cada vector (Query, Key y Value)?",
+        options: [
+          "Query es la consulta que lanza una palabra, Key es la clave que ofrecen las demás y Value la información real a transferir.",
+          "Query representa la predicción final en el idioma destino, Key el token en el vocabulario y Value la temperatura del muestreo.",
+          "Query es la tasa de aprendizaje del optimizador, Key el gradiente retropropagado y Value la posición del token en el texto.",
+          "Query es el embedding inicial estático, Key la proyección intermedia en la capa lineal y Value el cálculo de la entropía cruzada."
+        ],
+        correct: 0,
+        explanation: "La palabra genera una Query ('¿quién me aporta contexto?'). Esta consulta se contrasta con las Keys de todas las demás palabras. Si Query y Key coinciden (alto producto punto), se extrae una proporción equivalente del Value, que contiene la información que se suma al vector."
+      },
+      {
+        id: 4,
+        source: "Vídeo 1",
+        question: "4. ¿Por qué en la fórmula de atención se divide el producto escalar (Q · K^T) entre la raíz de la dimensión (√d_k) antes de Softmax?",
+        options: [
+          "Para convertir los resultados en números enteros positivos y simplificar las multiplicaciones matriciales en el hardware gráfico.",
+          "Para obligar a que las dimensiones de las matrices de entrada coincidan exactamente con la cantidad de cabezas de atención del bloque.",
+          "Para suprimir los números negativos resultantes de la multiplicación y evitar la necesidad de aplicar capas de normalización residual.",
+          "Para evitar que valores muy altos saturen la función Softmax en regiones casi planas, lo que frenaría el entrenamiento del modelo."
+        ],
+        correct: 3,
+        explanation: "Al multiplicar vectores de cientos de dimensiones, los productos escalares crecen mucho. Si se pasan directamente a Softmax, la función se satura en valores extremos (gradientes casi nulos), provocando el problema de desvanecimiento del gradiente. El factor 1/√d_k estabiliza la varianza."
+      },
+      {
+        id: 5,
+        source: "Vídeo 1",
+        question: "5. ¿Cuál es la principal ventaja técnica de utilizar Atención Multicabezal (Multi-Head Attention) según se detalla en el vídeo 1?",
+        options: [
+          "Asignar una cabeza de procesamiento exclusiva y aislada para cada uno de los idiomas reconocidos en el dataset de entrenamiento.",
+          "Proyectar las palabras en diferentes subespacios para que el modelo aprenda tipos diversos de relaciones lingüísticas en paralelo.",
+          "Reducir a una doceava parte la cantidad total de memoria de vídeo que la tarjeta gráfica requiere durante la fase de inferencia.",
+          "Prescindir de las capas lineales feed-forward y de las conexiones residuales en cada bloque repetido de la red neuronal."
+        ],
+        correct: 1,
+        explanation: "En lugar de un único cálculo de atención que promediaría todas las relaciones, el modelo proyecta los datos en múltiples cabezas independientes (h cabezas). Una cabeza puede aprender relaciones gramaticales (sujeto-verbo), otra relaciones posicionales y otra referencias semánticas distantes simultáneamente."
+      },
+      {
+        id: 6,
+        source: "Vídeo 2",
+        question: "6. Al procesar todas las palabras de golpe en paralelo, ¿qué problema crítico surge y destaca Dot CSV al inicio del segundo vídeo?",
+        options: [
+          "La red requiere entrenar previamente un módulo recurrente complementario para determinar en qué punto termina cada oración.",
+          "Los tokens más extensos pierden sus sufijos morfológicos al realizar los productos escalares contra las matrices de proyección.",
+          "El modelo es ciego al orden de las palabras, procesando de idéntica manera frases con significados completamente contrarios.",
+          "El tamaño del vocabulario debe recortarse a la mitad para impedir que existan colisiones entre identificadores numéricos iguales."
+        ],
+        correct: 2,
+        explanation: "Dot CSV enfatiza que al tratar las palabras todas a la vez en operaciones matriciales paralelas, la red es invariante al orden: para ella 'el perro mordió al hombre' y 'el hombre mordió al perro' tendrían exactamente las mismas sumas si no se interviniera explícitamente."
+      },
+      {
+        id: 7,
+        source: "Vídeo 2",
+        question: "7. En el segundo vídeo, ¿por qué se utiliza una combinación de senos y cosenos para el Positional Encoding en lugar de contar 1, 2, 3...?",
+        options: [
+          "Porque mantiene los valores acotados entre -1 y 1 y permite al modelo inferir distancias relativas en secuencias de cualquier longitud.",
+          "Porque reduce el consumo energético en la GPU al transformar las operaciones trigonométricas en máscaras booleanas elementales.",
+          "Porque impide que los términos infrecuentes del vocabulario reciban una representación matemática dispersa con valores nulos.",
+          "Porque garantiza que la suma de las posiciones de todos los términos de una oración sume exactamente el 100% en la capa de salida."
+        ],
+        correct: 0,
+        explanation: "Usar números enteros (1, 2, 3...) haría que en frases largas los valores crecieran sin límite perjudicando la generalización; y normalizar entre 0 y 1 cambiaría el significado del paso según la longitud del texto. Los senos y cosenos a distintas frecuencias oscilan entre -1 y 1 como un cuentakilómetros, permitiendo al modelo atender a distancias relativas constantes."
+      },
+      {
+        id: 8,
+        source: "Vídeo 2",
+        question: "8. Según explica Dot CSV en el recorrido arquitectónico del segundo vídeo, ¿para qué sirven las conexiones residuales (Add & Norm)?",
+        options: [
+          "Para restar la información posicional antes de cada capa, evitando que el modelo memorice el orden de las palabras a largo plazo.",
+          "Para transformar los números continuos en enteros discretos y simplificar los productos escalares en procesadores tradicionales.",
+          "Para sumar la entrada previa a la salida de cada bloque, permitiendo que el gradiente fluya sin desvanecerse en redes muy profundas.",
+          "Para descartar aquellos tokens cuya probabilidad calculada por Softmax sea inferior a la media de la distribución del vocabulario."
+        ],
+        correct: 2,
+        explanation: "Inspiradas en las redes ResNet, las conexiones residuales [x + Subcapa(x)] permiten que la información original viaje directamente sin verse alterada por completo, resolviendo el problema de la degradación del gradiente y haciendo viable entrenar modelos con decenas de capas profundas."
+      },
+      {
+        id: 9,
+        source: "Vídeo 2",
+        question: "9. En el Decodificador (Decoder), ¿qué particularidad tienen la Atención Enmascarada (Masked) y la Atención Cruzada (Cross-Attention)?",
+        options: [
+          "La máscara elimina las palabras anteriores ya generadas y la atención cruzada evalúa únicamente los sinónimos del idioma destino.",
+          "La máscara impide mirar tokens futuros durante el entrenamiento y la atención cruzada toma Queries del Decoder y Keys/Values del Encoder.",
+          "La máscara cifra los parámetros del modelo en memoria y la atención cruzada conecta las cabezas impares con las pares del bloque.",
+          "La máscara suprime los signos de puntuación y la atención cruzada sustituye la función Softmax por un filtro completamente determinista."
+        ],
+        correct: 1,
+        explanation: "La Masked Attention oculta con valores -infinito las posiciones futuras para que el modelo aprenda a predecir sin hacer 'trampas' durante el entrenamiento causal. La Cross-Attention conecta ambos mundos: el Decoder formula la consulta (Query) y busca en las claves (Keys) y contenidos (Values) procedentes del Encoder."
+      },
+      {
+        id: 10,
+        source: "Vídeo 2",
+        question: "10. Al final del segundo vídeo, Dot CSV presenta las familias de modelos nacidas del Transformer. ¿Qué diferencia a BERT de GPT?",
+        options: [
+          "BERT utiliza únicamente capas convolucionales para visión artificial, mientras que GPT usa redes recurrentes para sonido y voz.",
+          "BERT prescinde de la atención multicabezal para ganar memoria, mientras que GPT entrena sin embeddings ni positional encoding.",
+          "BERT está diseñado exclusivamente para traducción directa bidireccional, mientras que GPT solo clasifica opiniones positivas o negativas.",
+          "BERT es solo Encoder (atención bidireccional para comprender texto), mientras que GPT es solo Decoder (generación autorregresiva)."
+        ],
+        correct: 3,
+        explanation: "Como concluye Dot CSV, la arquitectura original de 2017 se bifurcó: BERT aprovecha solo el bloque Encoder con atención bidireccional completa para entender, extraer características y clasificar texto; mientras que la familia GPT utiliza solo el Decoder autorregresivo (con máscara causal) para generar texto token a token."
+      }
+    ];
+
+    let userQuizState = {}; // { qIndex: selectedOptionIndex }
+    let isWorkshopUnlocked = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const answered = userQuizState[idx] !== undefined;
+        const userChoice = userQuizState[idx];
+        const isCorrect = answered && userChoice === q.correct;
+
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-xl border transition-all ${
+          answered 
+            ? (isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-red-50/40 border-red-200')
+            : 'bg-white border-slate-200 shadow-xs'
+        }`;
+
+        let optionsHtml = '';
+        q.options.forEach((opt, optIdx) => {
+          let btnStyle = 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700';
+          let iconHtml = `<span class="w-5 h-5 rounded-full border border-slate-300 text-[11px] font-bold flex items-center justify-center text-slate-500">${String.fromCharCode(65 + optIdx)}</span>`;
+
+          if (answered) {
+            if (optIdx === q.correct) {
+              btnStyle = 'bg-emerald-100/80 border-emerald-400 text-emerald-900 font-semibold';
+              iconHtml = `<span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">✓</span>`;
+            } else if (optIdx === userChoice) {
+              btnStyle = 'bg-red-100/80 border-red-400 text-red-900 font-semibold';
+              iconHtml = `<span class="w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center">✗</span>`;
+            } else {
+              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+            }
+          }
+
+          optionsHtml += `
+            <button onclick="handleQuizAnswer(${idx}, ${optIdx})" 
+                    ${answered ? 'disabled' : ''}
+                    class="w-full text-left p-3 rounded-lg border text-xs sm:text-sm flex items-start gap-3 transition-all ${btnStyle}">
+              ${iconHtml}
+              <span class="flex-1 leading-relaxed">${opt}</span>
+            </button>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (answered) {
+          feedbackHtml = `
+            <div class="mt-3 p-3 rounded-lg border text-xs leading-relaxed ${
+              isCorrect ? 'bg-emerald-100/60 border-emerald-300 text-emerald-900' : 'bg-red-100/60 border-red-300 text-red-900'
+            }">
+              <strong class="font-bold">${isCorrect ? '¡Respuesta correcta!' : 'Respuesta incorrecta.'}</strong> 
+              <span>${q.explanation}</span>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${answered ? (isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800') : 'bg-slate-100 text-slate-600'}">
+                Pregunta ${idx + 1} de 10
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded">
+                ${q.source}
+              </span>
+            </div>
+            ${answered ? `<span class="text-xs font-semibold ${isCorrect ? 'text-emerald-700' : 'text-red-700'}">${isCorrect ? '+1 punto' : '0 puntos'}</span>` : ''}
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 mb-3 leading-snug">${q.question}</p>
+          <div class="space-y-2">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateQuizSummary();
+    }
+
+    function handleQuizAnswer(qIndex, optionIndex) {
+      if (userQuizState[qIndex] !== undefined) return;
+      userQuizState[qIndex] = optionIndex;
+      renderQuiz();
+      updateProgress();
+    }
+
+    function updateQuizSummary() {
+      const answeredKeys = Object.keys(userQuizState);
+      const totalAnswered = answeredKeys.length;
+      let score = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        if (userQuizState[idx] === q.correct) {
+          score++;
+        }
+      });
+
+      const scoreDisplay = document.getElementById('quizScoreCount');
+      if (scoreDisplay) scoreDisplay.innerText = score;
+
+      const formScore = document.getElementById('formQuizScoreDisplay');
+      if (formScore) formScore.innerText = `Puntuación: ${score} / 10 aciertos (${totalAnswered}/10 respondidas)`;
+
+      const badgeTab = document.getElementById('quizBadgeTab');
+      if (badgeTab) {
+        badgeTab.innerText = `${score}/10 Aciertos`;
+        if (totalAnswered === 10) {
+          badgeTab.className = score >= 7 
+            ? 'text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full font-bold'
+            : 'text-xs bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-full font-bold';
+        }
+      }
+
+      const statusIcon = document.getElementById('quizStatusIcon');
+      const badgeStatus = document.getElementById('quizBadgeStatus');
+      const bannerTitle = document.getElementById('quizBannerTitle');
+      const bannerSubtitle = document.getElementById('quizBannerSubtitle');
+      const continueBtn = document.getElementById('btnContinueToSim');
+
+      if (badgeStatus) badgeStatus.innerText = `${totalAnswered}/10`;
+
+      if (totalAnswered === 10) {
+        if (continueBtn) {
+          continueBtn.disabled = false;
+          continueBtn.classList.remove('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+          if (!isWorkshopUnlocked) {
+            continueBtn.classList.add('bg-brand-600', 'hover:bg-brand-700', 'text-white', 'shadow-md', 'shadow-brand-600/30');
+          }
+        }
+
+        if (statusIcon) {
+          statusIcon.className = 'w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center';
+        }
+
+        if (bannerTitle) bannerTitle.innerText = score >= 7 ? '¡Excelente preparación teórica!' : 'Cuestionario completado';
+        if (bannerSubtitle) {
+          bannerSubtitle.innerText = score >= 7
+            ? `Has acertado ${score} de 10 preguntas. Ya dominas la arquitectura fundamental para explorar el simulador.`
+            : `Has acertado ${score} de 10. Revisa las explicaciones para afianzar dudas antes de continuar.`;
+        }
+      } else {
+        if (continueBtn && !isWorkshopUnlocked) {
+          continueBtn.disabled = true;
+          continueBtn.classList.add('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+          continueBtn.classList.remove('bg-brand-600', 'hover:bg-brand-700', 'text-white', 'shadow-md');
+        }
+      }
+    }
+
+    function unlockWorkshop() {
+      isWorkshopUnlocked = true;
+
+      const workshopTabs = [
+        { id: 'fase1', label: 'Hito 1', badgeClass: 'text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium' },
+        { id: 'fase2', label: 'Hito 2', badgeClass: 'text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium' },
+        { id: 'fase3', label: 'Hito 3', badgeClass: 'text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium' },
+        { id: 'fase4', label: '3 min', badgeClass: 'text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-semibold' }
+      ];
+
+      workshopTabs.forEach(tab => {
+        const btn = document.getElementById('tabBtn-' + tab.id);
+        const badge = document.getElementById('badge-' + tab.id);
+        if (btn) {
+          btn.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-slate-100/70', 'text-slate-400');
+          btn.classList.add('bg-white', 'hover:bg-slate-50', 'text-slate-600', 'cursor-pointer');
+        }
+        if (badge) {
+          badge.innerHTML = tab.label;
+          badge.className = tab.badgeClass;
+        }
+      });
+
+      const continueBtn = document.getElementById('btnContinueToSim');
+      if (continueBtn) {
+        continueBtn.innerHTML = `
+          <span>✓ Taller Desbloqueado · Ir al Hito 1</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        `;
+        continueBtn.classList.remove('bg-brand-600', 'hover:bg-brand-700');
+        continueBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700', 'text-white');
+      }
+    }
+
+    function goToSimulatorHito1() {
+      const totalAnswered = Object.keys(userQuizState).length;
+      if (totalAnswered < 10) {
+        showToast('🔒 Responde a las 10 preguntas del cuestionario antes de poder comenzar el taller.');
+        return;
+      }
+      unlockWorkshop();
+      switchTab('fase1');
+      showToast('🎉 ¡Taller desbloqueado con éxito! Bienvenido al Hito 1.');
+    }
+
+    // Tab switching logic
+    function switchTab(tabId) {
+      if (tabId !== 'quiz' && !isWorkshopUnlocked) {
+        showToast('🔒 Debes completar las 10 preguntas y pulsar "Comenzar Taller..." para desbloquear esta sección.');
+        return;
+      }
+
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-brand-500', 'bg-brand-50/80', 'text-brand-900', 'shadow-sm');
+        if (!btn.classList.contains('cursor-not-allowed')) {
+          btn.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+        }
+      });
+
+      const selectedPane = document.getElementById('tabContent-' + tabId);
+      const selectedBtn = document.getElementById('tabBtn-' + tabId);
+
+      if (selectedPane && selectedBtn) {
+        selectedPane.classList.remove('hidden');
+        selectedBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+        selectedBtn.classList.add('active', 'border-brand-500', 'bg-brand-50/80', 'text-brand-900', 'shadow-sm');
+      }
+
+      window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+
+    // Toggle collapsible answers
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    // Interactive Demo Softmax Math-Free calculation
+    function updateDemoSoftmax(temp) {
+      const t = parseFloat(temp);
+      document.getElementById('tempValueBadge').innerText = `T = ${t.toFixed(1)}`;
+      
+      const logits = [3.2, 2.4, 1.2]; // candidate 1, candidate 2, candidate 3
+      let probs = [];
+
+      if (t === 0) {
+        probs = [100.0, 0.0, 0.0];
+        document.getElementById('tempExplanation').innerText = "T = 0 (Greedy): El candidato nº 1 se lleva el 100% de la probabilidad. Salida completamente determinista.";
+      } else {
+        const scaled = logits.map(l => Math.exp(l / t));
+        const sum = scaled.reduce((a, b) => a + b, 0);
+        probs = scaled.map(s => ((s / sum) * 100));
+
+        if (t >= 1.2) {
+          document.getElementById('tempExplanation').innerText = `T = ${t.toFixed(1)}: La curva se ha aplanado significativamente. Candidatos raros ganan opciones considerables.`;
+        } else {
+          document.getElementById('tempExplanation').innerText = `T = ${t.toFixed(1)}: Equilibrio natural entre coherencia y fluidez léxica.`;
+        }
+      }
+
+      document.getElementById('prob1').innerText = `${probs[0].toFixed(1)}%`;
+      document.getElementById('prob2').innerText = `${probs[1].toFixed(1)}%`;
+      document.getElementById('prob3').innerText = `${probs[2].toFixed(1)}%`;
+
+      document.getElementById('bar1').style.width = `${probs[0]}%`;
+      document.getElementById('bar2').style.width = `${probs[1]}%`;
+      document.getElementById('bar3').style.width = `${probs[2]}%`;
+    }
+
+    // Progress bar calculation (includes quiz + simulation checkboxes)
+    function updateProgress() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const checkedBoxes = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const totalBoxes = checkboxes.length;
+
+      const answeredQuiz = Object.keys(userQuizState).length;
+      const totalQuiz = quizQuestions.length;
+
+      // Weight: 40% quiz, 60% simulation checkboxes
+      const quizRatio = totalQuiz > 0 ? (answeredQuiz / totalQuiz) : 0;
+      const boxRatio = totalBoxes > 0 ? (checkedBoxes / totalBoxes) : 0;
+      const percentage = Math.round((quizRatio * 40) + (boxRatio * 60));
+
+      document.getElementById('progressBar').style.width = percentage + '%';
+      document.getElementById('progressPercentage').innerText = percentage + '%';
+    }
+
+    // Countdown Workshop Timer logic (30 minutes total)
+    let totalSeconds = 30 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').innerText = formatTime(totalSeconds);
+    }
+
+    document.getElementById('toggleTimerBtn').addEventListener('click', () => {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        document.getElementById('playIcon').classList.remove('hidden');
+        document.getElementById('pauseIcon').classList.add('hidden');
+        showToast('Temporizador en pausa');
+      } else {
+        isRunning = true;
+        document.getElementById('playIcon').classList.add('hidden');
+        document.getElementById('pauseIcon').classList.remove('hidden');
+        showToast('Temporizador iniciado (30 min)');
+        
+        timerInterval = setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            showToast('¡Tiempo concluido! Pasa a la puesta en común.');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      isRunning = false;
+      totalSeconds = 30 * 60;
+      updateTimerUI();
+      document.getElementById('playIcon').classList.remove('hidden');
+      document.getElementById('pauseIcon').classList.add('hidden');
+      showToast('Temporizador reiniciado a 30:00');
+    });
+
+    // Toast message trigger (no alert/confirm)
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      text.innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Export submission as text
+    function getSubmissionString() {
+      const team = document.getElementById('teamMembers').value || 'Sin especificar';
+      const date = document.getElementById('teamDate').value || 'Fecha actual';
+      
+      let quizScore = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userQuizState[idx] === q.correct) quizScore++;
+      });
+      const answeredQuiz = Object.keys(userQuizState).length;
+
+      const q1Text = document.getElementById('q1_text').value || '-';
+      const q1Counts = document.getElementById('q1_counts').value || '-';
+      const q1Reflect = document.getElementById('q1_reflection').value || '-';
+      const q2Attention = document.getElementById('q2_highestAttention').value || '-';
+      const q2Heads = document.getElementById('q2_headsDiff').value || '-';
+      const q3Top = document.getElementById('q3_topCandidate').value || '-';
+      const q3T0 = document.getElementById('q3_t0Behavior').value || '-';
+      const q3THigh = document.getElementById('q3_tHighBehavior').value || '-';
+      const q4Sql = document.getElementById('q4_sqlConfig').value || '-';
+      const q4Creative = document.getElementById('q4_creativeConfig').value || '-';
+
+      return `=====================================================================
+HOJA DE HITO: EXPLORANDO UN TRANSFORMER EN VIVO (BLOQUE 3)
+Curso de Especialización en Inteligencia Artificial y Big Data (FP)
+Estudiante: ${team}
+Módulo: Modelos de Inteligencia Artificial | ${date}
+=====================================================================
+
+0. AUTOEVALUACIÓN PREVIA (VÍDEOS 1 Y 2 DOT CSV):
+   - Aciertos obtenidos: ${quizScore} / 10 preguntas (Respondidas: ${answeredQuiz}/10)
+   - Contenidos evaluados: RNNs vs Atención, Q-K-V, Positional Encoding, Add & Norm, Masked/Cross-Attention y BERT vs GPT.
+
+1. TOKENIZACIÓN Y EMBEDDINGS (Fase A):
+   - Frase probada: ${q1Text}
+   - Granularidad: ${q1Counts}
+   - Fragmentación y reflexión BPE: 
+     ${q1Reflect}
+
+2. MECANISMO DE ATENCIÓN (Fase B):
+   - Término con mayor peso sobre el sustantivo: ${q2Attention}
+   - Comportamiento diferencial entre cabezas de atención:
+     ${q2Heads}
+
+3. PARÁMETROS DE GENERACIÓN Y MUESTREO (Fase C):
+   - Token candidato nº 1 inicial: ${q3Top}
+   - Comportamiento observado con T = 0: ${q3T0}
+   - Comportamiento observado con T = 1.3: 
+     ${q3THigh}
+
+4. CONCLUSIÓN DE APLICACIÓN TÉCNICA:
+   - Configuración Asistente SQL: ${q4Sql}
+   - Configuración Asistente Creativo: ${q4Creative}
+=====================================================================`;
+    }
+
+    function copySubmissionToClipboard() {
+      const content = getSubmissionString();
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = content;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('¡Hoja copiada al portapapeles con éxito!');
+      } catch (err) {
+        showToast('Error al copiar. Descarga el archivo de texto.');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function downloadSubmissionText() {
+      const content = getSubmissionString();
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Hito_Transformer_Explainer.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Descargando archivo Hito_Transformer_Explainer.txt');
+    }
+
+    // Initialize state
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      updateDemoSoftmax(0.8);
+      updateProgress();
+    });
+  </script>
+</body>
+</html>

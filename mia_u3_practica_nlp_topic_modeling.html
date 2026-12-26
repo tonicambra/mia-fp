@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Formativa: Detección de Humor y Descubrimiento de Temas</title>
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white pb-16">
+
+    <!-- 1. ENCABEZADO (LMS Style) -->
+    <header class="bg-brand-900 text-white shadow-md border-b-4 border-brand-500">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+                <div class="inline-flex items-center px-3 py-1.5 rounded-md bg-brand-800 border border-brand-700 text-sm font-medium text-brand-50 shadow-sm">
+                    <span class="font-bold mr-2 text-brand-300">:: U3 ::</span>
+                    Fundamento de LLMs y MLOps
+                </div>
+                <div class="inline-flex items-center px-3 py-1.5 rounded-md bg-white/10 border border-white/20 text-sm font-medium text-brand-50 shadow-sm">
+                    <span class="font-bold mr-2 text-brand-200">1.</span>
+                    Procesamiento y modelos de lenguaje natural
+                </div>
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Práctica Formativa: Detección de Humor y Descubrimiento de Temas en Redes Sociales (HAHA 2018)</h1>
+            
+            <div class="flex flex-wrap gap-5 text-sm text-brand-100 font-medium">
+                <div class="flex items-center bg-brand-800/50 px-3 py-1.5 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Tiempo estimado: 60 minutos
+                </div>
+                <div class="flex items-center bg-brand-800/50 px-3 py-1.5 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                    Modalidad: Autoevaluación Guiada
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
+
+        <!-- 2. INTRODUCCIÓN A TOPIC MODELING -->
+        <section class="bg-indigo-50 rounded-xl shadow-sm border border-indigo-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                Introducción: ¿Qué es el Topic Modeling?
+            </h2>
+            <div class="space-y-5 text-indigo-900/80">
+                <p class="text-base leading-relaxed">
+                    El <strong>Modelado de Temas</strong> (o Topic Modeling) es una técnica de Inteligencia Artificial <em>no supervisada</em>. A diferencia de los modelos predictivos donde le decimos a la máquina "esto es un chiste" o "esto es serio", aquí el algoritmo analiza una montaña de textos "a ciegas" y <strong>descubre patrones por sí solo</strong> basándose únicamente en qué palabras suelen aparecer juntas con más frecuencia.
+                </p>
+                
+                <div class="bg-white p-6 rounded-xl border border-indigo-100 shadow-sm">
+                    <h3 class="font-bold text-lg text-indigo-900 mb-3 flex items-center">
+                        <span class="text-2xl mr-3">🥤</span> La Analogía de los Batidos de Frutas (Algoritmo LDA)
+                    </h3>
+                    <p class="text-slate-700 mb-4 text-sm leading-relaxed">
+                        El algoritmo que usaremos en Orange se llama <strong>LDA (Latent Dirichlet Allocation)</strong>. Para entender su gran genialidad, imagina que cada tuit es un batido de frutas, y cada "Tema" (Topic) es una fruta básica (Fresa, Plátano, Mango).
+                    </p>
+                    <ul class="space-y-3 text-slate-600 list-disc list-inside ml-2 text-sm">
+                        <li>El algoritmo primero descubre cuáles son las "frutas básicas" (los Temas) analizando todos los batidos juntos.</li>
+                        <li>Luego, <strong>LDA asume que un texto casi nunca trata de un solo tema de forma absoluta</strong>.</li>
+                        <li>Si el algoritmo procesa una noticia sobre <em>"los gastos económicos de la liga de fútbol profesional"</em>, LDA no lo encasillará en un solo lugar. Dirá: <span class="font-medium text-indigo-700 bg-indigo-50 px-1 rounded">"Este texto es 60% Deportes (Plátano), 30% Economía (Mango) y 10% Sociedad (Fresa)"</span>.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-indigo-900 text-indigo-50 p-6 rounded-xl shadow-inner">
+                    <p class="font-bold text-white mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        Ejemplo práctico de lo que verás en Orange:
+                    </p>
+                    <p class="text-sm mb-4">Nosotros le pediremos a Orange que busque temas latentes en los tuits del dataset HAHA. El algoritmo nos devolverá conjuntos de palabras, y nuestro cerebro humano tendrá que ponerles la "etiqueta conceptual":</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-sm">
+                        <div class="bg-indigo-950 p-4 rounded-lg border border-indigo-700 shadow-sm">
+                            <div class="text-pink-400 font-bold mb-2 border-b border-indigo-800 pb-1">TEMA 1</div>
+                            <div class="text-slate-200 mb-3">suegra, novia, restaurante, cita, cena, boda</div>
+                            <div class="text-indigo-300 font-sans italic text-xs text-right mt-auto">➔ (El analista deduce: Relaciones)</div>
+                        </div>
+                        <div class="bg-indigo-950 p-4 rounded-lg border border-indigo-700 shadow-sm">
+                            <div class="text-emerald-400 font-bold mb-2 border-b border-indigo-800 pb-1">TEMA 2</div>
+                            <div class="text-slate-200 mb-3">presidente, gobierno, ley, impuestos, votar</div>
+                            <div class="text-indigo-300 font-sans italic text-xs text-right mt-auto">➔ (El analista deduce: Política)</div>
+                        </div>
+                        <div class="bg-indigo-950 p-4 rounded-lg border border-indigo-700 shadow-sm">
+                            <div class="text-amber-400 font-bold mb-2 border-b border-indigo-800 pb-1">TEMA 3</div>
+                            <div class="text-slate-200 mb-3">profesor, examen, clase, suspender, estudiar</div>
+                            <div class="text-indigo-300 font-sans italic text-xs text-right mt-auto">➔ (El analista deduce: Estudios)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INSTRUCCIONES PASO A PASO -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-8 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                Instrucciones Paso a Paso
+            </h2>
+
+            <div class="space-y-10">
+                <!-- Fase 1 -->
+                <div>
+                    <h3 class="text-lg font-bold text-brand-900 mb-3 pb-2 border-b-2 border-brand-100 flex items-center">
+                        <span class="bg-brand-100 text-brand-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                        Fase 1: Carga de Datos y Blindaje de la Etiqueta
+                    </h3>
+                    <ol class="list-decimal list-outside text-slate-700 space-y-3 ml-12">
+                        <li>Descarga el dataset HAHA 2018 (archivo en formato tabular).</li>
+                        <li>En Orange, utiliza el widget <strong>CSV File Import</strong> para cargar los datos. Asegúrate de desactivar la opción "File has headers" si el archivo no incluye una primera fila de títulos.</li>
+                        <li><strong>Paso crítico:</strong> En la vista previa del widget, debes blindar tus datos asignando los roles correctos. Configura la columna <code class="bg-slate-100 px-1 py-0.5 rounded text-pink-600 text-sm">is_humor</code> con el rol <strong>Target</strong> y la columna que contiene el texto de los tuits con el rol <strong>Feature</strong>.</li>
+                        <li>Conecta este widget al widget <strong>Corpus</strong> para transformar la tabla de datos genérica en un corpus de documentos interpretable por los algoritmos de texto de Orange.</li>
+                    </ol>
+                </div>
+
+                <!-- Fase 2 -->
+                <div>
+                    <h3 class="text-lg font-bold text-brand-900 mb-3 pb-2 border-b-2 border-brand-100 flex items-center">
+                        <span class="bg-brand-100 text-brand-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                        Fase 2: Preprocesamiento y Bolsa de Palabras (TF-IDF)
+                    </h3>
+                    <ol class="list-decimal list-outside text-slate-700 space-y-3 ml-12">
+                        <li>Conecta el Corpus al widget <strong>Preprocess Text</strong>. Configúralo aplicando: conversión a minúsculas (Lowercase), eliminación de signos de puntuación, y activa el filtrado de <em>Stopwords</em> seleccionando el idioma español.</li>
+                        <li>Conecta el texto limpio resultante a un <strong>Bag of Words</strong>.</li>
+                        <li>En la configuración de Bag of Words, selecciona <em>Count</em> para la Frecuencia de Término (Term Frequency) y selecciona <em>IDF</em> (Inverse Document Frequency) para la Frecuencia de Documento.</li>
+                        <li><em>Nota: Al hacer esto, las palabras comunes pierden valor, y las palabras distintivas (que definen el humor o el tema de un tuit) ganan un peso matemático muy alto.</em></li>
+                    </ol>
+                </div>
+
+                <!-- Fase 3 -->
+                <div>
+                    <h3 class="text-lg font-bold text-brand-900 mb-3 pb-2 border-b-2 border-brand-100 flex items-center">
+                        <span class="bg-brand-100 text-brand-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                        Fase 3: Reducción de Dimensionalidad y Visualización (t-SNE)
+                    </h3>
+                    <ol class="list-decimal list-outside text-slate-700 space-y-4 ml-12">
+                        <li>
+                            Conecta tu <strong>Bag of Words</strong> directamente al widget <strong>t-SNE</strong> (las versiones modernas de Orange integran la reducción dimensional dentro de este mismo widget).
+                        </li>
+                        <li>
+                            <strong>Activar "Apply PCA preprocessing" (Componentes = 20):</strong> Tu <em>Bag of Words</em> acaba de crear miles de columnas (una por cada palabra del diccionario). Si le lanzas eso al t-SNE directamente, tu ordenador colapsará. PCA actúa como un "compresor" matemático. Extrae la esencia de las palabras y reduce esas miles de columnas a solo 20 variables principales, haciendo que el mapeo funcione rápido.
+                        </li>
+                        <li>
+                            <strong>Initialization: PCA | Distance Metric: Cosine:</strong> ¿Por qué Coseno? La distancia Euclidiana tradicional mide magnitudes directas (longitud). Si tienes un tuit muy corto y uno muy largo, los separará mucho. La <em>Distancia Coseno</em> mide el ángulo, es decir, evalúa la proporción de palabras compartidas ignorando la longitud absoluta del texto. Esto la hace perfecta para Procesamiento de Lenguaje Natural.
+                        </li>
+                        <li>
+                            <strong>Atributos Visuales -> Color: <code class="bg-slate-100 px-1 py-0.5 rounded text-pink-600 text-sm">is_humor</code>:</strong> El algoritmo agrupa los puntos "a ciegas", guiándose solo por las matemáticas de las palabras. Al colorear los puntos <em>después</em> con nuestra etiqueta (Humor vs No Humor), podrás comprobar visualmente si se forman <strong>"islas"</strong> de un solo color. Si sucede, habrás demostrado que los chistes tienen una huella dactilar semántica distinta a la de un tuit normal.
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Fase 4 -->
+                <div>
+                    <h3 class="text-lg font-bold text-brand-900 mb-3 pb-2 border-b-2 border-brand-100 flex items-center">
+                        <span class="bg-brand-100 text-brand-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                        Fase 4: Topic Modeling (Descubrimiento de Temas Ocultos)
+                    </h3>
+                    <ol class="list-decimal list-outside text-slate-700 space-y-4 ml-12">
+                        <li>Vuelve un paso atrás y saca una nueva conexión desde el widget <strong>Preprocess Text</strong> hacia el widget <strong>Topic Modelling</strong>. Selecciona el método <strong>Latent Dirichlet Allocation (LDA)</strong>.</li>
+                        <li>
+                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 mt-2 mb-3">
+                                <h4 class="font-bold text-brand-800 text-base mb-2 flex items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+                                    La Decisión del Analista: ¿Cuántos temas elegir?
+                                </h4>
+                                <p class="text-sm text-slate-700 mb-3">
+                                    Observarás que el widget te pide un número (Number of topics) que por defecto es 10. <strong>El algoritmo no sabe cuántos temas reales existen. Esa es una decisión tuya.</strong> Como analista, debes <em>iterar</em> (probar, evaluar las palabras resultantes y ajustar) buscando la máxima "interpretabilidad humana":
+                                </p>
+                                <ul class="space-y-2 text-sm text-slate-600 ml-2">
+                                    <li><span class="font-bold text-red-600">Demasiado bajo (ej. 2 temas):</span> Los temas se mezclarán forzosamente. Verás palabras de fútbol, economía y recetas en el mismo grupo.</li>
+                                    <li><span class="font-bold text-amber-600">Demasiado alto (ej. 40 temas):</span> Los temas se fragmentarán excesivamente. En lugar de un tema sobre deportes, tendrás un grupo aislado para "pelota", otro para "estadio" y otro para "árbitro", perdiendo la visión general.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>Prueba inicialmente con 5 temas. Analiza las palabras que devuelve y ajusta arriba o abajo hasta encontrar el número que tenga mayor sentido lógico para ti.</li>
+                        <li>Finalmente, conecta la salida del Topic Modelling a un <strong>Box Plot</strong> y agrupa los resultados por la variable Target (<code class="bg-slate-100 px-1 py-0.5 rounded text-pink-600 text-sm">is_humor</code>). Analiza qué temas específicos (frutas de nuestro batido) predominan cuando un tuit es un chiste frente a cuando no lo es.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CUESTIONARIO INTERACTIVO -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Cuestionario de Revisión de Conceptos
+            </h2>
+            <p class="text-slate-500 text-sm mb-8">Selecciona la respuesta correcta y pulsa "Corregir respuestas" al finalizar para comprobar tus conocimientos. Esta actividad no es evaluable.</p>
+            
+            <form id="quiz-form" class="space-y-6">
+                <!-- Pregunta 1 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-5 transition quiz-container">
+                    <p class="font-semibold text-slate-800 mb-3">1. Al usar t-SNE con datos de texto (Bag of Words), ¿por qué configuramos la métrica de distancia en "Cosine" (Coseno)?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q1" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Porque la Euclidiana solo funciona con números enteros y TF-IDF produce decimales.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q1" value="correct" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Porque la distancia Coseno evalúa la proporción de palabras compartidas, ignorando la magnitud o longitud absoluta del texto.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q1" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Porque es la única forma de que el t-SNE asigne automáticamente el color a la variable Target.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-5 transition quiz-container">
+                    <p class="font-semibold text-slate-800 mb-3">2. ¿Qué función cumple aplicar "PCA preprocessing" dentro del widget t-SNE?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q2" value="correct" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Actúa como un "compresor" que reduce drásticamente las miles de columnas (palabras) a unas pocas variables, evitando que el ordenador colapse al graficar.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q2" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Traduce el texto para que el algoritmo LDA pueda entender las stopwords.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q2" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Aumenta el número de dimensiones para dar más peso matemático a las palabras menos frecuentes en la bolsa de palabras.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-5 transition quiz-container">
+                    <p class="font-semibold text-slate-800 mb-3">3. Según la lógica del algoritmo LDA (Topic Modeling), si analiza un tuit extenso:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q3" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Lo clasificará estrictamente en un solo Tema principal y descartará el resto de opciones.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q3" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Usará la variable Target (is_humor) para decidir de qué trata antes de leer el contenido.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q3" value="correct" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Asumirá que el texto es una mezcla de múltiples temas (ej. 60% Tema A, 30% Tema B y 10% Tema C).</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-5 transition quiz-container">
+                    <p class="font-semibold text-slate-800 mb-3">4. Si en el widget de Topic Modelling configuras un "Number of topics" muy alto (ej. 40 temas):</p>
+                    <div class="space-y-2">
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q4" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Los temas se mezclarán, agrupando conceptos muy distintos bajo el mismo paraguas semántico.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q4" value="incorrect" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">El algoritmo detectará que sobran temas y los agrupará de forma óptima automáticamente.</span>
+                        </label>
+                        <label class="flex items-start cursor-pointer hover:bg-white p-2 rounded border border-transparent transition quiz-label">
+                            <input type="radio" name="q4" value="correct" class="mt-1 mr-3 text-brand-500 focus:ring-brand-500">
+                            <span class="text-sm">Los temas se fragmentarán excesivamente (ej. separando conceptos ligados en palabras aisladas), perdiendo interpretabilidad para el analista humano.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Botones y Resultados -->
+                <div class="mt-8 border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="button" id="submit-btn" class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-4 focus:ring-brand-200 outline-none w-full sm:w-auto shadow-sm">
+                        Corregir respuestas
+                    </button>
+                    
+                    <button type="button" id="reset-btn" class="hidden text-slate-500 hover:text-slate-800 font-medium py-2.5 px-4 w-full sm:w-auto transition-colors">
+                        Reiniciar
+                    </button>
+
+                    <div id="quiz-result" class="hidden w-full sm:w-auto text-center sm:text-left px-5 py-3 rounded-lg border ml-auto shadow-sm">
+                        <span id="quiz-score" class="font-bold"></span>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- JavaScript del Cuestionario -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultBox = document.getElementById('quiz-result');
+            const scoreText = document.getElementById('quiz-score');
+            const totalQuestions = 4;
+
+            submitBtn.addEventListener('click', () => {
+                let score = 0;
+                let answered = 0;
+
+                // Resetear clases de colores previas
+                document.querySelectorAll('.quiz-label').forEach(label => {
+                    label.classList.remove('bg-green-100', 'border-green-400', 'text-green-800', 'bg-red-100', 'border-red-400', 'text-red-800', 'opacity-50', 'border', 'border-green-400', 'text-green-700');
+                    label.classList.add('hover:bg-white', 'border-transparent');
+                });
+
+                // Evaluar cada pregunta
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const radios = document.getElementsByName('q' + i);
+                    let isAnswered = false;
+
+                    radios.forEach(radio => {
+                        if (radio.checked) {
+                            isAnswered = true;
+                            const label = radio.closest('.quiz-label');
+                            label.classList.remove('hover:bg-white', 'border-transparent');
+                            
+                            // Si es correcto o incorrecto aplicar colores
+                            if (radio.value === 'correct') {
+                                score++;
+                                label.classList.add('bg-green-100', 'border-green-400', 'text-green-800');
+                            } else {
+                                label.classList.add('bg-red-100', 'border-red-400', 'text-red-800');
+                            }
+                        }
+                    });
+
+                    // Si contestó la pregunta, mostramos visualmente la respuesta a las demás opciones
+                    if (isAnswered) {
+                        answered++;
+                        radios.forEach(radio => {
+                            const label = radio.closest('.quiz-label');
+                            if (!radio.checked && radio.value === 'correct') {
+                                // Resaltar la respuesta correcta si se equivocó
+                                label.classList.add('border', 'border-green-400', 'text-green-700');
+                            }
+                            if (!radio.checked && radio.value !== 'correct') {
+                                // Atenuar las incorrectas no seleccionadas
+                                label.classList.add('opacity-50');
+                            }
+                        });
+                    }
+                }
+
+                // Configurar caja de resultados
+                resultBox.classList.remove('hidden', 'bg-amber-100', 'border-amber-400', 'text-amber-800', 'bg-green-100', 'border-green-400', 'text-green-800', 'bg-red-100', 'border-red-400', 'text-red-800');
+
+                if (answered < totalQuestions) {
+                    resultBox.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-800');
+                    scoreText.textContent = `⚠️ Responde a las ${totalQuestions} preguntas. Has contestado ${answered}.`;
+                } else {
+                    if (score === totalQuestions) {
+                        resultBox.classList.add('bg-green-100', 'border-green-400', 'text-green-800');
+                        scoreText.textContent = `¡Perfecto! Puntuación: ${score}/${totalQuestions}.`;
+                    } else {
+                        resultBox.classList.add('bg-red-100', 'border-red-400', 'text-red-800');
+                        scoreText.textContent = `Puntuación: ${score}/${totalQuestions}. Revisa los fallos.`;
+                    }
+                    
+                    submitBtn.classList.add('hidden');
+                    resetBtn.classList.remove('hidden');
+                }
+            });
+
+            resetBtn.addEventListener('click', () => {
+                document.getElementById('quiz-form').reset();
+                resultBox.classList.add('hidden');
+                resetBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                
+                document.querySelectorAll('.quiz-label').forEach(label => {
+                    label.classList.remove('bg-green-100', 'border-green-400', 'text-green-800', 'bg-red-100', 'border-red-400', 'text-red-800', 'border', 'border-green-400', 'text-green-700', 'opacity-50');
+                    label.classList.add('hover:bg-white', 'border-transparent');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
