@@ -22,7 +22,6 @@ Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)
 
 ## Contenidos — Unidad 4 · Automatización agéntica de procesos
 
-- [GraphRAG con LightRAG, Ollama y n8n (entorno local)](mia_u4_graphrag_con_lightrag_ollama_y_n8n.html)
 - [GraphRAG con LightRAG, vLLM y n8n (clúster del centro)](mia_u4_graphrag_con_lightrag_vllm_y_n8n.html)
 
 Cada página es un fichero HTML autónomo (no requiere instalación). Algunas usan CDNs públicos (Tailwind, Google Fonts), por lo que necesitan conexión a internet.
