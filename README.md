@@ -1,6 +1,14 @@
-# Modelos de Inteligencia Artificial (MIA) — UD3 Fundamentos de LLMs y MLOps
+# Modelos de Inteligencia Artificial (MIA)
 
 Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)**, impartida por Toni Cambra en el CIPFP Mislata. Publicado con GitHub Pages.
+
+## Contenidos — Unidad 1 · ¿Qué es la Inteligencia Artificial?
+
+- [¿Qué es la Inteligencia Artificial?](mia_u1_intro_ia.pdf) (PDF)
+
+## Contenidos — Unidad 2 · Automatización de procesos (sin IA)
+
+- [Automatización de procesos (sin IA)](mia_u2_automatizacion_procesos.pdf) (PDF)
 
 ## Contenidos — Unidad 3 · Fundamentos de LLMs y MLOps
 
