@@ -1386,16 +1386,36 @@
       gap: 12px;
     }
 
-    .dataset-header h4 {
-      margin: 0 0 3px;
-      font-size: 14.5px;
-      font-weight: 700;
+    .dataset-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .dataset-header p {
+    .dataset-header h4 {
       margin: 0;
-      font-size: 13px;
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .dataset-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-700);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dataset-desc {
+      margin: 10px 0 12px;
+      font-size: 13.3px;
       color: var(--text-secondary);
+      line-height: 1.55;
     }
 
     .dataset-chips {
@@ -2211,20 +2231,46 @@
           <h2>1.2 Entorno Distribuido: LightRAG + vLLM (<code>ia5090</code>) + Embeddings (<code>ia3060</code>)</h2>
           <p class="sec-lead">Configura tu instancia de LightRAG Server en el puerto <code>9621</code> apuntando a <code>ia5090.cip.fpmislata.com:8000</code> como motor vLLM compatible con OpenAI y a <code>ia3060.cip.fpmislata.com:11434</code> para los embeddings con <code>nomic-embed-text</code>.</p>
 
+          <div class="callout callout-blue" style="margin:0 0 16px;padding:14px 16px;font-size:13.2px;">
+            <h4 style="font-size:14px;margin-bottom:8px;">Contexto antes de empezar: el mundo de la Fórmula 1 y el grafo que vamos a construir</h4>
+            <p style="margin:0 0 8px;">La <strong>Fórmula 1 (F1)</strong> es el campeonato mundial de automovilismo de monoplazas. Cada temporada, varias <strong>escuderías</strong> (equipos constructores que diseñan y fabrican su propio coche) compiten en Grandes Premios y acumulan puntos para el <strong>Campeonato de Constructores</strong>. La <strong>FIA</strong> (federación internacional del automovilismo) dicta el reglamento para mantener la competencia justa y evitar una escalada de costes: limita cuánto puede gastar cada equipo, cuántas horas puede ensayar la aerodinámica del coche y cuántos motores nuevos puede usar. El fichero <code>regulaciones-f1-resumen.txt</code> es una <strong>versión sintética y didáctica</strong> de ese reglamento (no la normativa oficial de la FIA), reducida a 5 artículos con cifras simplificadas para practicar GraphRAG.</p>
+            <p style="margin:0 0 8px;"><strong>De qué tratará el grafo:</strong> LightRAG no se limita a recuperar frases parecidas a una pregunta. Primero <em>identifica las entidades</em> de ese mundo reglamentario (el límite de gasto de 135.0 M USD, la escala de horas de túnel de viento, el cupo de motores ICE, los tipos de infracción, las exenciones, los propios artículos) y después <em>detecta las relaciones</em> que las unen (qué norma limita a qué, qué partida se deduce antes de calcular, qué incumplimiento conlleva qué sanción). Cada entidad pasa a ser un <strong>nodo</strong> y cada relación una <strong>arista</strong> del grafo de conocimiento. Por eso conviene entender primero de qué habla el documento y qué elementos pueden relacionarse: solo entonces podrás comprobar si el grafo generado tiene sentido y si las respuestas del agente son coherentes con el reglamento (también cuando en la Parte 2 se crucen con datos de gasto y rendimiento de equipos).</p>
+            <p style="margin:0;"><strong>Claves de vocabulario para quien no sigue la F1</strong> (son los términos que más suelen confundir):</p>
+            <ul style="margin:6px 0 0;padding-left:18px;line-height:1.55;">
+              <li><strong>Escudería / Constructor vs. piloto:</strong> el equipo construye el monoplaza y es el titular de los puntos del Campeonato de Constructores; un piloto puede cambiar de equipo, pero el constructor es la unidad que regula este documento.</li>
+              <li><strong>Cost Cap / Techo Presupuestario:</strong> tope anual de <em>gasto computable</em> por escudería (<code>135.0 M USD</code> = 135,0 millones de dólares estadounidenses). No es un límite de velocidad ni el presupuesto bruto total: antes de comparar con el techo se restan las partidas exentas del Art. 5.</li>
+              <li><strong>ATR y túnel de viento:</strong> <em>Aerodynamic Testing Restrictions</em> son las restricciones a los ensayos aerodinámicos. El túnel de viento sirve para probar la carrocería con aire a presión; el reglamento asigna un cupo mensual de horas <strong>inverso</strong> a la posición en el campeonato (el líder tiene menos horas para que los rivales puedan alcanzarlo).</li>
+              <li><strong>ICE:</strong> <em>Internal Combustion Engine</em>, el motor de combustión interna de la unidad de potencia (nada que ver con «hielo»). El Art. 3 limita el número de unidades ICE nuevas que un equipo puede estrenar en la temporada sin ser sancionado.</li>
+              <li><strong>Parrilla de salida vs. puntos del campeonato:</strong> una «penalización de posiciones en parrilla» (Art. 3) obliga a salir ese número de puestos más atrás en la carrera; en cambio la «deducción de puntos en el Campeonato de Constructores» (Art. 4) resta puntos en la clasificación general. Son sanciones distintas.</li>
+              <li><strong>Gasto declarado, exenciones y CapEx:</strong> el equipo declara un gasto bruto (<code>gasto_declarado_musd</code> en el CSV de la Parte 2); de él se <em>restan primero</em> las partidas exentas del Art. 5 —sostenibilidad, <em>CapEx</em> (gastos de capital: inversiones estructurales homologadas, frente al gasto corriente) y salarios de pilotos titulares y de los 3 directivos mejor pagados— para obtener el gasto computable que se contrasta con los 135.0 M USD.</li>
+              <li><strong>Infracción Leve vs. Material:</strong> se mide por el porcentaje de exceso <em>después</em> de aplicar las exenciones: por debajo del 5 % es Leve (multa y reducción de horas ATR); a partir del 5 % es Material (además, deducción de puntos y recorte severo de túnel de viento).</li>
+            </ul>
+          </div>
+
           <!-- Downloadable TXT Dataset -->
           <div class="dataset-box">
             <div class="dataset-header">
-              <div>
-                <h4>Dataset normativo de prueba: <code>regulaciones-f1-resumen.txt</code></h4>
-                <p>5 artículos conectados: Art. 1 Cost Cap 135 M$, Art. 2 Escala móvil ATR túnel de viento, Art. 3 Máximo 4 unidades ICE y penalizaciones, Art. 4 Infracciones Leve (&lt;5 %) vs. Material (≥5 %), y Art. 5 Exenciones de CapEx y sostenibilidad.</p>
+              <div class="dataset-title-row">
+                <h4><code>regulaciones-f1-resumen.txt</code></h4>
+                <span class="dataset-tag">Sintético · Uso didáctico</span>
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-emerald btn-sm" onclick="downloadTxtFile()">Descargar .txt</button>
                 <button type="button" class="btn btn-sm" onclick="copyTextValue(DATASET_F1_TXT, 'Contenido .txt copiado')">Copiar texto</button>
               </div>
             </div>
-            <details class="accordion" style="margin-bottom:0;">
-              <summary>Vista previa de <code>regulaciones-f1-resumen.txt</code></summary>
+            <p class="dataset-desc">
+              Compendio normativo simplificado de Fórmula 1 (100 % en español, sin validez reglamentaria oficial) con <strong>5 artículos y referencias cruzadas explícitas</strong>: un núcleo en torno al Cost Cap / Techo Presupuestario conectado con exenciones, sanciones y horas de túnel de viento, más un bloque independiente de motores ICE. Léelo antes de indexarlo para poder juzgar si el grafo y las respuestas tienen sentido.
+            </p>
+            <div class="dataset-chips">
+              <span class="dataset-chip"><strong>Art. 1</strong> Cost Cap / Techo Presupuestario (135.0 M USD)</span>
+              <span class="dataset-chip"><strong>Art. 2</strong> Escala móvil ATR (28–46 h/mes)</span>
+              <span class="dataset-chip"><strong>Art. 3</strong> Cupo 4 motores ICE y penalizaciones</span>
+              <span class="dataset-chip"><strong>Art. 4</strong> Infracción Leve (&lt;5 %) vs. Material (≥5 %)</span>
+              <span class="dataset-chip"><strong>Art. 5</strong> Exenciones de CapEx y sostenibilidad</span>
+            </div>
+            <details class="accordion" style="margin:0;">
+              <summary>Ver contenido completo del documento</summary>
               <div class="accordion-body">
                 <pre id="txt-preview-box"></pre>
               </div>
