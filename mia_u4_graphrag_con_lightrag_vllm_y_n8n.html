@@ -2312,6 +2312,9 @@ EMBEDDING_BINDING_HOST=http://ia3060.cip.fpmislata.com:11434
 EMBEDDING_MODEL=nomic-embed-text
 EMBEDDING_DIM=768
 MAX_ASYNC=6
+
+# Activar una segunda pasada de extracción ("gleaning") para rescatar nodos y aristas omitidos
+ENTITY_EXTRACT_MAX_GLEANING=1
 EOF
 
 # PASO 4. Lanzar contenedor LightRAG en Linux
@@ -2356,6 +2359,9 @@ EMBEDDING_BINDING_HOST=http://ia3060.cip.fpmislata.com:11434
 EMBEDDING_MODEL=nomic-embed-text
 EMBEDDING_DIM=768
 MAX_ASYNC=6
+
+# Activar una segunda pasada de extracción ("gleaning") para rescatar nodos y aristas omitidos
+ENTITY_EXTRACT_MAX_GLEANING=1
 '@
 [System.IO.File]::WriteAllText("$PWD\.env", $envContent.Replace("`r`n", "`n"))
 
