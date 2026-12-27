@@ -8,6 +8,7 @@ Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)
 
 ## Contenidos — Unidad 2 · Automatización de procesos (sin IA)
 
+- [Automatización de flujos de trabajo (sin IA)](mia_u2.html)
 - [Automatización de procesos (sin IA)](mia_u2_automatizacion_procesos.pdf) (PDF)
 
 ## Contenidos — Unidad 3 · Fundamentos de LLMs y MLOps
