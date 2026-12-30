@@ -1,6 +1,6 @@
 # Modelos de Inteligencia Artificial (MIA)
 
-Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)**, impartida por Toni Cambra en el CIPFP Mislata. Publicado con GitHub Pages.
+Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)**, enmarcada en el **Curso de especialización en IA y Big Data** del CIPFP Mislata e impartida por Toni Cambra. Publicado con GitHub Pages.
 
 La portada (`index.html`) tiene dos secciones navegables mediante pestañas:
 

@@ -60,6 +60,20 @@
     color: #e0e7ff;
     font-weight: 500;
   }
+  .curso-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+    padding: .45rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.92);
+    color: var(--accent-dark);
+    font-weight: 700;
+    font-size: .92rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  }
+  .curso-badge svg { flex-shrink: 0; }
   .author {
     display: inline-flex;
     align-items: center;
@@ -219,6 +233,11 @@
   <header class="hero">
     <img class="logo" src="logo_cipfpmislata.jpeg" alt="Logo del CIPFP Mislata">
     <h1>Modelos de<br>Inteligencia Artificial</h1>
+    <span class="curso-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Curso de especialización en IA y Big Data &middot; CIPFP Mislata
+    </span>
+    <br>
     <span class="author">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       Toni Cambra
@@ -391,7 +410,7 @@
   </main>
 
   <footer>
-    <strong>CIPFP Mislata</strong> &middot; Modelos de Inteligencia Artificial (MIA) &middot; Toni Cambra
+    <strong>CIPFP Mislata</strong> &middot; Curso de especialización en IA y Big Data &middot; Modelos de Inteligencia Artificial (MIA) &middot; Toni Cambra
   </footer>
 
   <script>
