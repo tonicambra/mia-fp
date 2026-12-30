@@ -1,0 +1,77 @@
+{
+  "module": "2-writing",
+  "moduleTitle": "Writing Data to Neo4j",
+  "lesson": "7-merge-processing",
+  "title": "Merge Processing",
+  "header": "2.7 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/7-merge-processing",
+  "hasWatchReadTabs": true,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 4,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'McKenna Grace'})\n \nON CREATE SET p.createdAt = datetime()\n \nON MATCH SET p.updatedAt = datetime()\n \nSET p.born = 2006\n \nRETURN p",
+      "ON CREATE SET\n  m.released = 2020, m.tagline = 'A great ride!'",
+      "MERGE (p:Person {name: 'Michael Caine'})\n \nMERGE (m:Movie {title: 'The Cider House Rules'})\n \nMERGE (p)-[:ACTED_IN]->(m)",
+      "MERGE (p:Person {name: 'Michael Caine'})-[:ACTED_IN]->(m:Movie {title: 'The Cider House Rules'})\nRETURN p, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "It creates two nodes and no relationship.",
+      "It creates two nodes and one relationship.",
+      "It creates one relationship and no nodes."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 2613,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** usar `MERGE ... ON CREATE SET` y `ON MATCH SET` para distinguir creación y actualización con `datetime()`.\n- **Bloques Cypher ejecutables:** 4 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 4 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 2 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

@@ -1,0 +1,57 @@
+{
+  "module": "2-querying-graphs",
+  "moduleTitle": "Querying Graphs",
+  "lesson": "2-pattern-matching",
+  "title": "Pattern Matching",
+  "header": "2.2 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-1.png",
+      "local": "images/pattern-1.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-2.png",
+      "local": "images/pattern-2.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-3.png",
+      "local": "images/pattern-3.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-4.png",
+      "local": "images/pattern-4.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-5.png",
+      "local": "images/pattern-5.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching/images/pattern-6.png",
+      "local": "images/pattern-6.png"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 2,
+    "cypherQueries": [
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Tom Hanks'\nRETURN p,r,m",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)<-[r:ACTED_IN]-(p2:Person)\nWHERE p.name = 'Tom Hanks'\nRETURN p2.name AS actor, m.title AS movie, r.role AS role"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "textChars": 3429,
+  "simulatorReferences": "- **Panel «Query» activo** sobre la misma instancia de películas: 2 bloques `CYPHER` ejecutables con botón **Run** (patrones de `ACTED_IN`, actores que coinciden en una película y adaptación a «Emil Eifrem»).\n- **Resultados** en grafo y tabla, con la opción de modificar y reejecutar las consultas.\n- **«Check your understanding»:** 2 preguntas (opción múltiple y ordenar fragmentos para construir una consulta de pattern matching)."
+}

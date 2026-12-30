@@ -1,0 +1,27 @@
+COMPENDIO REGLAMENTARIO FIA FÓRMULA 1 — NORMATIVA TÉCNICA Y FINANCIERA
+======================================================================
+
+[Art. 1] Techo Presupuestario Anual
+El techo de gasto computable anual por escudería queda fijado en 135.0 millones de dólares (135.0 M$). Este límite engloba diseño aerodinámico, producción de piezas, operación en pista e ingeniería de rendimiento. El cumplimiento del Techo Presupuestario está vinculado directamente con las restricciones aerodinámicas del Art. 2, el régimen sancionador del Art. 4 y las deducciones autorizadas del Art. 5.
+
+[Art. 2] Escala Móvil de Túnel de Viento (Restricciones Aerodinámicas)
+Las horas mensuales permitidas de túnel de viento se asignan en escala inversa a la posición del equipo en el Campeonato de Constructores:
+- 1.º clasificado: máximo 28 horas/mes.
+- 2.º y 3.º clasificado: máximo 32 horas/mes.
+- 4.º a 6.º clasificado: máximo 36 horas/mes.
+- 7.º a 9.º clasificado: máximo 42 horas/mes.
+- 10.º clasificado: máximo 46 horas/mes.
+Superar el cupo mensual correspondiente a la posición del campeonato constituye infracción técnica aerodinámica y conlleva una reducción obligatoria de horas de túnel de viento en el periodo siguiente.
+
+[Art. 3] Cupo Anual de Motores de Combustión y Penalizaciones en Parrilla
+Cada equipo dispone de un máximo de 4 motores de combustión interna sin sanción a lo largo de la temporada. Utilizar un 5.º motor de combustión acarrea una penalización automática de 10 posiciones en la parrilla de salida; cada motor adicional a partir del 6.º suma 5 posiciones extra de penalización en parrilla.
+
+[Art. 4] Niveles de Infracción Financiera sobre el Techo Presupuestario
+Tras descontar las partidas exentas del Art. 5, todo gasto computable neto que supere los 135.0 M$ se clasifica en dos tramos:
+- Infracción Financiera Leve (exceso inferior al 5 %, entre 135.01 M$ y 141.74 M$): multa económica proporcional y sanción deportiva menor (reducción porcentual de horas en la Escala Móvil de Túnel de Viento del Art. 2).
+- Infracción Financiera Material (exceso igual o superior al 5 %, a partir de 141.75 M$): deducción obligatoria de puntos en el Campeonato de Constructores y recorte severo de horas en la Escala Móvil de Túnel de Viento.
+
+[Art. 5] Exenciones de Inversiones Estructurales y Sostenibilidad Ambiental
+Quedan excluidos y se deducen del gasto declarado antes de evaluar el Techo Presupuestario de 135.0 M$ del Art. 1:
+1) Inversiones acreditadas en proyectos de sostenibilidad ambiental y descarbonización (columna gasto_sostenibilidad_musd).
+2) Inversiones estructurales de capital expresamente homologadas por la FIA, así como los salarios de los pilotos titulares y de los 3 directivos mejor remunerados.

@@ -1,0 +1,81 @@
+{
+  "module": "1-reading",
+  "moduleTitle": "Reading Data from Neo4j",
+  "lesson": "6-filtering-queries",
+  "title": "Filtering Queries",
+  "header": "1.6 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/6-filtering-queries",
+  "hasWatchReadTabs": true,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 12,
+    "cypherQueries": [
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE m.released = 2008 OR m.released = 2009\nRETURN p, m",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE m.title='The Matrix'\nRETURN p.name",
+      "MATCH (p)-[:ACTED_IN]->(m)\nWHERE p:Person AND m:Movie AND m.title='The Matrix'\nRETURN p.name",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE 2000 <= m.released <= 2003\nRETURN p.name, m.title, m.released",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE p.name='Jack Nicholson' AND m.tagline IS NOT NULL\nRETURN m.title, m.tagline",
+      "MATCH (p:Person)-[:ACTED_IN]->()\nWHERE p.name STARTS WITH 'Michael'\nRETURN p.name",
+      "MATCH (p:Person)-[:ACTED_IN]->()\nWHERE toLower(p.name) STARTS WITH 'michael'\nRETURN p.name",
+      "MATCH (p:Person)-[:WROTE]->(m:Movie)\nWHERE NOT exists( (p)-[:DIRECTED]->(m) )\nRETURN p.name, m.title",
+      "MATCH (p:Person)\nWHERE p.born IN [1965, 1970, 1975]\nRETURN p.name, p.born",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE  'Neo' IN r.roles AND m.title='The Matrix'\nRETURN p.name, r.roles",
+      "MATCH (p:Person)\nRETURN p.name, keys(p)",
+      "CALL db.propertyKeys()"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 5096,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** filtrar resultados con `WHERE`, operadores lógicos (`OR`, `AND`), comparaciones de años y etiquetas (`p:Person AND m:Movie`).\n- **Bloques Cypher ejecutables:** 12 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 12 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 2 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

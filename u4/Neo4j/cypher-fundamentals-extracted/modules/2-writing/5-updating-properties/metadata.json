@@ -1,0 +1,78 @@
+{
+  "module": "2-writing",
+  "moduleTitle": "Writing Data to Neo4j",
+  "lesson": "5-updating-properties",
+  "title": "Updating Properties",
+  "header": "2.5 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/5-updating-properties",
+  "hasWatchReadTabs": true,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 6,
+    "cypherQueries": [
+      "MATCH (p:Person {name: 'Michael Caine'})\nMERGE (m:Movie {title: 'Batman Begins'})\nMERGE (p)-[:ACTED_IN {roles: ['Alfred Penny']}]->(m)\nRETURN p,m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Alfred Penny']\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Alfred Penny'], m.released = 2008\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Mr. Alfred Penny']\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nREMOVE r.roles\nRETURN p, r, m",
+      "MATCH (p:Person)\nWHERE p.name = 'Gene Hackman'\nSET p.born = null\nRETURN p"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 3,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Use the ADD PROPERTY clause if you have a reference to the node or relationship.",
+      "Use the SET clause if you have a reference to the node or relationship."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 3157,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** añadir, actualizar y borrar propiedades en nodos y relaciones con `SET` y `REMOVE`.\n- **Bloques Cypher ejecutables:** 6 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 6 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 3 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

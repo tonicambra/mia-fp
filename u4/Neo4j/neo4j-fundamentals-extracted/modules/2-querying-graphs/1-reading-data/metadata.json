@@ -1,0 +1,69 @@
+{
+  "module": "2-querying-graphs",
+  "moduleTitle": "Querying Graphs",
+  "lesson": "1-reading-data",
+  "title": "Reading Graphs",
+  "header": "2.1 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/schema-simple-2.png",
+      "local": "images/schema-simple-2.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/schema-simple-3.png",
+      "local": "images/schema-simple-3.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/schema-simple-4.png",
+      "local": "images/schema-simple-4.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/tom-hanks.png",
+      "local": "images/tom-hanks.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/tom-hanks-rels.svg",
+      "local": "images/tom-hanks-rels.svg"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/toy-story-actors.svg",
+      "local": "images/toy-story-actors.svg"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/toy-story-genres.svg",
+      "local": "images/toy-story-genres.svg"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data/images/user-ratings.svg",
+      "local": "images/user-ratings.svg"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 6,
+    "cypherQueries": [
+      "MATCH (n:Person)\nWHERE n.name = 'Tom Hanks'\nRETURN n",
+      "MATCH (m:Movie)<-[r:ACTED_IN]-(p:Person)\nWHERE m.title = 'Toy Story'\nRETURN m, r, p",
+      "MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre)\nWHERE m.title = 'Toy Story'\nRETURN m, r, g",
+      "MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre)\nWHERE m.title = 'Toy Story'\nRETURN m.title, g.name",
+      "MATCH (u:User)-[r:RATED]->(m:Movie)\nWHERE u.name = \"Mr. Jason Love\"\nRETURN u, r, m",
+      "MATCH (u:User)-[r:RATED]->(m:Movie)\nWHERE u.name = \"Mr. Jason Love\"\nRETURN u.name, r.rating, m.title ORDER BY m.title LIMIT 5"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 1,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "textChars": 4444,
+  "simulatorReferences": "- **Instancia Neo4j real en el navegador:** el curso crea una base de datos de películas (`Person`, `Movie`, `Genre`, `User`; TMDB + 162 valoraciones) sin instalación local.\n- **Panel «Query» a la derecha (abierto por defecto):** 6 bloques `CYPHER` ejecutables con botón **Run** y resultados visualizados como **grafo** o **tabla**; consultas sobre Tom Hanks, Toy Story y «Mr. Jason Love».\n- **Interacción con el grafo:** seleccionar un nodo para ver sus propiedades y **doble clic** para expandir sus relaciones (`ACTED_IN`, `DIRECTED`, `IN_GENRE`, `RATED`).\n- **Desplegable «Click here to reveal the result»:** predict-and-reveal antes de ejecutar una consulta.\n- **«Check your understanding»:** 2 preguntas (selección múltiple y ordenación de fragmentos de Cypher)."
+}

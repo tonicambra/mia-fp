@@ -1,0 +1,274 @@
+{
+  "1-what-is-neo4j": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 6,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Michael, Neo4j, SwedenMichaelNeo4jSweden",
+      "Graph diagram with nodes: Michael, Sarah, Neo4j, SwedenMichaelPersonSarahPersonNeo4jCompanySwedenLocation",
+      "Graph diagram with node: MichaelMichaelPersonEmployee",
+      "Graph diagram with nodes: Michael, Neo4j, Sweden, connected by relationships: WORKS_AT, FOUNDED_INWORKS_ATFOUNDED_INMichaelPersonNeo4jCompanySwedenLocation",
+      "Graph diagram with nodes: Michael, Sarah, connected by relationships: LOVES, MARRIED_TOLOVESstrength:10MARRIED_TOLOVESstrength:5MichaelSarah",
+      "Graph diagram with nodes: Michael, Neo4j, Sarah, Sweden, connected by relationships: WORKS_AT, FOUNDED_INWORKS_ATposition:EngineerFOUNDED_INMichaelPersonEmployeefirstName:MichaellastName:Faradayborn:1791-09-22Neo4jCompanyname:Neo4jwebsite:neo4j.comSarahPersonfirstName:SarahlastName:FaradaySwedenLocationname:Swedencapital:Stockholm",
+      "Nodes",
+      "Relationships"
+    ]
+  },
+  "2-thinking-in-graphs": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 4,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Alice, Bob, Carol, Dave, Eve, connected by relationships: KNOWS, WORKS_WITH, FRIENDS_WITHKNOWSWORKS_WITHFRIENDS_WITHKNOWSKNOWSAlicePersonBobPersonCarolPersonDavePersonEvePerson",
+      "Graph diagram with nodes: Sofia, James, Priya, Chen, Aisha, Marcus, connected by relationship: REPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOSofiaCEOJamesVP EngineeringPriyaVP SalesChenLead DeveloperAishaDeveloperMarcusDeveloper",
+      "Graph diagram with nodes: Car, Engine, Engine Block, Piston, Piston Ring, Chassis, connected by relationship: CONTAINSCONTAINSCONTAINSCONTAINSCONTAINSCONTAINSCarAssemblyEngineComponentEngine BlockPartPistonPartPiston RingPartChassisComponent",
+      "Graph diagram with nodes: Paddington, Baker Street, Oxford Circus, Green Park, Westminster, Waterloo, Southwark, connected by relationships: BAKERLOO, JUBILEEBAKERLOOBAKERLOOBAKERLOOJUBILEEJUBILEEJUBILEEJUBILEEPaddingtonStationBaker StreetStationOxford CircusStationGreen ParkStationWestminsterStationWaterlooStationSouthwarkStation"
+    ]
+  },
+  "3-graphs-are-everywhere": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 5,
+    "collapsibles": 0,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Alice, Bob, Running Shoes, Sports Watch, Yoga Mat, Fitness, connected by relationships: PURCHASED, IN_CATEGORYPURCHASEDPURCHASEDPURCHASEDPURCHASEDIN_CATEGORYIN_CATEGORYIN_CATEGORYAliceCustomerBobCustomerRunning ShoesProductSports WatchProductYoga MatProductFitnessCategory",
+      "Graph diagram with nodes: admin_user, Laptop-042, Laptop-087, DB Server, Web Server, connected by relationships: LOGGED_INTO, CONNECTED_TOLOGGED_INTOLOGGED_INTOCONNECTED_TOCONNECTED_TOCONNECTED_TOadmin_userUserLaptop-042DeviceLaptop-087DeviceDB ServerServerWeb ServerServer",
+      "Graph diagram with nodes: Account A, Account B, Account C, Account D, connected by relationship: TRANSFERREDTRANSFERREDamount:$5,000TRANSFERREDamount:$4,800TRANSFERREDamount:$4,600TRANSFERREDamount:$4,400Account AAccountAccount BAccountAccount CAccountAccount DAccount",
+      "Graph diagram with nodes: Acme Steel, Bolt Co, Frame, Fasteners, Bicycle, connected by relationships: SUPPLIES, USED_INSUPPLIESSUPPLIESUSED_INUSED_INAcme SteelSupplierBolt CoSupplierFramePartFastenersPartBicycleProduct"
+    ]
+  },
+  "4-what-is-an-ontology": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [
+      "Account:\n  description: >-\n    A bank account held\n    at the institution.\n  properties:\n    iban:\n      description: >-\n        Uniquely identifies\n        the account.\nHAS_ACCOUNT:\n  description: >-\n    The customer holds\n    the account."
+    ],
+    "annotatedGraphs": 1,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Customer, Account, connected by relationship: HAS_ACCOUNTHAS_ACCOUNTCustomername:stringAccountiban:string",
+      "Which relationship types connect the labels"
+    ]
+  },
+  "5-build-data-model": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 0,
+    "queryPanelButton": false,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [
+      "Select an example ontology",
+      "Build my own from scratch"
+    ],
+    "hasChat": true,
+    "editorButtons": [
+      "Select an example ontology",
+      "Add node",
+      "Add relationship",
+      "Load ontology",
+      "Import ontology file",
+      "Clear ontology",
+      "Export ontology",
+      "Export with mock data",
+      "Export ontology",
+      "Export with mock data"
+    ]
+  },
+  "1-reading-data": {
+    "runnableCodeBlocks": 6,
+    "cypherQueries": [
+      "MATCH (n:Person)\nWHERE n.name = 'Tom Hanks'\nRETURN n",
+      "MATCH (m:Movie)<-[r:ACTED_IN]-(p:Person)\nWHERE m.title = 'Toy Story'\nRETURN m, r, p",
+      "MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre)\nWHERE m.title = 'Toy Story'\nRETURN m, r, g",
+      "MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre)\nWHERE m.title = 'Toy Story'\nRETURN m.title, g.name",
+      "MATCH (u:User)-[r:RATED]->(m:Movie)\nWHERE u.name = \"Mr. Jason Love\"\nRETURN u, r, m",
+      "MATCH (u:User)-[r:RATED]->(m:Movie)\nWHERE u.name = \"Mr. Jason Love\"\nRETURN u.name, r.rating, m.title ORDER BY m.title LIMIT 5"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 1,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "2-pattern-matching": {
+    "runnableCodeBlocks": 2,
+    "cypherQueries": [
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Tom Hanks'\nRETURN p,r,m",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)<-[r:ACTED_IN]-(p2:Person)\nWHERE p.name = 'Tom Hanks'\nRETURN p2.name AS actor, m.title AS movie, r.role AS role"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "3-creating-graphs": {
+    "runnableCodeBlocks": 4,
+    "cypherQueries": [
+      "MERGE (m:Movie {title: \"Arthur the King\"})\nSET m.released = datetime('2024-01-01')\nRETURN m",
+      "MERGE (m:Movie {title: \"Arthur the King\"})\nMERGE (u:User {name: \"Adam\"})\nMERGE (u)-[r:RATED {rating: 5}]->(m)\nRETURN u, r, m",
+      "",
+      "MERGE (m:Movie {title: \"Movie title\", released: date('2026-01-01')})\nMERGE (u:User {name: \"User name\"})\nMERGE (u)-[r:RATED]->(m)\nRETURN u, r, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 1,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "4-query-data-model": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": true,
+    "editorButtons": []
+  },
+  "1-neo4j-options": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 2,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [
+      "Open Neo4j Aura",
+      "Export data",
+      "Open Import",
+      "Open Query",
+      "Export data"
+    ],
+    "externalLinks": [
+      "/glossary/auradb",
+      "#neo4j-auradb",
+      "https://neo4j.com/cloud/platform/aura-graph-database/",
+      "https://console.neo4j.io/graphacademy",
+      "https://console.neo4j.io?attribution=graphacademy",
+      "/glossary/aura",
+      "/glossary/auradb",
+      "#import-your-data",
+      "/glossary/aura",
+      "https://console.neo4j.io/tools/import?attribution=graphacademy",
+      "https://console.neo4j.io/tools/query?attribution=graphacademy"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Export data",
+      "Export data"
+    ]
+  },
+  "2-neo4j-tools": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [
+      "Open the Neo4j Console",
+      "Open Import",
+      "Open Explore",
+      "Open Query",
+      "Open Dashboards",
+      "Open the Neo4j Console"
+    ],
+    "externalLinks": [
+      "https://console.neo4j.io?attribution=graphacademy",
+      "/glossary/aura",
+      "#import",
+      "https://neo4j.com/docs/data-importer/current/",
+      "https://console.neo4j.io/tools/import?attribution=graphacademy",
+      "https://graphacademy.neo4j.com/courses/importing-fundamentals",
+      "https://console.neo4j.io/tools/explore?attribution=graphacademy",
+      "https://console.neo4j.io/tools/query?attribution=graphacademy",
+      "https://console.neo4j.io/tools/dashboards?attribution=graphacademy",
+      "/glossary/auradb",
+      "https://console.neo4j.io?attribution=graphacademy"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  }
+}

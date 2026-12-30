@@ -1,0 +1,26 @@
+{
+  "slug": "3-explore-neo4j",
+  "title": "Exploring Neo4j",
+  "lessons": [
+    {
+      "slug": "1-neo4j-options",
+      "title": "Get Neo4j",
+      "header": "3.1 · LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/1-neo4j-options",
+      "folder": "modules/3-explore-neo4j/1-neo4j-options",
+      "images": 6,
+      "quiz": 1,
+      "cypherQueries": 0
+    },
+    {
+      "slug": "2-neo4j-tools",
+      "title": "Neo4j Tools",
+      "header": "3.2 · LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools",
+      "folder": "modules/3-explore-neo4j/2-neo4j-tools",
+      "images": 6,
+      "quiz": 1,
+      "cypherQueries": 0
+    }
+  ]
+}

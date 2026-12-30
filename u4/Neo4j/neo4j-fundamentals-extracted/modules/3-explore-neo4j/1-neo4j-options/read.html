@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../assets/course.css"><title>Get Neo4j | Exploring Neo4j | Neo4j Fundamentals | GraphAcademy | Read</title></head><body><article class="ga-lesson-content">
+<p>There are many options for running Neo4j, from a fully managed cloud service to installing it yourself.</p>
+<p>In this lesson, you will create a free Neo4j <span class="glossary-term"><a href="/glossary/auradb" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_3e1jt5fai9fiv5ubrl5b_" data-test="glossary-term" data-term="auradb" aria-describedby="_R_21jt5fai9fiv5ubrl5b_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">AuraDB</a><span id="_R_21jt5fai9fiv5ubrl5b_" class="glossary-term__sr-only">The Aura product for transactional workloads.</span></span> instance and import the data you have built in this course.</p>
+<h2 id="neo4j-auradb"><a href="#neo4j-auradb" class="heading-anchor" aria-label="Link to section: Neo4j AuraDB"></a>Neo4j AuraDB</h2>
+<p><a href="https://neo4j.com/cloud/platform/aura-graph-database/" target="_blank" rel="noopener noreferrer">AuraDB</a> is a fully managed cloud service that provides Neo4j as a service.
+Neo4j takes care of provisioning, upgrades, backups, and availability, so you can focus on your data and applications rather than operating the database.</p>
+<p><img src="images/auradb_clean.png" alt="The Neo4j AuraDB console" class="lesson-image"></p>
+<h3 id="create-a-free-instance"><a href="#create-a-free-instance" class="heading-anchor" aria-label="Link to section: Create a free instance"></a>Create a free instance</h3>
+<ol>
+<li>
+<p>Sign in to the <a href="https://console.neo4j.io/graphacademy" target="_blank" rel="noopener noreferrer">Neo4j Aura console</a>. You can use the same account you use for GraphAcademy.</p>
+<a href="https://console.neo4j.io?attribution=graphacademy" target="_blank" rel="noopener noreferrer" class="ga-ext-btn">Open Neo4j Aura</a>
+</li>
+<li>
+<p>Select <strong>Instances</strong>, then select <strong>+ New</strong> and choose <strong><span class="glossary-term"><a href="/glossary/aura" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_rp46jt5fai9fiv5ubrl5b_" data-test="glossary-term" data-term="aura" aria-describedby="_R_p46jt5fai9fiv5ubrl5b_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">Aura</a><span id="_R_p46jt5fai9fiv5ubrl5b_" class="glossary-term__sr-only">Neo4j's fully managed cloud service.</span></span></strong>.</p>
+<p><img src="images/images_02_create_instance.png" alt="Select Instances, then New and Aura"></p>
+</li>
+<li>
+<p>Choose <strong><span class="glossary-term"><a href="/glossary/auradb" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_rd66jt5fai9fiv5ubrl5b_" data-test="glossary-term" data-term="auradb" aria-describedby="_R_d66jt5fai9fiv5ubrl5b_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">AuraDB</a><span id="_R_d66jt5fai9fiv5ubrl5b_" class="glossary-term__sr-only">The Aura product for transactional workloads.</span></span> Free</strong>.</p>
+</li>
+<li>
+<p>When the credentials appear, select <strong>Download and continue</strong> and keep the file safe. It contains the username and password you need to connect to your instance.</p>
+</li>
+<li>
+<p>Wait for the instance status to change from <strong>Creating</strong> to <strong>Running</strong>.</p>
+<p><img src="images/images_02_create_free_running.jpg" alt="The instance status changes to Running"></p>
+</li>
+</ol>
+<h3 id="export-your-data"><a href="#export-your-data" class="heading-anchor" aria-label="Link to section: Export your data"></a>Export your data</h3>
+<p>Export the data you have built during this course as a Neo4j Import model, ready to load into your new instance.</p>
+<button type="button" class="ga-ext-btn" aria-busy="false" data-test="mdx-export-data-btn">Export data</button>
+<h3 id="import-your-data"><a href="#import-your-data" class="heading-anchor" aria-label="Link to section: Import your data"></a>Import your data</h3>
+<p>Select <strong>Open in <span class="glossary-term"><a href="/glossary/aura" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_3ehbjt5fai9fiv5ubrl5b_" data-test="glossary-term" data-term="aura" aria-describedby="_R_2hbjt5fai9fiv5ubrl5b_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">Aura</a><span id="_R_2hbjt5fai9fiv5ubrl5b_" class="glossary-term__sr-only">Neo4j's fully managed cloud service.</span></span></strong> in the export dialog. The Import tool opens with your model and data loaded.</p>
+<p>Check the mapping, then select <strong>Run import</strong>, choose your instance and select <strong>Run import</strong> again.</p>
+<details class="ga-collapsible"><summary class="ga-collapsible__summary"><span class="details-arrow ga-collapsible__arrow">▶</span>The Open in Aura button did not work?</summary><div class="ga-lesson-content ga-collapsible__content"><p>Open the model by hand from the zip you downloaded:</p><ol>
+<li>
+<p>Open the Import tool</p>
+<a href="https://console.neo4j.io/tools/import?attribution=graphacademy" target="_blank" rel="noopener noreferrer" class="ga-ext-btn">Open Import</a>
+</li>
+<li>
+<p>Create a new graph model</p>
+<p><img src="images/images_new-graph-model.png" alt="A blank graph model in the Import tool"></p>
+</li>
+<li>
+<p>Use the <span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light github-dark-dimmed"><span data-line=""><span>...</span></span></code></span> menu to <span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light github-dark-dimmed"><span data-line=""><span>Open model (with data)</span></span></code></span></p>
+<p><img src="images/images_open-model-with-data-annotated.png" alt="The Open model (with data) option in the Import tool menu"></p>
+</li>
+<li>
+<p>Select the model you just downloaded</p>
+</li>
+<li>
+<p>Run Import</p>
+</li>
+</ol></div></details>
+<h3 id="query-your-data"><a href="#query-your-data" class="heading-anchor" aria-label="Link to section: Query your data"></a>Query your data</h3>
+<p>Create a <span class="glossary-term"><a href="/glossary/cypher" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_3edjt5fai9fiv5ubrl5b_" data-test="glossary-term" data-term="cypher" aria-describedby="_R_2djt5fai9fiv5ubrl5b_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">cypher</a><span id="_R_2djt5fai9fiv5ubrl5b_" class="glossary-term__sr-only">Neo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it.</span></span> query to explore your data in your new Neo4j AuraDB instance.</p>
+<a href="https://console.neo4j.io/tools/query?attribution=graphacademy" target="_blank" rel="noopener noreferrer" class="ga-ext-btn">Open Query</a>
+<h2 id="self-managed-options"><a href="#self-managed-options" class="heading-anchor" aria-label="Link to section: Self-managed options"></a>Self-managed options</h2>
+<p>If you would rather run and manage Neo4j yourself, you can install it on most platforms, deploy it to the cloud, or run it in a container.
+The <a href="https://neo4j.com/docs/operations-manual/current/installation/" target="_blank" rel="noopener noreferrer">Neo4j Installation documentation</a> provides detailed instructions for each platform.</p>
+<h3 id="editions"><a href="#editions" class="heading-anchor" aria-label="Link to section: Editions"></a>Editions</h3>
+<p>Neo4j is available as a free, open-source <strong>Community Edition</strong> and a commercial <strong>Enterprise Edition</strong> that adds features for scale and availability.</p>
+<details class="ga-collapsible"><summary class="ga-collapsible__summary"><span class="details-arrow ga-collapsible__arrow">▶</span>Learn more about Community and Enterprise Editions</summary><div class="ga-lesson-content ga-collapsible__content"><p>The <strong>Community Edition</strong> is a fully functional edition of Neo4j, suitable for single-instance deployments. It supports key Neo4j features, such as ACID-compliant transactions, Cypher, and programming APIs. It is ideal for learning Neo4j, do-it-yourself projects, and applications in small workgroups.</p><p>The <strong>Enterprise Edition</strong> extends the Community Edition with features for performance and scalability, such as clustering and online backups, and security features such as role-based access control and LDAP support. It is the choice for production systems that require scale and availability.</p><p>The <a href="https://neo4j.com/docs/operations-manual/current/introduction/#_neo4j_editions" target="_blank" rel="noopener noreferrer">Neo4j Editions documentation</a> includes a full comparison of the features available in each edition.</p></div></details>
+<h3 id="cloud-deployments"><a href="#cloud-deployments" class="heading-anchor" aria-label="Link to section: Cloud deployments"></a>Cloud deployments</h3>
+<p>Neo4j's cloud marketplace listings are a quick way to run a self-managed Neo4j database on the cloud platform of your choice.
+See the <a href="https://neo4j.com/docs/operations-manual/current/cloud-deployments/" target="_blank" rel="noopener noreferrer">Neo4j Cloud deployments documentation</a> for more information.</p>
+<h3 id="docker"><a href="#docker" class="heading-anchor" aria-label="Link to section: Docker"></a>Docker</h3>
+<p>Neo4j provides Docker images for both the Community and Enterprise editions.
+The <a href="https://neo4j.com/docs/operations-manual/current/docker/" target="_blank" rel="noopener noreferrer">Neo4j Docker documentation</a> explains how to run, configure, and deploy Neo4j in a container.</p>
+<h3 id="neo4j-desktop"><a href="#neo4j-desktop" class="heading-anchor" aria-label="Link to section: Neo4j Desktop"></a>Neo4j Desktop</h3>
+<p>Neo4j Desktop installs a local copy of Neo4j with a browser-based interface and a set of development tools.
+It is useful for local development and testing, but is not intended for production deployments.
+Installation instructions are on the <a href="https://neo4j.com/download/" target="_blank" rel="noopener noreferrer">Neo4j Desktop download</a> page.</p>
+<p><img src="images/desktop.png" alt="Neo4j Desktop" class="lesson-image"></p>
+<div class="ga-callout ga-callout--tip"><div class="ga-callout__label">Import your data into Neo4j Desktop</div><div class="ga-callout__body"><p>You can import your data into Neo4j Desktop using the same Neo4j Import model you exported from the course.</p><button type="button" class="ga-ext-btn" aria-busy="false" data-test="mdx-export-data-btn">Export data</button></div></div>
+</article></body></html>

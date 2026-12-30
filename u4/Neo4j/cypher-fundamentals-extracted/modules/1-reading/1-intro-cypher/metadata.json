@@ -1,0 +1,81 @@
+{
+  "module": "1-reading",
+  "moduleTitle": "Reading Data from Neo4j",
+  "lesson": "1-intro-cypher",
+  "title": "What is Cypher?",
+  "header": "1.1 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/1-intro-cypher",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/1-intro-cypher/images/whiteboard.jpg",
+      "local": "images/whiteboard.jpg"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 5,
+    "cypherQueries": [
+      "(m:Movie {title: 'Cloud Atlas'})<-[:ACTED_IN]-(p:Person)",
+      "MATCH (:Person)",
+      "MATCH (p:Person)\nRETURN p",
+      "MATCH (p:Person {name: 'Tom Hanks'})\nRETURN p",
+      "MATCH (p:Person {name: 'Tom Hanks'})\nRETURN  p.born",
+      "MATCH (p:Person)\nWHERE p.name = 'Tom Hanks'\nRETURN p.born",
+      "MATCH (p:Person)\nWHERE p.name = 'Tom Hanks' OR p.name = 'Rita Wilson'\nRETURN p.name, p.born"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 3,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 5081,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** patrones ASCII de Cypher, nodos `(:Person)` / `(:Movie)`, relaciones `[:ACTED_IN]` y primeras consultas `MATCH ... RETURN` sobre el grafo de películas.\n- **Bloques Cypher ejecutables:** 5 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 7 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 3 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

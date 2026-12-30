@@ -1,0 +1,31 @@
+{
+  "module": "2-querying-graphs",
+  "moduleTitle": "Querying Graphs",
+  "lesson": "4-query-data-model",
+  "title": "Querying your data model",
+  "header": "2.4 · LESSON (OPTIONAL) ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/4-query-data-model",
+  "hasWatchReadTabs": false,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": true,
+    "editorButtons": []
+  },
+  "textChars": 244,
+  "simulatorReferences": "- **Entorno práctico guiado por asistente (lección opcional, sin pestañas Watch/Read):** continúa el modelo de ontología creado en 1.5; permite generar datos de ejemplo, cargarlos en la instancia del curso y consultarlos con Cypher desde el panel «Query» (cerrado por defecto).\n- **Exportación** del modelo + datos para llevarlo a AuraDB (`https://neo4j.com/cloud/platform/aura-graph-database/`)."
+}

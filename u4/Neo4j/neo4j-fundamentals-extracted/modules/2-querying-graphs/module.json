@@ -1,0 +1,46 @@
+{
+  "slug": "2-querying-graphs",
+  "title": "Querying Graphs",
+  "lessons": [
+    {
+      "slug": "1-reading-data",
+      "title": "Reading Graphs",
+      "header": "2.1 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data",
+      "folder": "modules/2-querying-graphs/1-reading-data",
+      "images": 8,
+      "quiz": 2,
+      "cypherQueries": 6
+    },
+    {
+      "slug": "2-pattern-matching",
+      "title": "Pattern Matching",
+      "header": "2.2 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching",
+      "folder": "modules/2-querying-graphs/2-pattern-matching",
+      "images": 6,
+      "quiz": 2,
+      "cypherQueries": 2
+    },
+    {
+      "slug": "3-creating-graphs",
+      "title": "Creating Graphs",
+      "header": "2.3 · VIDEO LESSON (OPTIONAL) ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/3-creating-graphs",
+      "folder": "modules/2-querying-graphs/3-creating-graphs",
+      "images": 2,
+      "quiz": 0,
+      "cypherQueries": 4
+    },
+    {
+      "slug": "4-query-data-model",
+      "title": "Querying your data model",
+      "header": "2.4 · LESSON (OPTIONAL) ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/4-query-data-model",
+      "folder": "modules/2-querying-graphs/4-query-data-model",
+      "images": 0,
+      "quiz": 0,
+      "cypherQueries": 0
+    }
+  ]
+}

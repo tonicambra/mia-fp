@@ -1,0 +1,50 @@
+{
+  "module": "1-graph-thinking",
+  "moduleTitle": "Graph Thinking",
+  "lesson": "1-what-is-neo4j",
+  "title": "What is Neo4j?",
+  "header": "1.1 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/1-what-is-neo4j",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/1-what-is-neo4j/images/large-social-graph.jpg",
+      "local": "images/large-social-graph.jpg"
+    }
+  ],
+  "inlineDiagrams": [
+    "images/diagram-1.svg",
+    "images/diagram-2.svg",
+    "images/diagram-3.svg",
+    "images/diagram-4.svg",
+    "images/diagram-5.svg",
+    "images/diagram-6.svg"
+  ],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 6,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Michael, Neo4j, SwedenMichaelNeo4jSweden",
+      "Graph diagram with nodes: Michael, Sarah, Neo4j, SwedenMichaelPersonSarahPersonNeo4jCompanySwedenLocation",
+      "Graph diagram with node: MichaelMichaelPersonEmployee",
+      "Graph diagram with nodes: Michael, Neo4j, Sweden, connected by relationships: WORKS_AT, FOUNDED_INWORKS_ATFOUNDED_INMichaelPersonNeo4jCompanySwedenLocation",
+      "Graph diagram with nodes: Michael, Sarah, connected by relationships: LOVES, MARRIED_TOLOVESstrength:10MARRIED_TOLOVESstrength:5MichaelSarah",
+      "Graph diagram with nodes: Michael, Neo4j, Sarah, Sweden, connected by relationships: WORKS_AT, FOUNDED_INWORKS_ATposition:EngineerFOUNDED_INMichaelPersonEmployeefirstName:MichaellastName:Faradayborn:1791-09-22Neo4jCompanyname:Neo4jwebsite:neo4j.comSarahPersonfirstName:SarahlastName:FaradaySwedenLocationname:Swedencapital:Stockholm",
+      "Nodes",
+      "Relationships"
+    ]
+  },
+  "textChars": 3757,
+  "simulatorReferences": "- **Grafos anotados interactivos (6 diagramas SVG):** cada apartado incluye una tarjeta ampliable («Expand graph») que muestra nodos, etiquetas, propiedades y relaciones del ejemplo *Michael / Sarah / Neo4j / Sweden*; se guardaron como `images/diagram-1.svg` … `diagram-6.svg`.\n- **Panel «Query» lateral:** botón de apertura/cierre disponible en la interfaz del curso (cerrado por defecto en esta lección) para experimentar con Cypher sobre la instancia del curso.\n- **«Check your understanding»:** 1 pregunta interactiva autocomprobable (guardada en `questions.html` / `questions.md`)."
+}

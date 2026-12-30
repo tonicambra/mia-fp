@@ -1,0 +1,36 @@
+{
+  "module": "1-graph-thinking",
+  "moduleTitle": "Graph Thinking",
+  "lesson": "4-what-is-an-ontology",
+  "title": "What is an ontology?",
+  "header": "1.4 · LESSON",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/4-what-is-an-ontology",
+  "hasWatchReadTabs": false,
+  "images": [],
+  "inlineDiagrams": [
+    "images/diagram-1.svg"
+  ],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [
+      "Account:\n  description: >-\n    A bank account held\n    at the institution.\n  properties:\n    iban:\n      description: >-\n        Uniquely identifies\n        the account.\nHAS_ACCOUNT:\n  description: >-\n    The customer holds\n    the account."
+    ],
+    "annotatedGraphs": 1,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Customer, Account, connected by relationship: HAS_ACCOUNTHAS_ACCOUNTCustomername:stringAccountiban:string",
+      "Which relationship types connect the labels"
+    ]
+  },
+  "textChars": 3343,
+  "simulatorReferences": "- **Grafo anotado interactivo (1 diagrama SVG):** `Customer -[:HAS_ACCOUNT]-> Account` con propiedades `name` e `iban` (`images/diagram-1.svg`).\n- **Definición de ontología en YAML:** bloque de ejemplo con `Account` y `HAS_ACCOUNT` para usar en el editor/modelador del curso.\n- **Panel «Query» lateral** disponible (cerrado por defecto) y **1 pregunta interactiva** sobre los tipos de relación entre etiquetas."
+}

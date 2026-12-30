@@ -1,0 +1,1019 @@
+{
+  "1-intro-cypher": {
+    "runnableCodeBlocks": 5,
+    "cypherQueries": [
+      "(m:Movie {title: 'Cloud Atlas'})<-[:ACTED_IN]-(p:Person)",
+      "MATCH (:Person)",
+      "MATCH (p:Person)\nRETURN p",
+      "MATCH (p:Person {name: 'Tom Hanks'})\nRETURN p",
+      "MATCH (p:Person {name: 'Tom Hanks'})\nRETURN  p.born",
+      "MATCH (p:Person)\nWHERE p.name = 'Tom Hanks'\nRETURN p.born",
+      "MATCH (p:Person)\nWHERE p.name = 'Tom Hanks' OR p.name = 'Rita Wilson'\nRETURN p.name, p.born"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 3,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "2-c-read-nodes": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "3-relationships": {
+    "runnableCodeBlocks": 3,
+    "cypherQueries": [
+      "MATCH (p:Person {name: 'Tom Hanks'})\nRETURN p",
+      "MATCH (p:Person {name: 'Tom Hanks'})-[:ACTED_IN]->()",
+      "MATCH (p:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(m)\nRETURN m.title",
+      "MATCH (p:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(m:Movie)\nRETURN m.title"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "4-c-read-relationships": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "5-c-finding-emil": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "6-filtering-queries": {
+    "runnableCodeBlocks": 12,
+    "cypherQueries": [
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE m.released = 2008 OR m.released = 2009\nRETURN p, m",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE m.title='The Matrix'\nRETURN p.name",
+      "MATCH (p)-[:ACTED_IN]->(m)\nWHERE p:Person AND m:Movie AND m.title='The Matrix'\nRETURN p.name",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE 2000 <= m.released <= 2003\nRETURN p.name, m.title, m.released",
+      "MATCH (p:Person)-[:ACTED_IN]->(m:Movie)\nWHERE p.name='Jack Nicholson' AND m.tagline IS NOT NULL\nRETURN m.title, m.tagline",
+      "MATCH (p:Person)-[:ACTED_IN]->()\nWHERE p.name STARTS WITH 'Michael'\nRETURN p.name",
+      "MATCH (p:Person)-[:ACTED_IN]->()\nWHERE toLower(p.name) STARTS WITH 'michael'\nRETURN p.name",
+      "MATCH (p:Person)-[:WROTE]->(m:Movie)\nWHERE NOT exists( (p)-[:DIRECTED]->(m) )\nRETURN p.name, m.title",
+      "MATCH (p:Person)\nWHERE p.born IN [1965, 1970, 1975]\nRETURN p.name, p.born",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE  'Neo' IN r.roles AND m.title='The Matrix'\nRETURN p.name, r.roles",
+      "MATCH (p:Person)\nRETURN p.name, keys(p)",
+      "CALL db.propertyKeys()"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "7-c-filtering-queries": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "1-create-nodes": {
+    "runnableCodeBlocks": 3,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'Michael Caine'})",
+      "MATCH (p:Person {name: 'Michael Caine'})\nRETURN p",
+      "MERGE (p:Person {name: 'Katie Holmes'})\nMERGE (m:Movie {title: 'The Dark Knight'})\nRETURN p, m",
+      "MERGE (m:Movie {title: \"Arrival\"})\nRETURN m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "The index to be used for the node.",
+      "The number of properties the node will have.",
+      "The name and value for the property that will be the primary key for the node.",
+      "The label for the node."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "cypher-builder",
+      "cypher-builder-preview",
+      "cypher-builder-run",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "10-c-delete": {
+    "runnableCodeBlocks": 1,
+    "cypherQueries": [
+      "MATCH (e:Person {name: \"Emil Eifrem\"})-[]->(n)\nRETURN e, n"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "2-c-create-nodes": {
+    "runnableCodeBlocks": 2,
+    "cypherQueries": [
+      "MERGE (p:????? {name: '?????'})",
+      "MATCH (p:Person {name: 'Daniel Kaluuya'})\nRETURN p"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "3-create-relationships": {
+    "runnableCodeBlocks": 6,
+    "cypherQueries": [
+      "MATCH (p:Person {name: 'Michael Caine'})\nMATCH (m:Movie {title: 'The Dark Knight'})\nMERGE (p)-[:ACTED_IN]->(m)",
+      "MATCH (p:Person {name: 'Michael Caine'})-[a:ACTED_IN]-(m:Movie {title: 'The Dark Knight'})\nRETURN p, a, m",
+      "MATCH (p:Person {name: 'Michael Caine'})<-[a:ACTED_IN]-(m:Movie {title: 'The Dark Knight'})\nRETURN p, a, m",
+      "MERGE (p:Person {name: 'Chadwick Boseman'})\nMERGE (m:Movie {title: 'Black Panther'})\nMERGE (p)-[:ACTED_IN]-(m)",
+      "MATCH (p:Person {name: 'Chadwick Boseman'})-[a:ACTED_IN]-(m:Movie {title: 'Black Panther'})\nRETURN p, a, m",
+      "MERGE (p:Person {name: 'Emily Blunt'})-[a:ACTED_IN]->(m:Movie {title: 'A Quiet Place'})\nRETURN p, a, m",
+      "MERGE (m:Movie {title: \"Arrival\"})\nMERGE (p:Person {name: \"Toni\"})\nMERGE (p)-[r:RATED]->(m)\nSET r.rating = 5\nRETURN p, r, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 3,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "ADD RELATIONSHIP"
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "cypher-builder",
+      "cypher-builder-preview",
+      "cypher-builder-run",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "4-c-create-relationship": {
+    "runnableCodeBlocks": 2,
+    "cypherQueries": [
+      "MATCH (p:Person {name: 'Daniel Kaluuya'})\nMERGE (m:Movie {title: '?????'})\nMERGE (?)-[:?????]->(?)",
+      "MATCH (p:Person {name: 'Daniel Kaluuya'})\nMATCH (m:Movie {title: 'Get Out'})\nMATCH (p)-[a:ACTED_IN]->(m)\nRETURN p, a, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "5-updating-properties": {
+    "runnableCodeBlocks": 6,
+    "cypherQueries": [
+      "MATCH (p:Person {name: 'Michael Caine'})\nMERGE (m:Movie {title: 'Batman Begins'})\nMERGE (p)-[:ACTED_IN {roles: ['Alfred Penny']}]->(m)\nRETURN p,m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Alfred Penny']\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Alfred Penny'], m.released = 2008\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nSET r.roles = ['Mr. Alfred Penny']\nRETURN p, r, m",
+      "MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)\nWHERE p.name = 'Michael Caine' AND m.title = 'The Dark Knight'\nREMOVE r.roles\nRETURN p, r, m",
+      "MATCH (p:Person)\nWHERE p.name = 'Gene Hackman'\nSET p.born = null\nRETURN p"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 3,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Use the ADD PROPERTY clause if you have a reference to the node or relationship.",
+      "Use the SET clause if you have a reference to the node or relationship."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "6-c-updating-properties": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [
+      "MATCH (m:Movie {title: 'Get Out'})\nRETURN m.title, m.tagline, m.released"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "7-merge-processing": {
+    "runnableCodeBlocks": 4,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'McKenna Grace'})\n \nON CREATE SET p.createdAt = datetime()\n \nON MATCH SET p.updatedAt = datetime()\n \nSET p.born = 2006\n \nRETURN p",
+      "ON CREATE SET\n  m.released = 2020, m.tagline = 'A great ride!'",
+      "MERGE (p:Person {name: 'Michael Caine'})\n \nMERGE (m:Movie {title: 'The Cider House Rules'})\n \nMERGE (p)-[:ACTED_IN]->(m)",
+      "MERGE (p:Person {name: 'Michael Caine'})-[:ACTED_IN]->(m:Movie {title: 'The Cider House Rules'})\nRETURN p, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "It creates two nodes and no relationship.",
+      "It creates two nodes and one relationship.",
+      "It creates one relationship and no nodes."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "8-c-merge-processing": {
+    "runnableCodeBlocks": 1,
+    "cypherQueries": [
+      "MERGE (m:Movie {title: 'Rocketman'})\nON ????? SET m.????? = datetime()\nON ????? SET m.????? = datetime()\nSET m.tagline = \"The Only Way to Tell His Story is to live His Fantasy.\",\n    m.released = 2019\nRETURN m",
+      "MATCH (m:Movie {title: 'Rocketman'})\nRETURN m.title, m.createdAt, m.updatedAt"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "9-delete": {
+    "runnableCodeBlocks": 13,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'Jane Doe'})",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDELETE p",
+      "MATCH (m:Movie {title: 'The Matrix'})\nMERGE (p:Person {name: 'Jane Doe'})\nMERGE (p)-[:ACTED_IN]->(m)\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})-[r:ACTED_IN]->(m:Movie {title: 'The Matrix'})\nDELETE r\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})\nMATCH (m:Movie {title: 'The Matrix'})\nMERGE (p)-[:ACTED_IN]->(m)\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDELETE p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDETACH DELETE p",
+      "MATCH (n)\nDETACH DELETE n",
+      "MERGE (p:Person {name: 'Jane Doe'})\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nSET p:Developer\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nREMOVE p:Developer\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDETACH DELETE p",
+      "CALL db.labels()"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "DELETE NODES, RELATIONSHIPS"
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  }
+}

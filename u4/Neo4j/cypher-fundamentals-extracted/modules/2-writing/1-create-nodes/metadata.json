@@ -1,0 +1,81 @@
+{
+  "module": "2-writing",
+  "moduleTitle": "Writing Data to Neo4j",
+  "lesson": "1-create-nodes",
+  "title": "Creating Nodes",
+  "header": "2.1 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/1-create-nodes",
+  "hasWatchReadTabs": true,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 3,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'Michael Caine'})",
+      "MATCH (p:Person {name: 'Michael Caine'})\nRETURN p",
+      "MERGE (p:Person {name: 'Katie Holmes'})\nMERGE (m:Movie {title: 'The Dark Knight'})\nRETURN p, m",
+      "MERGE (m:Movie {title: \"Arrival\"})\nRETURN m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "The index to be used for the node.",
+      "The number of properties the node will have.",
+      "The name and value for the property that will be the primary key for the node.",
+      "The label for the node."
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "cypher-builder",
+      "cypher-builder-preview",
+      "cypher-builder-run",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 2181,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** crear nodos `Person` y `Movie` con `MERGE` y comprobarlos con `MATCH ... RETURN`.\n- **Bloques Cypher ejecutables:** 3 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 4 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 2 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

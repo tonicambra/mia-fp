@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../assets/course.css"><title>Thinking in Graphs | Graph Thinking | Neo4j Fundamentals | Read</title></head><body><article class="ga-lesson-content">
+<div class="ga-lesson-content" data-test="lesson-body"><p>You have learned that Graph databases store data in a structure of <span class="glossary-term"><a href="/glossary/node" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_r_3_" data-test="glossary-term" data-term="node" aria-describedby="_r_0_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">nodes</a><span id="_r_0_" class="glossary-term__sr-only">A vertex in a graph. In a property graph it can carry labels and properties.</span></span> and <span class="glossary-term"><a href="/glossary/relationship" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_r_7_" data-test="glossary-term" data-term="relationship" aria-describedby="_r_4_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">relationships</a><span id="_r_4_" class="glossary-term__sr-only">A named, directed connection between two nodes. Every relationship has a type, a start node and an end node.</span></span>.</p>
+<p>In this lesson, you will learn why a graph database can be the right solution.</p>
+<h2 id="why-graph-databases"><a href="#why-graph-databases" class="heading-anchor" aria-label="Link to section: Why Graph Databases?"></a>Why Graph Databases?</h2>
+<p>Relationships in a graph are treated with the same importance as nodes that connect them.</p>
+<p>This is not the same as other database technologies, as a result you may have experienced issues such as:</p>
+<ul>
+<li>Poorly performing queries when traversing complex schema of foreign keys and many-to-many relationships.</li>
+<li>Dealing with hierarchical data or trees, where the answer may lie at an unknown or varying depth.</li>
+<li>Finding a path through an ever-changing dataset with complex requirements.</li>
+<li>Simply finding it difficult to express what you are looking for.</li>
+</ul>
+<p>These issues are often as a result of storing data in tables when the requirement is to understand <strong>relationships</strong> not <strong>rows</strong>.</p>
+<h3 id="the-on-problem"><a href="#the-on-problem" class="heading-anchor" aria-label="Link to section: The O(n) problem"></a>The O(n) problem</h3>
+<p>Storing data in rows and columns is one of the oldest storage mechanisms and existed long before the computer.</p>
+<p>Tabular data is a tried-and-tested methodology that works well for many use cases and an ecosystem of tooling exists to help you work efficiently.</p>
+<p>However, as the amount of data grows or the application or use case becomes more complex, you may encounter challenges dealing with relationships.</p>
+<p>When querying across tables, the joins are computed at read-time, using an index to find the corresponding rows in the target table.
+The more data added to the database, the larger the index grows, the slower the response time.</p>
+<p><img alt="An animation showing a growing index." class="lesson-image" src="images/growing-index.gif"></p>
+<p>This problem is known as the “Big O” or O(n) notation.</p>
+<h3 id="nosql-databases"><a href="#nosql-databases" class="heading-anchor" aria-label="Link to section: NoSQL Databases"></a>NoSQL Databases</h3>
+<p>Over the years, many No-SQL databases have sprung up to handle different scenarios, for example:</p>
+<ul>
+<li>Document stores offer flexibility.</li>
+<li>Wide-column stores offer scalability for large datasets.</li>
+<li>Key-value stores provide simplicity and high performance.</li>
+<li>Graph databases enable efficient modeling and querying of complex relationships.</li>
+</ul>
+<p><img alt="An image showing different types of NoSQL databases." class="lesson-image" src="images/no-sql-dbs.png"></p>
+<h3 id="graphs"><a href="#graphs" class="heading-anchor" aria-label="Link to section: Graphs"></a>Graphs</h3>
+<p>When you create a relationship between two nodes, the database stores a pointer to the relationship with each node.  When reading data, the database will follow pointers in memory rather than relying on an underlying index.</p>
+<p>This means that the query time remains constant to the size of the relationships expanded regardless of the overall size of the data.</p>
+<p>A graph database yields much faster results for queries across entities.</p>
+<h2 id="understanding-relationships"><a href="#understanding-relationships" class="heading-anchor" aria-label="Link to section: Understanding Relationships"></a>Understanding Relationships</h2>
+<p>Graphs excel at answering questions about how entities are connected.</p>
+<p>Take a social network: each person is a node, and the relationships between them describe how they know each other.</p>
+<div class="lesson-graph-card"><button type="button" class="lesson-graph-card__expand" aria-label="Expand graph"><div style="width: 700px; max-width: 100%; aspect-ratio: 700 / 340; margin: 0px auto;"><img src="images/diagram-1.svg" alt="Graph diagram with nodes: Alice, Bob, Carol, Dave, Eve, connected by relationships: KNOWS, WORKS_WITH, FRIENDS_WITH" class="lesson-image"></div></button></div>
+<p>How are Alice and Dave connected?
+A graph database can <span class="glossary-term"><a href="/glossary/traversal" target="_blank" rel="noopener" role="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_r_b_" data-test="glossary-term" data-term="traversal" aria-describedby="_r_8_" class="glossary-term__word" aria-haspopup="dialog" aria-expanded="false">traverse</a><span id="_r_8_" class="glossary-term__sr-only">Following relationships from one node to the next to reach other parts of a graph.</span></span> these relationships instantly and find that Alice is connected to Dave through two paths: via Bob and Carol, or via Eve.</p>
+<h2 id="self-referenced-data"><a href="#self-referenced-data" class="heading-anchor" aria-label="Link to section: Self-Referenced Data"></a>Self-Referenced Data</h2>
+<p>Graphs handle hierarchical data naturally. An organizational chart is a graph where employees report to other employees, forming a tree of unknown depth.</p>
+<div class="lesson-graph-card"><button type="button" class="lesson-graph-card__expand" aria-label="Expand graph"><div style="width: 700px; max-width: 100%; aspect-ratio: 700 / 550; margin: 0px auto;"><img src="images/diagram-2.svg" alt="Graph diagram with nodes: Sofia, James, Priya, Chen, Aisha, Marcus, connected by relationship: REPORTS_TO" class="lesson-image"></div></button></div>
+<p>Questions like "Who does Aisha ultimately report to?" or "How many levels of management are there?" require traversing an unknown number of relationships. A graph database handles this in a single query, regardless of how deep the hierarchy goes.</p>
+<h2 id="relationships-of-unknown-depth"><a href="#relationships-of-unknown-depth" class="heading-anchor" aria-label="Link to section: Relationships of Unknown Depth"></a>Relationships of Unknown Depth</h2>
+<p>Manufacturing and engineering data often involves parts that contain other parts, which contain other parts, to an unpredictable depth.</p>
+<div class="lesson-graph-card"><button type="button" class="lesson-graph-card__expand" aria-label="Expand graph"><div style="width: 800px; max-width: 100%; aspect-ratio: 800 / 500; margin: 0px auto;"><img src="images/diagram-3.svg" alt="Graph diagram with nodes: Car, Engine, Engine Block, Piston, Piston Ring, Chassis, connected by relationship: CONTAINS" class="lesson-image"></div></button></div>
+<p>A recall on a specific part requires tracing every assembly that contains it, at any depth. Tabular databases struggle with these variable-depth queries, while a graph database follows the <span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light github-dark-dimmed"><span data-line=""><span>CONTAINS</span></span></code></span> relationships as far as they go.</p>
+<h2 id="finding-routes-through-networks"><a href="#finding-routes-through-networks" class="heading-anchor" aria-label="Link to section: Finding Routes Through Networks"></a>Finding Routes Through Networks</h2>
+<p>Transport networks are naturally graphs. Each station is a node, and each connection between stations is a relationship.</p>
+<div class="lesson-graph-card"><button type="button" class="lesson-graph-card__expand" aria-label="Expand graph"><div style="width: 900px; max-width: 100%; aspect-ratio: 900 / 470; margin: 0px auto;"><img src="images/diagram-4.svg" alt="Graph diagram with nodes: Paddington, Baker Street, Oxford Circus, Green Park, Westminster, Waterloo, Southwark, connected by relationships: BAKERLOO, JUBILEE" class="lesson-image"></div></button></div>
+<p>The Neo4j London office is near Southwark station. Starting from Paddington, there are two routes: take the Bakerloo line through Oxford Circus, or switch to the Jubilee line at Baker Street via Green Park. A graph database can calculate both paths and determine which is fastest.</p>
+<p><a href="https://neo4j.com/case-studies/transport-for-london/" target="_blank" rel="noopener noreferrer">Transport for London (TfL) use Neo4j</a> to store a digital representation of their entire transport network, allowing them to identify bottlenecks and cut congestion.</p></div>
+</article></body></html>

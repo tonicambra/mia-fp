@@ -1,0 +1,84 @@
+{
+  "module": "2-writing",
+  "moduleTitle": "Writing Data to Neo4j",
+  "lesson": "9-delete",
+  "title": "Deleting Data",
+  "header": "2.9 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/9-delete",
+  "hasWatchReadTabs": true,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 13,
+    "cypherQueries": [
+      "MERGE (p:Person {name: 'Jane Doe'})",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDELETE p",
+      "MATCH (m:Movie {title: 'The Matrix'})\nMERGE (p:Person {name: 'Jane Doe'})\nMERGE (p)-[:ACTED_IN]->(m)\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})-[r:ACTED_IN]->(m:Movie {title: 'The Matrix'})\nDELETE r\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})\nMATCH (m:Movie {title: 'The Matrix'})\nMERGE (p)-[:ACTED_IN]->(m)\nRETURN p, m",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDELETE p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDETACH DELETE p",
+      "MATCH (n)\nDETACH DELETE n",
+      "MERGE (p:Person {name: 'Jane Doe'})\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nSET p:Developer\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nREMOVE p:Developer\nRETURN p",
+      "MATCH (p:Person {name: 'Jane Doe'})\nDETACH DELETE p",
+      "CALL db.labels()"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 2,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "queryPanelTitle": null,
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "DELETE NODES, RELATIONSHIPS"
+    ],
+    "queryPanelOpen": false,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-video-tabs-read",
+      "lesson-body",
+      "glossary-term",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 4099,
+  "simulatorReferences": "- **Panel «Query» del aula (cerrado por defecto (`aria-pressed=\"false\"`), activable desde el botón «Toggle query panel»):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** borrar relaciones con `DELETE r` y nodos con `DELETE p`, teniendo en cuenta las dependencias del grafo.\n- **Bloques Cypher ejecutables:** 13 bloques con botón **Run** (y **Copy**) dentro del contenido; hay 13 fragmentos de código Cypher catalogados en `simulators.json`.\n- **«Check your understanding»:** 2 preguntas interactivas autocomprobables (preguntas de opción múltiple / desplegable de código), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

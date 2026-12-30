@@ -1,0 +1,76 @@
+{
+  "slug": "1-reading",
+  "title": "Reading Data from Neo4j",
+  "lessons": [
+    {
+      "slug": "1-intro-cypher",
+      "title": "What is Cypher?",
+      "header": "1.1 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/1-intro-cypher",
+      "folder": "modules/1-reading/1-intro-cypher",
+      "images": 1,
+      "quiz": 3,
+      "cypherQueries": 7
+    },
+    {
+      "slug": "2-c-read-nodes",
+      "title": "Retrieving Nodes",
+      "header": "1.2 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/2-c-read-nodes",
+      "folder": "modules/1-reading/2-c-read-nodes",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 0
+    },
+    {
+      "slug": "3-relationships",
+      "title": "Finding Relationships",
+      "header": "1.3 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/3-relationships",
+      "folder": "modules/1-reading/3-relationships",
+      "images": 0,
+      "quiz": 2,
+      "cypherQueries": 4
+    },
+    {
+      "slug": "4-c-read-relationships",
+      "title": "Traversing Relationships",
+      "header": "1.4 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/4-c-read-relationships",
+      "folder": "modules/1-reading/4-c-read-relationships",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 0
+    },
+    {
+      "slug": "5-c-finding-emil",
+      "title": "Finding Emil",
+      "header": "1.5 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/5-c-finding-emil",
+      "folder": "modules/1-reading/5-c-finding-emil",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 0
+    },
+    {
+      "slug": "6-filtering-queries",
+      "title": "Filtering Queries",
+      "header": "1.6 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/6-filtering-queries",
+      "folder": "modules/1-reading/6-filtering-queries",
+      "images": 0,
+      "quiz": 2,
+      "cypherQueries": 12
+    },
+    {
+      "slug": "7-c-filtering-queries",
+      "title": "Finding Specific Actors",
+      "header": "1.7 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/7-c-filtering-queries",
+      "folder": "modules/1-reading/7-c-filtering-queries",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 0
+    }
+  ]
+}

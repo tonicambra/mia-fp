@@ -1,0 +1,66 @@
+{
+  "module": "1-reading",
+  "moduleTitle": "Reading Data from Neo4j",
+  "lesson": "5-c-finding-emil",
+  "title": "Finding Emil",
+  "header": "1.5 · CHALLENGE ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/1-reading/5-c-finding-emil",
+  "hasWatchReadTabs": false,
+  "images": [],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "queryPanelTitle": "Query",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [],
+    "queryPanelOpen": true,
+    "classroomControls": [
+      {
+        "aria": "View in slides",
+        "pressed": null
+      },
+      {
+        "aria": "Toggle query panel",
+        "pressed": "true"
+      },
+      {
+        "aria": "Toggle ontology panel",
+        "pressed": "false"
+      },
+      {
+        "aria": "Toggle learning assistant",
+        "pressed": "false"
+      }
+    ],
+    "neo4jToolLinks": [
+      "https://neo4j.com/cloud/platform/aura-graph-database/"
+    ],
+    "dataTest": [
+      "nav-courses-link",
+      "user-menu-trigger",
+      "user-menu-name",
+      "lesson-body",
+      "lesson-questions",
+      "choice-option",
+      "feedback-rating",
+      "lesson-view-in-slides",
+      "toggle-query-panel"
+    ],
+    "siteFooterLinks": []
+  },
+  "textChars": 234,
+  "simulatorReferences": "- **Panel «Query» del aula (abierto por defecto (`aria-pressed=\"true\"`)):** conectado a la instancia Neo4j del curso con el grafo de películas (*Movies*: `Person`, `Movie`, `ACTED_IN`, etc.). Permite escribir y ejecutar Cypher y ver el resultado en grafo o tabla; también muestra las credenciales de conexión de la instancia provisionada.\n- **Práctica de esta lección:** combinar traversals y filtros `WHERE` para encontrar películas y personas asociadas a «Emil Eifrem».\n- **Bloques Cypher ejecutables en el contenido:** 0; la práctica se realiza escribiendo las consultas directamente en el panel **Query** (y, cuando existe, en la solución del cuestionario `questions.md`).\n- **«Check your understanding»:** 1 pregunta interactivas autocomprobables (verificación de la práctica («Check your understanding»)), guardadas en `questions.html` / `questions.md`.\n- **Otros controles del aula:** `View in slides` (vista de diapositivas), `Toggle ontology panel` (`aria-pressed=\"false\"`) y `Toggle learning assistant` (`aria-pressed=\"false\"`), presentes en la barra de controles del curso.\n- **Herramienta online enlazada:** Neo4j Aura (https://neo4j.com/cloud/platform/aura-graph-database/), para continuar con una instancia propia fuera del aula."
+}

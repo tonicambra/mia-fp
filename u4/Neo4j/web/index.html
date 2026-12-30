@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web interactiva de estudio de Neo4j Fundamentals y Cypher Fundamentals: lecciones fieles al material original con consultas Cypher ejecutables, ejercicios, 5 retos de Cypher para resolver en tu entorno Neo4j y autoevaluación.">
+  <title>Neo4j · Modelos de Inteligencia Artificial | MIA FP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-row">
+        <a class="brand" href="#inicio" aria-label="Inicio de la guía Neo4j">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="9" cy="12" r="4.5"/><circle cx="31" cy="9" r="4.5"/><circle cx="20" cy="30" r="5"/><line x1="12.5" y1="13.5" x2="27" y2="10"/><line x1="11" y1="16" x2="17.5" y2="26"/><line x1="28" y1="13" x2="22" y2="26"/></svg></span>
+          <span class="brand-text"><strong>Neo4j</strong><small>Modelos de Inteligencia Artificial</small></span>
+        </a>
+
+        <div class="top-progress" title="Progreso global · se guarda en este navegador">
+          <span class="progress-ring" id="progress-ring" aria-hidden="true"><span id="progress-ring-value">0%</span></span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav" aria-label="Páginas de la guía">
+        <a href="#inicio" data-page="inicio"><span class="nav-num">01</span>Inicio</a>
+        <a href="#parte1" data-page="parte1"><span class="nav-num">02</span>Parte 1 · Fundamentos</a>
+        <a href="#parte2" data-page="parte2"><span class="nav-num">03</span>Parte 2 · Cypher</a>
+        <a href="#practica" data-page="practica"><span class="nav-num">04</span>Para practicar</a>
+        <a href="#autoevaluacion" data-page="autoevaluacion"><span class="nav-num">05</span>Autoevaluación</a>
+        <a href="#recursos" data-page="recursos"><span class="nav-num">06</span>Recursos externos</a>
+        <a href="#cierre" data-page="cierre"><span class="nav-num">07</span>Cierre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-area" id="contenido">
+    <!-- INICIO -->
+    <section id="inicio" class="section hero" aria-labelledby="inicio-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Dos sesiones de aula · material introductorio de Neo4j</p>
+            <h1 id="inicio-title">Aprende <span class="accent">Neo4j</span> pensando en conexiones</h1>
+            <p class="lead">Introducción al bloque de Neo4j dentro del recorrido por <strong>GraphRAG</strong> de la unidad didáctica de <strong>automatización agéntica</strong> de la asignatura «Modelos de IA». Los grafos de conocimiento son la memoria que permite a los agentes razonar sobre conexiones reales: aquí aprendes a modelarlos y consultarlos en dos sesiones de aula —<strong>Parte 1: Fundamentos</strong> y <strong>Parte 2: Cypher</strong>— con lecturas guiadas, consultas Cypher ejecutables, ejercicios, autoevaluación y 5 retos de Cypher que resuelves en tu propia instalación de Neo4j.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#parte1">Empezar Parte 1 · Fundamentos <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#parte2">Ir a Parte 2 · Cypher <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#practica">Ver los retos de Cypher</a>
+            </div>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-head"><span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span><span>grafo de películas</span></div>
+            <svg class="hero-graph" viewBox="0 0 380 270" role="img">
+              <g class="edges">
+                <line x1="190" y1="90" x2="85" y2="175"/><line x1="190" y1="90" x2="295" y2="175"/>
+                <line x1="85" y1="175" x2="295" y2="175"/><line x1="190" y1="90" x2="190" y2="32"/>
+                <line x1="85" y1="175" x2="40" y2="80"/>
+              </g>
+              <g class="nodes">
+                <g transform="translate(190,90)"><circle r="26" class="n-movie"/><text y="4">Movie</text></g>
+                <g transform="translate(190,32)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(85,175)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(295,175)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(40,80)"><circle r="20" class="n-genre"/><text y="4">Genre</text></g>
+              </g>
+            </svg>
+            <div class="hero-code"><code>MATCH (p:Person)-[:ACTED_IN]-&gt;(m:Movie)</code><br><code>RETURN p.name, m.title</code></div>
+          </div>
+        </div>
+
+        <div class="course-cards" id="course-cards"></div>
+
+        <div class="global-progress panel" id="global-progress"></div>
+      </div>
+    </section>
+
+    <!-- PARTES 1 Y 2 · MÓDULOS Y LECCIONES -->
+    <section id="modulos" class="section section-alt" aria-labelledby="modulos-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Parte 1 y Parte 2</p><h2 id="modulos-title">Módulos y lecciones</h2><p class="section-sub">Elige la Parte 1 (Fundamentos) o la Parte 2 (Cypher) y sigue sus lecciones con consultas ejecutables, práctica guiada y preguntas con feedback.</p></div>
+        </div>
+        <div id="course-overview" aria-live="polite"></div>
+        <div class="tabs" id="course-tabs" role="tablist" aria-label="Seleccionar parte"></div>
+        <div class="workspace">
+          <aside class="lesson-sidebar" aria-label="Índice de módulos y lecciones">
+            <div id="module-list"></div>
+          </aside>
+          <div class="lesson-area" id="lesson-area" aria-live="polite"></div>
+          <aside class="sim-panel" id="sim-panel" aria-label="Panel de consulta Cypher">
+            <div class="sim-panel-head">
+              <strong>Query panel</strong>
+              <span class="badge badge-source">Cypher</span>
+            </div>
+            <p class="sim-panel-hint" id="panel-hint">Pulsa «▶ Run» en los bloques Cypher de las lecciones o escribe tu propia consulta. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para ejecutar.</p>
+            <label class="sr-only" for="panel-query">Editor de Cypher del panel</label>
+            <textarea id="panel-query" spellcheck="false" rows="7" aria-describedby="panel-hint" placeholder="MATCH (p:Person)-[:ACTED_IN]->(m:Movie) RETURN p.name, m.title"></textarea>
+            <div class="sim-panel-actions">
+              <button class="btn btn-sm btn-primary" id="panel-run" type="button">▶ Run</button>
+              <button class="btn btn-sm btn-ghost" id="panel-reset" type="button">Restablecer dataset</button>
+            </div>
+            <p class="sim-feedback info" id="panel-status" aria-live="polite"></p>
+            <div class="sim-panel-out" id="panel-out">
+              <p class="muted">Ejecuta una consulta para ver los resultados en tabla.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÁCTICA -->
+    <section id="practica" class="section" aria-labelledby="practica-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Práctica guiada</p><h2 id="practica-title">Para practicar</h2><p class="section-sub">Instala Neo4j y carga el grafo de películas, resuelve los 19 ejercicios guiados y completa los 5 retos de Cypher en tu entorno real.</p></div>
+          <div class="tabs compact" id="practice-tabs" role="tablist" aria-label="Filtrar ejercicios por sesión"></div>
+        </div>
+
+        <!-- Instalación del entorno Neo4j -->
+        <div class="panel install-panel" aria-labelledby="instalacion-title">
+          <div class="panel-head"><h3 id="instalacion-title">Antes de empezar · Instala Neo4j y carga el grafo de películas</h3></div>
+          <p class="muted" style="margin:6px 0 0">Los ejercicios con la insignia <span class="badge badge-env">Entorno Neo4j</span> deben practicarse en una instalación real. Elige tu sistema operativo:</p>
+          <div class="install-grid">
+            <div class="install-col">
+              <h4>Windows</h4>
+              <ol>
+                <li><strong>Zip comunitario:</strong> descarga «Windows Executable (zip)» de Community Edition desde el <a href="https://neo4j.com/deployment-center/" target="_blank" rel="noopener noreferrer">Deployment Center</a>, extráelo (p. ej. en <code>C:\neo4j</code>), define la variable de entorno <code>NEO4J_HOME</code> y arranca con <code>%NEO4J_HOME%\bin\neo4j console</code>. Necesitas Java 21 instalado.</li>
+              </ol>
+            </div>
+            <div class="install-col">
+              <h4>Linux</h4>
+              <ol>
+                <li><strong>Tarball comunitario:</strong> descarga «Linux / Mac Executable (tar)» del Deployment Center, extráelo (<code>tar zxf neo4j-community-*.tar.gz</code>) y arranca con <code>bin/neo4j console</code>. Necesitas OpenJDK 21.</li>
+                <li><strong>Paquete .deb/.rpm:</strong> en Debian/Ubuntu, tras añadir el repositorio <code>debian.neo4j.com</code>, <code>sudo apt-get install neo4j</code> gestiona Java y el servicio del sistema automáticamente.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="install-connect">
+            <h4>Conectar y cargar datos (cualquier sistema)</h4>
+            <ol>
+              <li>Abre el Browser en <a href="http://localhost:7474" target="_blank" rel="noopener noreferrer">http://localhost:7474</a> y conéctate como usuario <code>neo4j</code> (contraseña inicial <code>neo4j</code>; en el primer acceso te pedirá cambiarla). La URI Bolt de tu instancia es <code>neo4j://localhost:7687</code>.</li>
+              <li>Carga el grafo de películas desde la tarjeta <strong>«Try Neo4j with the Movie Graph»</strong> de la pantalla de bienvenida del Browser (comando <code>:welcome</code>).</li>
+              <li>¿Sin instalación? Usa el entorno online gratuito <a href="https://console.neo4j.io?attribution=graphacademy" target="_blank" rel="noopener noreferrer">Neo4j Console</a>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="exercise-list"></div>
+
+        <!-- Retos de Cypher -->
+        <div class="panel retos-panel" aria-labelledby="retos-title">
+          <div class="panel-head"><h3 id="retos-title">Retos de Cypher</h3><span class="muted" id="retos-count"></span></div>
+          <p class="muted retos-intro">Resuelve los 5 retos en tu <strong>entorno Neo4j real</strong>: abre el Browser en <a href="http://localhost:7474" target="_blank" rel="noopener noreferrer">http://localhost:7474</a>, conéctate a tu instancia (<code>neo4j://localhost:7687</code>) y ejecuta cada consulta sobre el grafo de películas que cargaste al principio de la página. Cuando tu consulta funcione en tu base de datos, márcala como resuelta.</p>
+          <div id="retos-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTOEVALUACIÓN -->
+    <section id="autoevaluacion" class="section" aria-labelledby="autoevaluacion-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Comprobar lo aprendido</p><h2 id="autoevaluacion-title">Autoevaluación</h2><p class="section-sub">Mini tests de repaso y checklist final por sesión. Las preguntas originales con feedback están dentro de cada lección.</p></div>
+        </div>
+        <div id="eval-content"></div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="section section-alt" aria-labelledby="recursos-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Enlaces del material original</p><h2 id="recursos-title">Recursos externos</h2><p class="section-sub">Herramientas y documentación oficial citadas en el material de GraphAcademy.</p></div>
+        </div>
+        <div class="resource-grid" id="resource-list"></div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="cierre" class="section" aria-labelledby="cierre-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Qué sigue</p><h2 id="cierre-title">Cierre y siguiente paso</h2><p class="section-sub">Resumen de progreso, descarga de tu trabajo para entregarlo y recomendaciones para continuar practicando con Neo4j.</p></div>
+        </div>
+        <div class="export-box">
+          <h3>Entrega del trabajo</h3>
+          <p class="muted">Descarga el informe en Markdown para subirlo a Moodle: incluye enunciados, tus respuestas, la solución de referencia y marcas que permiten a una IA revisarlo rápidamente. El archivo <code>.json</code> contiene los mismos datos estructurados.</p>
+          <div class="export-form">
+            <label for="student-name">Nombre y apellidos del alumno/a <span class="req" aria-hidden="true">*</span></label>
+            <input class="form-input" id="student-name" type="text" required maxlength="120" autocomplete="name" placeholder="Nombre y apellidos" aria-describedby="name-error">
+          </div>
+          <p class="form-error" id="name-error" aria-live="polite"></p>
+          <div class="section-actions">
+            <button class="btn btn-primary btn-sm" id="export-report" type="button">Descargar entrega (.md)</button>
+            <button class="btn btn-ghost btn-sm" id="export-json" type="button">Descargar datos (.json)</button>
+            <button class="btn btn-ghost btn-sm" id="reset-progress" type="button">Borrar progreso guardado</button>
+          </div>
+        </div>
+        <div class="closing-grid" id="closing-content"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Guía interactiva elaborada para las dos sesiones de aula de MIA FP a partir de los materiales introductorios de <strong>Neo4j Fundamentals</strong> y <strong>Cypher Fundamentals</strong> (GraphAcademy).</p>
+      </div>
+    </footer>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

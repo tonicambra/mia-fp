@@ -1,0 +1,45 @@
+{
+  "module": "1-graph-thinking",
+  "moduleTitle": "Graph Thinking",
+  "lesson": "3-graphs-are-everywhere",
+  "title": "Graphs Are Everywhere",
+  "header": "1.3 · LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/3-graphs-are-everywhere",
+  "hasWatchReadTabs": false,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/3-graphs-are-everywhere/images/abstraction-process.jpg",
+      "local": "images/abstraction-process.jpg"
+    }
+  ],
+  "inlineDiagrams": [
+    "images/diagram-1.svg",
+    "images/diagram-2.svg",
+    "images/diagram-3.svg",
+    "images/diagram-4.svg",
+    "images/diagram-5.svg"
+  ],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 5,
+    "collapsibles": 0,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Alice, Bob, Running Shoes, Sports Watch, Yoga Mat, Fitness, connected by relationships: PURCHASED, IN_CATEGORYPURCHASEDPURCHASEDPURCHASEDPURCHASEDIN_CATEGORYIN_CATEGORYIN_CATEGORYAliceCustomerBobCustomerRunning ShoesProductSports WatchProductYoga MatProductFitnessCategory",
+      "Graph diagram with nodes: admin_user, Laptop-042, Laptop-087, DB Server, Web Server, connected by relationships: LOGGED_INTO, CONNECTED_TOLOGGED_INTOLOGGED_INTOCONNECTED_TOCONNECTED_TOCONNECTED_TOadmin_userUserLaptop-042DeviceLaptop-087DeviceDB ServerServerWeb ServerServer",
+      "Graph diagram with nodes: Account A, Account B, Account C, Account D, connected by relationship: TRANSFERREDTRANSFERREDamount:$5,000TRANSFERREDamount:$4,800TRANSFERREDamount:$4,600TRANSFERREDamount:$4,400Account AAccountAccount BAccountAccount CAccountAccount DAccount",
+      "Graph diagram with nodes: Acme Steel, Bolt Co, Frame, Fasteners, Bicycle, connected by relationships: SUPPLIES, USED_INSUPPLIESSUPPLIESUSED_INUSED_INAcme SteelSupplierBolt CoSupplierFramePartFastenersPartBicycleProduct"
+    ]
+  },
+  "textChars": 4214,
+  "simulatorReferences": "- **Grafos anotados interactivos (5 diagramas SVG):** recomendaciones a clientes, infraestructura y seguridad, transferencias bancarias, cadena de suministro y memoria de un agente GenAI; tarjetas ampliables, guardadas como `images/diagram-1.svg` … `diagram-5.svg`.\n- **Panel «Query» lateral:** disponible en la interfaz; cerrado por defecto. Esta lección no incluye cuestionario."
+}

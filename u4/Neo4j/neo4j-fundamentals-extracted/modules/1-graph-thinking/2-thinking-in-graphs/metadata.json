@@ -1,0 +1,48 @@
+{
+  "module": "1-graph-thinking",
+  "moduleTitle": "Graph Thinking",
+  "lesson": "2-thinking-in-graphs",
+  "title": "Thinking in Graphs",
+  "header": "1.2 · VIDEO LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/2-thinking-in-graphs",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/2-thinking-in-graphs/images/growing-index.gif",
+      "local": "images/growing-index.gif"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/2-thinking-in-graphs/images/no-sql-dbs.png",
+      "local": "images/no-sql-dbs.png"
+    }
+  ],
+  "inlineDiagrams": [
+    "images/diagram-1.svg",
+    "images/diagram-2.svg",
+    "images/diagram-3.svg",
+    "images/diagram-4.svg"
+  ],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 4,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Graph diagram with nodes: Alice, Bob, Carol, Dave, Eve, connected by relationships: KNOWS, WORKS_WITH, FRIENDS_WITHKNOWSWORKS_WITHFRIENDS_WITHKNOWSKNOWSAlicePersonBobPersonCarolPersonDavePersonEvePerson",
+      "Graph diagram with nodes: Sofia, James, Priya, Chen, Aisha, Marcus, connected by relationship: REPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOREPORTS_TOSofiaCEOJamesVP EngineeringPriyaVP SalesChenLead DeveloperAishaDeveloperMarcusDeveloper",
+      "Graph diagram with nodes: Car, Engine, Engine Block, Piston, Piston Ring, Chassis, connected by relationship: CONTAINSCONTAINSCONTAINSCONTAINSCONTAINSCONTAINSCarAssemblyEngineComponentEngine BlockPartPistonPartPiston RingPartChassisComponent",
+      "Graph diagram with nodes: Paddington, Baker Street, Oxford Circus, Green Park, Westminster, Waterloo, Southwark, connected by relationships: BAKERLOO, JUBILEEBAKERLOOBAKERLOOBAKERLOOJUBILEEJUBILEEJUBILEEJUBILEEPaddingtonStationBaker StreetStationOxford CircusStationGreen ParkStationWestminsterStationWaterlooStationSouthwarkStation"
+    ]
+  },
+  "textChars": 4595,
+  "simulatorReferences": "- **Grafos anotados interactivos (4 diagramas SVG):** red social (`KNOWS`, `WORKS_WITH`, `FRIENDS_WITH`), organigrama (`REPORTS_TO`), composición de piezas (`CONTAINS`) y red de metro (`BAKERLOO`, `JUBILEE`); tarjetas ampliables, guardadas como `images/diagram-1.svg` … `diagram-4.svg`.\n- **Panel «Query» lateral:** disponible para practicar consultas; cerrado por defecto.\n- **«Check your understanding»:** 1 pregunta interactiva."
+}

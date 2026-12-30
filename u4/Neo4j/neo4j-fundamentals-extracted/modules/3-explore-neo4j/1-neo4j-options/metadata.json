@@ -1,0 +1,75 @@
+{
+  "module": "3-explore-neo4j",
+  "moduleTitle": "Exploring Neo4j",
+  "lesson": "1-neo4j-options",
+  "title": "Get Neo4j",
+  "header": "3.1 · LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/1-neo4j-options",
+  "hasWatchReadTabs": false,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/1-neo4j-options/images/auradb_clean.png",
+      "local": "images/auradb_clean.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/instances/images/02_create_instance.png",
+      "local": "images/images_02_create_instance.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/instances/images/02_create_free_running.jpg",
+      "local": "images/images_02_create_free_running.jpg"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/instances/images/new-graph-model.png",
+      "local": "images/images_new-graph-model.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/instances/images/open-model-with-data-annotated.png",
+      "local": "images/images_open-model-with-data-annotated.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/1-neo4j-options/images/desktop.png",
+      "local": "images/desktop.png"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 2,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [
+      "Open Neo4j Aura",
+      "Export data",
+      "Open Import",
+      "Open Query",
+      "Export data"
+    ],
+    "externalLinks": [
+      "/glossary/auradb",
+      "#neo4j-auradb",
+      "https://neo4j.com/cloud/platform/aura-graph-database/",
+      "https://console.neo4j.io/graphacademy",
+      "https://console.neo4j.io?attribution=graphacademy",
+      "/glossary/aura",
+      "/glossary/auradb",
+      "#import-your-data",
+      "/glossary/aura",
+      "https://console.neo4j.io/tools/import?attribution=graphacademy",
+      "https://console.neo4j.io/tools/query?attribution=graphacademy"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": [
+      "Export data",
+      "Export data"
+    ]
+  },
+  "textChars": 4975,
+  "simulatorReferences": "- **Exportación desde el simulador del curso:** botón «Export data» que descarga el modelo y los datos como paquete de Neo4j Import (ZIP).\n- **Neo4j Aura / Console (online):** «Open Neo4j Aura» (`https://console.neo4j.io?attribution=graphacademy`), alta de una instancia **AuraDB Free** en `https://console.neo4j.io/graphacademy`, «Open Import» (`https://console.neo4j.io/tools/import?attribution=graphacademy`) y «Open Query» (`https://console.neo4j.io/tools/query?attribution=graphacademy`).\n- **2 bloques desplegables** («The Open in Aura button did not work?», «Learn more about Community and Enterprise Editions») y **1 pregunta** autocomprobable."
+}

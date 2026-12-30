@@ -3289,7 +3289,7 @@ return [{
 Cabecera común en TODAS las peticiones:
   X-API-Key: mia-local-secret
 
-1) INSERTAR DOCUMENTO NUEVO (INSERT_NEW y DELETE_AND_REINGEST)
+- INSERTAR DOCUMENTO NUEVO (INSERT_NEW y DELETE_AND_REINGEST)
    POST /documents/text
    Body JSON:
    {
@@ -3298,13 +3298,13 @@ Cabecera común en TODAS las peticiones:
    }
    -> Devuelve un "track_id" (ingesta asíncrona en ia5090 + ia3060).
 
-2) OBTENER EL doc_id REAL (tras un nodo Wait de unos segundos)
+- OBTENER EL doc_id REAL (tras un nodo Wait de unos segundos)
    GET /documents/track_status/{track_id}
    (o alternativamente: GET /documents y localizar
     por "file_source" el doc_id asignado, p. ej. "doc-xxxx")
    -> Guarda ese doc_id en record_manager, NUNCA el track_id.
 
-3) ELIMINAR VERSIÓN OBSOLETA (DELETE_AND_REINGEST)
+- ELIMINAR VERSIÓN OBSOLETA (DELETE_AND_REINGEST)
    DELETE /documents/delete_document
    Body JSON:
    {

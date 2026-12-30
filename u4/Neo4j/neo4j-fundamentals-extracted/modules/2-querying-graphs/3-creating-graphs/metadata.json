@@ -1,0 +1,43 @@
+{
+  "module": "2-querying-graphs",
+  "moduleTitle": "Querying Graphs",
+  "lesson": "3-creating-graphs",
+  "title": "Creating Graphs",
+  "header": "2.3 · VIDEO LESSON (OPTIONAL) ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/3-creating-graphs",
+  "hasWatchReadTabs": true,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/3-creating-graphs/images/merge-node.png",
+      "local": "images/merge-node.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/3-creating-graphs/images/merge-relationship.png",
+      "local": "images/merge-relationship.png"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 4,
+    "cypherQueries": [
+      "MERGE (m:Movie {title: \"Arthur the King\"})\nSET m.released = datetime('2024-01-01')\nRETURN m",
+      "MERGE (m:Movie {title: \"Arthur the King\"})\nMERGE (u:User {name: \"Adam\"})\nMERGE (u)-[r:RATED {rating: 5}]->(m)\nRETURN u, r, m",
+      "",
+      "MERGE (m:Movie {title: \"Movie title\", released: date('2026-01-01')})\nMERGE (u:User {name: \"User name\"})\nMERGE (u)-[r:RATED]->(m)\nRETURN u, r, m"
+    ],
+    "annotatedGraphs": 0,
+    "collapsibles": 1,
+    "quizCount": 0,
+    "queryPanelButton": true,
+    "queryPanelPressed": "true",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [],
+    "externalLinks": [],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "textChars": 3338,
+  "simulatorReferences": "- **Panel «Query» activo** (lección opcional): 4 bloques `CYPHER` ejecutables con **Run** para escribir datos con `MERGE` y `SET` (película *Arthur the King*, usuario `Adam`, relación `RATED` y plantilla para crear nodos/relaciones propios).\n- **Desplegable «Click here to reveal the result»** para comprobar el resultado esperado.\n- Sin cuestionario autocomprobable."
+}

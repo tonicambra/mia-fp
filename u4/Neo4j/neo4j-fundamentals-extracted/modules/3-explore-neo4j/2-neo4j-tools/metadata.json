@@ -1,0 +1,73 @@
+{
+  "module": "3-explore-neo4j",
+  "moduleTitle": "Exploring Neo4j",
+  "lesson": "2-neo4j-tools",
+  "title": "Neo4j Tools",
+  "header": "3.2 · LESSON ✓ Completed",
+  "sourceUrl": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools",
+  "hasWatchReadTabs": false,
+  "images": [
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools/images/neo4j-console.png",
+      "local": "images/neo4j-console.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools/images/console-import.png",
+      "local": "images/console-import.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/tools/bloom/images/overview.png",
+      "local": "images/images_overview.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/tools/query/images/overview.png",
+      "local": "images/images_overview_2.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/shared/tools/dashboards/images/overview.png",
+      "local": "images/images_overview_3.png"
+    },
+    {
+      "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools/images/agent-preview.png",
+      "local": "images/agent-preview.png"
+    }
+  ],
+  "inlineDiagrams": [],
+  "simulators": {
+    "runnableCodeBlocks": 0,
+    "cypherQueries": [],
+    "annotatedGraphs": 0,
+    "collapsibles": 0,
+    "quizCount": 1,
+    "queryPanelButton": true,
+    "queryPanelPressed": "false",
+    "ontologyPanelButton": false,
+    "assistantButton": false,
+    "externalButtons": [
+      "Open the Neo4j Console",
+      "Open Import",
+      "Open Explore",
+      "Open Query",
+      "Open Dashboards",
+      "Open the Neo4j Console"
+    ],
+    "externalLinks": [
+      "https://console.neo4j.io?attribution=graphacademy",
+      "/glossary/aura",
+      "#import",
+      "https://neo4j.com/docs/data-importer/current/",
+      "https://console.neo4j.io/tools/import?attribution=graphacademy",
+      "https://graphacademy.neo4j.com/courses/importing-fundamentals",
+      "https://console.neo4j.io/tools/explore?attribution=graphacademy",
+      "https://console.neo4j.io/tools/query?attribution=graphacademy",
+      "https://console.neo4j.io/tools/dashboards?attribution=graphacademy",
+      "/glossary/auradb",
+      "https://console.neo4j.io?attribution=graphacademy"
+    ],
+    "conversationOptions": [],
+    "hasChat": false,
+    "editorButtons": []
+  },
+  "textChars": 4046,
+  "simulatorReferences": "- **Neo4j Console online** (`https://console.neo4j.io?attribution=graphacademy`): acceso directo mediante los botones «Open the Neo4j Console», «Open Import», «Open Explore», «Open Query» y «Open Dashboards».\n- **Herramientas practicables en el navegador:** Import (modelado visual + carga de archivos), Explore/Bloom (búsqueda visual sin Cypher), Query (editor Cypher con resultados en grafo/tabla/texto), Dashboards (tarjetas visuales) y Agents (Aura Agent, en Data Services).\n- **Enlaces de profundización:** documentación de Data Importer y curso *Importing Data Fundamentals*; **1 pregunta** autocomprobable."
+}

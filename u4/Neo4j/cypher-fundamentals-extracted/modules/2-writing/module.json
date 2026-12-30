@@ -1,0 +1,106 @@
+{
+  "slug": "2-writing",
+  "title": "Writing Data to Neo4j",
+  "lessons": [
+    {
+      "slug": "1-create-nodes",
+      "title": "Creating Nodes",
+      "header": "2.1 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/1-create-nodes",
+      "folder": "modules/2-writing/1-create-nodes",
+      "images": 0,
+      "quiz": 2,
+      "cypherQueries": 4
+    },
+    {
+      "slug": "2-c-create-nodes",
+      "title": "Creating a Node",
+      "header": "2.2 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/2-c-create-nodes",
+      "folder": "modules/2-writing/2-c-create-nodes",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 2
+    },
+    {
+      "slug": "3-create-relationships",
+      "title": "Creating Relationships",
+      "header": "2.3 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/3-create-relationships",
+      "folder": "modules/2-writing/3-create-relationships",
+      "images": 0,
+      "quiz": 3,
+      "cypherQueries": 7
+    },
+    {
+      "slug": "4-c-create-relationship",
+      "title": "Creating a Relationship",
+      "header": "2.4 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/4-c-create-relationship",
+      "folder": "modules/2-writing/4-c-create-relationship",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 2
+    },
+    {
+      "slug": "5-updating-properties",
+      "title": "Updating Properties",
+      "header": "2.5 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/5-updating-properties",
+      "folder": "modules/2-writing/5-updating-properties",
+      "images": 0,
+      "quiz": 3,
+      "cypherQueries": 6
+    },
+    {
+      "slug": "6-c-updating-properties",
+      "title": "Adding Properties to a Movie",
+      "header": "2.6 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/6-c-updating-properties",
+      "folder": "modules/2-writing/6-c-updating-properties",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 1
+    },
+    {
+      "slug": "7-merge-processing",
+      "title": "Merge Processing",
+      "header": "2.7 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/7-merge-processing",
+      "folder": "modules/2-writing/7-merge-processing",
+      "images": 0,
+      "quiz": 2,
+      "cypherQueries": 4
+    },
+    {
+      "slug": "8-c-merge-processing",
+      "title": "Adding or Updating a Movie",
+      "header": "2.8 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/8-c-merge-processing",
+      "folder": "modules/2-writing/8-c-merge-processing",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 2
+    },
+    {
+      "slug": "9-delete",
+      "title": "Deleting Data",
+      "header": "2.9 · VIDEO LESSON ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/9-delete",
+      "folder": "modules/2-writing/9-delete",
+      "images": 0,
+      "quiz": 2,
+      "cypherQueries": 13
+    },
+    {
+      "slug": "10-c-delete",
+      "title": "Deleting Emil",
+      "header": "2.10 · CHALLENGE ✓ Completed",
+      "url": "https://graphacademy.neo4j.com/courses/cypher-fundamentals/2-writing/10-c-delete",
+      "folder": "modules/2-writing/10-c-delete",
+      "images": 0,
+      "quiz": 1,
+      "cypherQueries": 1
+    }
+  ]
+}

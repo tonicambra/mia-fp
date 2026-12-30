@@ -1,0 +1,135 @@
+{
+  "course": "Neo4j Fundamentals",
+  "source": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals",
+  "extracted_from": "Authenticated GraphAcademy session (Read tab of every lesson)",
+  "modules": [
+    {
+      "slug": "1-graph-thinking",
+      "title": "Graph Thinking",
+      "lessons": [
+        {
+          "slug": "1-what-is-neo4j",
+          "title": "What is Neo4j?",
+          "header": "1.1 · VIDEO LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/1-what-is-neo4j",
+          "folder": "modules/1-graph-thinking/1-what-is-neo4j",
+          "images": 7,
+          "quiz": 1,
+          "cypherQueries": 0
+        },
+        {
+          "slug": "2-thinking-in-graphs",
+          "title": "Thinking in Graphs",
+          "header": "1.2 · VIDEO LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/2-thinking-in-graphs",
+          "folder": "modules/1-graph-thinking/2-thinking-in-graphs",
+          "images": 6,
+          "quiz": 1,
+          "cypherQueries": 0
+        },
+        {
+          "slug": "3-graphs-are-everywhere",
+          "title": "Graphs Are Everywhere",
+          "header": "1.3 · LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/3-graphs-are-everywhere",
+          "folder": "modules/1-graph-thinking/3-graphs-are-everywhere",
+          "images": 6,
+          "quiz": 0,
+          "cypherQueries": 0
+        },
+        {
+          "slug": "4-what-is-an-ontology",
+          "title": "What is an ontology?",
+          "header": "1.4 · LESSON",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/4-what-is-an-ontology",
+          "folder": "modules/1-graph-thinking/4-what-is-an-ontology",
+          "images": 1,
+          "quiz": 1,
+          "cypherQueries": 1
+        },
+        {
+          "slug": "5-build-data-model",
+          "title": "Select an ontology",
+          "header": "1.5 · LESSON (OPTIONAL)",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/1-graph-thinking/5-build-data-model",
+          "folder": "modules/1-graph-thinking/5-build-data-model",
+          "images": 0,
+          "quiz": 0,
+          "cypherQueries": 0
+        }
+      ]
+    },
+    {
+      "slug": "2-querying-graphs",
+      "title": "Querying Graphs",
+      "lessons": [
+        {
+          "slug": "1-reading-data",
+          "title": "Reading Graphs",
+          "header": "2.1 · VIDEO LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/1-reading-data",
+          "folder": "modules/2-querying-graphs/1-reading-data",
+          "images": 8,
+          "quiz": 2,
+          "cypherQueries": 6
+        },
+        {
+          "slug": "2-pattern-matching",
+          "title": "Pattern Matching",
+          "header": "2.2 · VIDEO LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/2-pattern-matching",
+          "folder": "modules/2-querying-graphs/2-pattern-matching",
+          "images": 6,
+          "quiz": 2,
+          "cypherQueries": 2
+        },
+        {
+          "slug": "3-creating-graphs",
+          "title": "Creating Graphs",
+          "header": "2.3 · VIDEO LESSON (OPTIONAL) ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/3-creating-graphs",
+          "folder": "modules/2-querying-graphs/3-creating-graphs",
+          "images": 2,
+          "quiz": 0,
+          "cypherQueries": 4
+        },
+        {
+          "slug": "4-query-data-model",
+          "title": "Querying your data model",
+          "header": "2.4 · LESSON (OPTIONAL) ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/2-querying-graphs/4-query-data-model",
+          "folder": "modules/2-querying-graphs/4-query-data-model",
+          "images": 0,
+          "quiz": 0,
+          "cypherQueries": 0
+        }
+      ]
+    },
+    {
+      "slug": "3-explore-neo4j",
+      "title": "Exploring Neo4j",
+      "lessons": [
+        {
+          "slug": "1-neo4j-options",
+          "title": "Get Neo4j",
+          "header": "3.1 · LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/1-neo4j-options",
+          "folder": "modules/3-explore-neo4j/1-neo4j-options",
+          "images": 6,
+          "quiz": 1,
+          "cypherQueries": 0
+        },
+        {
+          "slug": "2-neo4j-tools",
+          "title": "Neo4j Tools",
+          "header": "3.2 · LESSON ✓ Completed",
+          "url": "https://graphacademy.neo4j.com/courses/neo4j-fundamentals/3-explore-neo4j/2-neo4j-tools",
+          "folder": "modules/3-explore-neo4j/2-neo4j-tools",
+          "images": 6,
+          "quiz": 1,
+          "cypherQueries": 0
+        }
+      ]
+    }
+  ]
+}
