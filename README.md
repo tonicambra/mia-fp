@@ -2,6 +2,11 @@
 
 Material interactivo de la asignatura **Modelos de Inteligencia Artificial (MIA)**, impartida por Toni Cambra en el CIPFP Mislata. Publicado con GitHub Pages.
 
+La portada (`index.html`) tiene dos secciones navegables mediante pestañas:
+
+1. **Organización curricular** — diagrama de contenidos y proyectos aplicados (`organizacion_curricular.jpeg`).
+2. **Contenidos** — enlaces al material de las unidades U1–U4.
+
 ## Contenidos — Unidad 1 · ¿Qué es la Inteligencia Artificial?
 
 - [¿Qué es la Inteligencia Artificial?](u1/mia_u1_intro_ia.pdf) (PDF)

@@ -75,14 +75,46 @@
   }
   .author svg { flex-shrink: 0; }
 
-  /* ---------- UNIDADES ---------- */
+  /* ---------- PESTAÑAS ---------- */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin: -1.8rem auto 0;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+  .tab-btn {
+    font: inherit;
+    font-weight: 700;
+    font-size: .98rem;
+    color: var(--accent-dark);
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: .7rem 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  }
+  .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(79,70,229,.18); }
+  .tab-btn[aria-selected="true"] {
+    background: linear-gradient(135deg, var(--accent), var(--violet));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* ---------- SECCIONES ---------- */
   .wrap {
     max-width: 860px;
-    margin: -1.5rem auto 0;
+    margin: 1.5rem auto 0;
     padding: 0 1.25rem 3rem;
     position: relative;
     z-index: 1;
   }
+  .panel[hidden] { display: none; }
   .section-title {
     text-align: center;
     color: var(--accent-dark);
@@ -145,6 +177,28 @@
   }
   a.unit:hover .arrow { transform: translateX(4px); color: var(--accent); }
 
+  /* ---------- DIAGRAMA ---------- */
+  .diagram-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  }
+  .diagram-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .6rem;
+  }
+  .diagram-card a:hover img { outline: 2px solid #a5b4fc; }
+  .diagram-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .7rem;
+  }
+
   footer {
     text-align: center;
     color: var(--muted);
@@ -171,148 +225,201 @@
     </span>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab-btn" id="tab-diagrama" role="tab" aria-selected="true" aria-controls="panel-diagrama">🧭 Organización curricular</button>
+    <button class="tab-btn" id="tab-contenidos" role="tab" aria-selected="false" aria-controls="panel-contenidos">📚 Contenidos</button>
+  </nav>
+
   <main class="wrap">
 
-    <h2 class="section-title">U1 :: ¿Qué es la Inteligencia Artificial?</h2>
-    <p class="unit-summary">
-      Apuntes de la unidad de introducción: qué es la inteligencia artificial, sus conceptos básicos y su contexto actual.
-    </p>
-    <div class="units">
+    <!-- ===== SECCIÓN 1: DIAGRAMA ===== -->
+    <section class="panel" id="panel-diagrama" role="tabpanel" aria-labelledby="tab-diagrama">
+      <h2 class="section-title">Organización curricular del módulo 2026-27</h2>
+      <p class="unit-summary">
+        Diagrama de la organización de contenidos y proyectos aplicados: los tres bloques
+        (Fundamentos de LLMs y MLOps, Creación de RAGs e IA Generativa Multimedia),
+        el eje transversal de automatización y agentes, y los tres proyectos finales.
+      </p>
+      <figure class="diagram-card">
+        <a href="organizacion_curricular.jpeg" target="_blank" rel="noopener" title="Abrir el diagrama a tamaño completo">
+          <img src="organizacion_curricular.jpeg" alt="Diagrama de organización curricular del módulo de Modelos de Inteligencia Artificial (MÓDULO 2026-27): Bloque 1 Fundamentos LLMs y MLOps, Bloque 2 Creación de RAGs, Bloque 3 IA Generativa Multimedia, Eje transversal de automatización y agentes, y proyectos SmartLLM Router, Asistente Docente FP y Catálogos de Moda">
+        </a>
+        <figcaption class="diagram-hint">Haz clic en la imagen para abrirla a tamaño completo.</figcaption>
+      </figure>
+    </section>
 
-      <a class="unit" href="u1/mia_u1_intro_ia.pdf" target="_blank" rel="noopener">
-        <span class="badge b1">U1</span>
-        <span>
-          <span class="unit-title">¿Qué es la Inteligencia Artificial?</span><br>
-          <span class="unit-desc">Apuntes de la unidad en PDF</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+    <!-- ===== SECCIÓN 2: CONTENIDOS ===== -->
+    <section class="panel" id="panel-contenidos" role="tabpanel" aria-labelledby="tab-contenidos" hidden>
 
-    </div>
+      <h2 class="section-title">U1 :: ¿Qué es la Inteligencia Artificial?</h2>
+      <p class="unit-summary">
+        Apuntes de la unidad de introducción: qué es la inteligencia artificial, sus conceptos básicos y su contexto actual.
+      </p>
+      <div class="units">
 
-    <h2 class="section-title">U2 :: Automatización de procesos (sin IA)</h2>
-    <p class="unit-summary">
-      Automatización de flujos de trabajo sin IA: arquitectura base, entornos y orquestación visual con n8n.
-    </p>
-    <div class="units">
+        <a class="unit" href="u1/mia_u1_intro_ia.pdf" target="_blank" rel="noopener">
+          <span class="badge b1">U1</span>
+          <span>
+            <span class="unit-title">¿Qué es la Inteligencia Artificial?</span><br>
+            <span class="unit-desc">Apuntes de la unidad en PDF</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u2/mia_u2.html">
-        <span class="badge b2">U2</span>
-        <span>
-          <span class="unit-title">Automatización de flujos de trabajo (sin IA)</span><br>
-          <span class="unit-desc">Guía interactiva: arquitectura base, entornos y flujos con n8n</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      </div>
 
-      <a class="unit" href="u2/mia_u2_automatizacion_procesos.pdf" target="_blank" rel="noopener">
-        <span class="badge b2">U2</span>
-        <span>
-          <span class="unit-title">Automatización de procesos (sin IA)</span><br>
-          <span class="unit-desc">Apuntes de la unidad en PDF</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      <h2 class="section-title">U2 :: Automatización de procesos (sin IA)</h2>
+      <p class="unit-summary">
+        Automatización de flujos de trabajo sin IA: arquitectura base, entornos y orquestación visual con n8n.
+      </p>
+      <div class="units">
 
-    </div>
+        <a class="unit" href="u2/mia_u2.html">
+          <span class="badge b2">U2</span>
+          <span>
+            <span class="unit-title">Automatización de flujos de trabajo (sin IA)</span><br>
+            <span class="unit-desc">Guía interactiva: arquitectura base, entornos y flujos con n8n</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-    <h2 class="section-title">U3 :: Fundamentos de LLMs y MLOps</h2>
-    <p class="unit-summary">
-      Fundamentos de los modelos de lenguaje y su ciclo de vida MLOps: inferencia local en CPU con llama.cpp,
-      enrutado híbrido de LLMs (SmartLLM Router), interior de la arquitectura Transformer,
-      NLP aplicado (detección de humor y topic modeling), tutorial de modelos LSTM y simuladores educativos de Ollama y vLLM.
-    </p>
-    <div class="units">
+        <a class="unit" href="u2/mia_u2_automatizacion_procesos.pdf" target="_blank" rel="noopener">
+          <span class="badge b2">U2</span>
+          <span>
+            <span class="unit-title">Automatización de procesos (sin IA)</span><br>
+            <span class="unit-desc">Apuntes de la unidad en PDF</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u3/mia_u3_taller_llama_cpp.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Taller: Inferencia local en CPU con llama.cpp</span><br>
-          <span class="unit-desc">Trabajo práctico de inferencia local de modelos de lenguaje en CPU</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      </div>
 
-      <a class="unit" href="u3/mia_u3_proyecto_smartllm_router.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Proyecto 1: SmartLLM Router</span><br>
-          <span class="unit-desc">Enrutador híbrido inteligente de modelos de lenguaje</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      <h2 class="section-title">U3 :: Fundamentos de LLMs y MLOps</h2>
+      <p class="unit-summary">
+        Fundamentos de los modelos de lenguaje y su ciclo de vida MLOps: inferencia local en CPU con llama.cpp,
+        enrutado híbrido de LLMs (SmartLLM Router), interior de la arquitectura Transformer,
+        NLP aplicado (detección de humor y topic modeling), tutorial de modelos LSTM y simuladores educativos de Ollama y vLLM.
+      </p>
+      <div class="units">
 
-      <a class="unit" href="u3/mia_u3_taller_transformer.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Taller: Dentro del Transformer</span><br>
-          <span class="unit-desc">Exploración interactiva de la arquitectura Transformer</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+        <a class="unit" href="u3/mia_u3_taller_llama_cpp.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Taller: Inferencia local en CPU con llama.cpp</span><br>
+            <span class="unit-desc">Trabajo práctico de inferencia local de modelos de lenguaje en CPU</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u3/mia_u3_practica_nlp_topic_modeling.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Práctica NLP: Humor y descubrimiento de temas</span><br>
-          <span class="unit-desc">Detección de humor y topic modeling sobre textos</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+        <a class="unit" href="u3/mia_u3_proyecto_smartllm_router.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Proyecto 1: SmartLLM Router</span><br>
+            <span class="unit-desc">Enrutador híbrido inteligente de modelos de lenguaje</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u3/mia_u3_simulador_ollama.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Simulador educativo: Ollama</span><br>
-          <span class="unit-desc">Simulador de Ollama 4.1 con tutor IA (local / cloud)</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+        <a class="unit" href="u3/mia_u3_taller_transformer.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Taller: Dentro del Transformer</span><br>
+            <span class="unit-desc">Exploración interactiva de la arquitectura Transformer</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u3/mia_u3_simulador_vllm.html">
-        <span class="badge b3">U3</span>
-        <span>
-          <span class="unit-title">Simulador educativo: vLLM</span><br>
-          <span class="unit-desc">Motor de inferencia vLLM: simulador interactivo</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+        <a class="unit" href="u3/mia_u3_practica_nlp_topic_modeling.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Práctica NLP: Humor y descubrimiento de temas</span><br>
+            <span class="unit-desc">Detección de humor y topic modeling sobre textos</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-    </div>
+        <a class="unit" href="u3/mia_u3_simulador_ollama.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Simulador educativo: Ollama</span><br>
+            <span class="unit-desc">Simulador de Ollama 4.1 con tutor IA (local / cloud)</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-    <h2 class="section-title">U4 :: Automatización agéntica de procesos</h2>
-    <p class="unit-summary">
-      GraphRAG con LightRAG y orquestación agéntica en n8n sobre el clúster del centro: inferencia
-      acelerada con vLLM y servidor de embeddings, con prácticas de búsqueda híbrida,
-      cruce de datos estructurados e ingesta automatizada con Record Manager.
-    </p>
-    <div class="units">
+        <a class="unit" href="u3/mia_u3_simulador_vllm.html">
+          <span class="badge b3">U3</span>
+          <span>
+            <span class="unit-title">Simulador educativo: vLLM</span><br>
+            <span class="unit-desc">Motor de inferencia vLLM: simulador interactivo</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
 
-      <a class="unit" href="u4/mia_u4_graphrag_con_lightrag_vllm_y_n8n.html">
-        <span class="badge b4">U4</span>
-        <span>
-          <span class="unit-title">GraphRAG con LightRAG, vLLM y n8n (clúster del centro)</span><br>
-          <span class="unit-desc">Inferencia acelerada en ia5090:8000 con embeddings en ia3060:11434</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      </div>
 
-      <a class="unit" href="u4/Neo4j/web/">
-        <span class="badge b4">U4</span>
-        <span>
-          <span class="unit-title">Neo4j: bases de datos de grafos</span><br>
-          <span class="unit-desc">Guía interactiva: pensar en grafos, consultar Cypher y el ecosistema Neo4j</span>
-        </span>
-        <span class="arrow">&rarr;</span>
-      </a>
+      <h2 class="section-title">U4 :: Automatización agéntica de procesos</h2>
+      <p class="unit-summary">
+        GraphRAG con LightRAG y orquestación agéntica en n8n sobre el clúster del centro: inferencia
+        acelerada con vLLM y servidor de embeddings, con prácticas de búsqueda híbrida,
+        cruce de datos estructurados e ingesta automatizada con Record Manager.
+      </p>
+      <div class="units">
 
-    </div>
+        <a class="unit" href="u4/mia_u4_graphrag_con_lightrag_vllm_y_n8n.html">
+          <span class="badge b4">U4</span>
+          <span>
+            <span class="unit-title">GraphRAG con LightRAG, vLLM y n8n (clúster del centro)</span><br>
+            <span class="unit-desc">Inferencia acelerada en ia5090:8000 con embeddings en ia3060:11434</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+
+        <a class="unit" href="u4/Neo4j/web/">
+          <span class="badge b4">U4</span>
+          <span>
+            <span class="unit-title">Neo4j: bases de datos de grafos</span><br>
+            <span class="unit-desc">Guía interactiva: pensar en grafos, consultar Cypher y el ecosistema Neo4j</span>
+          </span>
+          <span class="arrow">&rarr;</span>
+        </a>
+
+      </div>
+
+    </section>
 
   </main>
 
   <footer>
     <strong>CIPFP Mislata</strong> &middot; Modelos de Inteligencia Artificial (MIA) &middot; Toni Cambra
   </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var panels = {
+        'tab-diagrama': document.getElementById('panel-diagrama'),
+        'tab-contenidos': document.getElementById('panel-contenidos')
+      };
+
+      function activate(tabId) {
+        tabs.forEach(function (btn) {
+          var selected = btn.id === tabId;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          panels[btn.id].hidden = !selected;
+        });
+        if (history.replaceState) history.replaceState(null, '', '#' + tabId);
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () { activate(btn.id); });
+      });
+
+      // Sección inicial según el hash (#tab-diagrama / #tab-contenidos)
+      var initial = location.hash.replace('#', '');
+      activate(panels[initial] ? initial : 'tab-diagrama');
+    })();
+  </script>
 
 </body>
 </html>
