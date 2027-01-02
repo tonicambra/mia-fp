@@ -1,0 +1,1216 @@
+1.3 · Lesson
+✓ Completed
+CSV files
+CSV files store data in a structure where a special character, usually a comma, separates each value in a row, and each record is a new row in the file.
+
+Copy
+personId,name,birthYear
+23945,Gerard Pires,1942
+553509,Helen Reddy,1941
+113934,Susan Flannery,1939
+Viewing CSV files
+CSV files are simple text files - you can open them with any text editor (e.g. Notepad or TextEdit). You can also open them with a spreadsheet application (e.g. Excel or Google Sheets).
+
+Field Terminator
+In the example above, a comma (,) separates each field, but other characters can be used, such as a tab (\t) or a pipe (|).
+
+This is the same data as above but separated by a pipe character:
+
+Copy
+personId|name|birthYear
+23945|Gerard Pires|1942
+553509|Helen Reddy|1941
+113934|Susan Flannery|1939
+The character that separates the fields is called the Field Terminator or Delimiter.
+
+Headers
+Typically, the first row in a CSV file is a header row, which contains the names of the columns.
+
+Copy
+personId|name|birthYear
+Headers are not mandatory; when working with CSV files with no header row, you will need to know the order of the columns and refer to them by index.
+
+Copy
+23945,Gerard Pires,1942
+553509,Helen Reddy,1941
+113934,Susan Flannery,1939
+Using CSV headers
+Adding headers to CSV files is a good practice. It makes the data easier to understand and work with.
+
+Quotes
+If the data contains the field terminator character, the data must be in quotes. e.g. if the names in the example were in the format last, first the data would need to be formatted as "last, first".
+
+Copy
+personId,name,birthYear
+23945,"Pires, Gerard",1942
+553509,"Reddy, Helen",1941
+113934,"Flannery, Susan",1939
+Automatic quoting
+Most data applications will automatically quote data if it contains the field terminator character.
+
+Normalized data
+If the source data is normalized (e.g. when exported from a relational data modelThe labels, relationship types and properties chosen to represent a domain.) there will typically be multiple CSV files.
+
+Each CSV file will represent a table in the relational data model, and the files will be related to each other by unique IDs.
+
+In this normalized data example, there are three files for people, movies, and roles:
+
+person.csv
+
+Copy
+personId,name,birthYear
+23945,Gerard Pires,1942
+553509,Helen Reddy,1941
+113934,Susan Flannery,1939
+movies.csv
+
+Copy
+movieId,title,avgVote,releaseYear,genres
+189,Sin City,8.000000,2005,Crime|Thriller
+2300,The Fifth Element,7.700000,1997,Action|Adventure|Sci-Fi
+11969,Tombstone,7.800000,1993,Action|Romance|Western
+Understanding CSV field formats
+The genres field is a list of genres separated by a pipe (|) character.
+
+roles.csv
+
+Copy
+personId,movieId,character
+2295,189,Marv
+56731,189,Nancy
+16851,189,Dwight
+Notice that the person.csv file has a unique ID for every person, and the movies.csv file has a unique ID for every movie.
+
+The roles.csv file relates a person to a movie and provides the characters.
+
+De-normalized data
+If the source data is de-normalized, there will typically be a single CSV file. The single file will contain all the data, often duplicated where there are relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. between entities.
+
+Here is an example of de-normalized data for the person, movie, and role data:
+
+movies-n.csv
+
+Copy
+movieId,title,avgVote,releaseYear,genres,personType,name,birthYear,character
+2300,The Fifth Element,7.700000,1997,Action|Adventure|Sci-Fi,ACTOR,Bruce Willis,1955,Korben Dallas
+2300,The Fifth Element,7.700000,1997,Action|Adventure|Sci-Fi,ACTOR,Gary Oldman,1958,Jean-Baptiste Emanuel Zorg
+2300,The Fifth Element,7.700000,1997,Action|Adventure|Sci-Fi,ACTOR,Ian Holm,1931,Father Vito Cornelius
+11969,Tombstone,7.800000,1993,Action|Romance|Western,ACTOR,Kurt Russell,1951,Wyatt Earp
+11969,Tombstone,7.800000,1993,Action|Romance|Western,ACTOR,Val Kilmer,1959,Doc Holliday
+11969,Tombstone,7.800000,1993,Action|Romance|Western,ACTOR,Sam Elliott,1944,Virgil Earp
+De-normalized data typically represents data from multiple tables.
+
+For example, the movie and person data (including the ID) is repeated in multiple rows in the file. A row represents a particular actor's role in a movie. That is, for each role an actor played, the movie and person data will be duplicated.
+
+How your data is structured will determine how you need to process it.
+
+Loading CSV files
+Watch
+Read
+In this lesson, you'll learn how to use the LOAD CSV CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. clause, including:
+
+The LOAD CSV syntax
+How to load headers within a CSV file
+Options for accessing a file
+Reading data from CSV files
+The LOAD CSV Cypher clause reads data from a CSV file and returns the rows in the file.
+
+LOAD CSV has the following syntax:
+
+Copy
+LOAD CSV [WITH HEADERS] FROM url [AS alias] [FIELDTERMINATOR char]
+You can specify whether the file has a header row, the file location and the field terminator
+
+You are going to load a CSV file that contains people data:
+
+Copy
+personId,name,birthYear
+23945,Gerard Pires,1942
+553509,Helen Reddy,1941
+113934,Susan Flannery,1939
+In the Neo4j instance run the following Cypher statement to load the people.csv file:
+
+Run
+Copy
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/people.csv'
+as row
+RETURN row
+Review the data returned. Note the number of rows returned and the header names match those in the CSV file.
+
+Copy
+{
+  "birthYear": "1942",
+  "name": "Gerard Pires",
+  "personId": "23945"
+}
+The FIELDTERMINATOR wasn't specified in the LOAD CSV clause because the default value is a comma. If the field terminator was a pipe character, the LOAD CSV clause would need to include the field terminator:
+
+Copy
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/people.csv' 
+as row FIELDTERMINATOR '|'
+RETURN row
+Counting rows
+A simple check to ensure all rows are loaded is to count the number of rows in the CSV file and compare it to the number of rows returned by the LOAD CSV clause.
+
+You can return the number of rows in the CSV file using the COUNT function.
+
+Run
+Copy
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/people.csv' 
+as row
+RETURN count(row)
+Accessing files
+LOAD CSV can access files on a Neo4j server's file system or a remote machine.
+
+The Neo4j instance in this course and Aura DB cloud service only allow access to remote files.
+
+You can find more information in the Reading CSV Files section of the Neo4j documentation.
+
+Check your understanding
+Question 1
+LOAD CSV
+Completed
+Which of the following are valid LOAD CSV statements?
+
+Select all that apply.
+
+
+LOAD CSV INCLUDING HEADERS FROM 'file:///data.csv' AS line
+
+LOAD CSV FROM 'file:///data.csv' AS line
+
+LOAD CSV FROM 'file:///data.csv' AS line FIELDTERMINATOR '$'
+Solution
+The correct statements are:
+
+LOAD CSV FROM 'file:///data.csv' AS line
+LOAD CSV FROM 'file:///data.csv' AS line FIELDTERMINATOR '$'
+The correct syntax to specify the CSV file contains headers is WITH HEADERS not INCLUDING HEADERS.
+
+
+Load your own CSV file
+In this optional challenge, you will load your own CSV file into Neo4j.
+
+To complete the challenge, you will have to:
+
+Create or find a CSV file to load into Neo4j
+Determine the field terminator used in your CSV file
+Whether the file contains headers
+Upload the file to a cloud-hosting service (Google Drive, Dropbox, S3, etc.)
+Construct and run a LOAD CSVThe Cypher clause that reads a CSV file row by row, so those rows can be written into the graph. statement to load the file into Neo4j
+Obtain a CSV file
+Your first task is to obtain a CSV file to load into Neo4j. You could:
+
+Export a CSV file from an existing spreadsheet or data application.
+Create a simple CSV file from scratch using a text editor.
+Download a CSV file from a public data source. I recommend the Kaggle datasets site, which has a range of public datasets available for download.
+Inspect the file
+Once you have your CSV file, you should determine the following:
+
+What is the field terminator? A comma, or another character?
+Are headers included in the file?
+You may have set the field terminator (delimiter) and headers when exporting the CSV file.
+
+If unsure, you can open the CSV file in a text editor and inspect it manually.
+
+Upload the file
+LOAD CSV can access files on the Neo4j server's file system or a remote machine.
+
+The Neo4j instance and Aura DB cloud service only allow access to remote files. You will need to host your CSV file in a location where you can provide a direct download link.
+
+You could upload your CSV file to a cloud-hosting service like Google Drive, Dropbox, or GitHub and get a direct download link.
+
+You can find more information on file access in the Reading CSV Files section of the Neo4j documentation.
+
+Construct and run the LOAD CSV statement
+The structure of your LOAD CSV statement should take into account the following:
+
+The location of your CSV file.
+The field terminator.
+Whether the file contains headers.
+The LOAD CSV syntax is:
+
+Copy
+LOAD CSV [WITH HEADERS] FROM url [AS alias] [FIELDTERMINATOR char]
+RETURN alias
+
+
+Nodes
+Watch
+Read
+In this lesson, you will learn how to use the MERGE clause to create nodesA vertex in a graph. In a property graph it can carry labels and properties. using data from a CSV file.
+
+Load the CSV file
+You will load a CSV file of "person" data into Person nodes in Neo4j. The CSV file contains the following fields:
+
+person_tmdbId
+bio
+born
+bornIn
+died
+person_imdb
+Id
+name
+person_poster
+person_url
+Follow these instructions to open the file and inspect the contents:
+
+Download the persons.csv file
+
+Open the file using a text editor to look at the contents.
+
+persons.csv file open in Notepad
+
+You should see that the file contains headers, and the field delimiter is a comma (,).
+
+Run the following CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement to load the CSV file and return the contents:
+
+Run
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+RETURN row
+Create Person nodes
+You will now use the data in the CSV file to create Person nodes.
+
+Before running it, review the following Cypher statement:
+
+Copy
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = row.born,
+p.died = row.died
+Try to answer the following questions:
+
+Where does the CSV data come from?
+What does the MERGE clause do?
+What variable holds the data from the CSV file?
+Where are the propertiesA named value stored on a node or a relationship. set?
+Why is the toInteger function used?
+Create the Person nodes:
+
+Run the Cypher statement:
+
+Run
+Copy
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = row.born,
+p.died = row.died
+The import should create 444 Person nodes.
+
+Confirm the data is in the graph by returning the first 25 Person nodes:
+
+Run
+Copy
+MATCH (p:Person) RETURN p LIMIT 25
+Check the results. Do the nodes have the correct properties?
+
+Check your understanding
+Question 1
+Creating nodes
+Completed
+Select the correct Cypher statement to create a node from data in a CSV file.
+
+LOAD CSV WITH HEADERS 'file:///games.csv' AS record 
+MERGE (g:Game {title: record.title})
+Solution
+The alias of the CSV file is record. You would use record when setting property values.
+
+Copy
+LOAD CSV WITH HEADERS FROM 'file:///games.csv' AS record 
+MERGE (g:Game {title: record.title})
+
+Unique IDs and Constraints
+A Neo4j best practice is to use an ID as a unique propertyA named value stored on a node or a relationship. value for each nodeA vertex in a graph. In a property graph it can carry labels and properties..
+
+Unique IDs help ensure duplicate data is not created. When you load data from CSV files, you rely heavily upon the IDs specified in the file. If the IDs in your CSV file are not unique for the same entity (node), you could create duplicate data. You may also have problems loading the data and creating relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. between nodes.
+
+You can add constraints to your database to stop the creation of nodes with duplicate IDs.
+
+Create a unique constraint
+The syntax for creating a unique constraintA constraint that permits only one node or relationship with a given property value for its label or type. on a property is:
+
+Copy
+CREATE CONSTRAINT [constraint_name] [IF NOT EXISTS]
+FOR (n:LabelName)
+REQUIRE n.propertyName IS UNIQUE
+The constraint is for a property on all nodes with a specified labelA tag on a node that groups it with other nodes of the same kind. A node can carry more than one..
+
+The constraint_name is optional, but it is good practice to specify one. If you do not specify a constraint name, Neo4j will create one for you.
+
+The IF NOT EXISTS clause is also optional - if not used Neo4j will generate an error if the constraint already exists.
+
+Person node constraint
+The Person nodes you created should all have a unique tmbdId property.
+
+You can create a constraint for the tmdbId property to ensure that all Person nodes have a unique tmdbId property value.
+
+Review the following CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement.
+
+Copy
+CREATE CONSTRAINT Person_tmdbId IF NOT EXISTS
+FOR (x:Person) 
+REQUIRE x.tmdbId IS UNIQUE
+You should note that:
+
+The constraint name is Person_tmdbId.
+The optional clause IF NOT EXISTS is used - without which Neo4j would raise an error if the constraint exists.
+It applies to all nodes with the Person label.
+It requires the tmdbId property to be unique.
+Run the Cypher statement to create the constraint:
+
+Run
+Copy
+CREATE CONSTRAINT Person_tmdbId
+FOR (x:Person) 
+REQUIRE x.tmdbId IS UNIQUE
+You can check that the constraint has been created by running the following Cypher statement:
+
+Run
+Copy
+SHOW CONSTRAINTS
+You should see the constraint named Person_tmdbId in the results.
+
+If you try to create a Person node with a duplicate tmdbId property value, Neo4j will raise an error.
+
+Run
+Copy
+CREATE (p:Person {tmdbId: 3}) RETURN p
+Copy
+Node(0) already exists with label `Person` and property `tmdbId` = 3
+Drop a constraint
+If you need to drop a constraint, use the following Cypher statement.
+
+Copy
+DROP CONSTRAINT [constraint_name]
+Check your understanding
+Question 1
+Duplicate Constraint
+Completed
+True or False - Neo4j will allow you to create duplicate unique ID constraints.
+
+
+False
+
+True
+Solution
+The statement is False. Neo4j will generate an error if a constraint exists - unless IF NOT EXISTS has been specified.
+
+
+Adding Movie Nodes
+To complete this challenge, you will need to:
+
+Review the movies.csv file and the data it contains.
+Create a constraint to ensure that there are no duplicate movies.
+Construct a CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement to load the CSV file and create the Movie nodesA vertex in a graph. In a property graph it can carry labels and properties..
+Movie data
+Open and review the movies.csv CSV file. The file uses a comma (,) as a field delimiter and it contains headers and data for the following fields:
+
+movieId
+title
+budget
+countries
+movie_imdbId
+imdbRating
+imdbVotes
+languages
+plot
+movie_poster
+released
+revenue
+runtime
+movie_tmdbId
+movie_url
+year
+genres
+Creating the constraint
+The movieId field is unique for each movie.
+
+You should create a constraint named Movie_movieId to ensure the movieId propertyA named value stored on a node or a relationship. is unique for each Movie node.
+
+Here is the Cypher statement you used to create the Person constraint:
+
+Copy
+CREATE CONSTRAINT Person_tmdbId
+FOR (x:Person) 
+REQUIRE x.tmdbId IS UNIQUE
+Load the Movie nodes
+You should construct a Cypher to:
+
+Load the movies.csv CSV file from https://data.neo4j.com/importing-cypher/movies.csv
+Create the Movie nodes using MERGE with the movieId field as the unique identifier.
+Set the following properties on the Movie nodes:
+tmdbId
+imdbId
+released
+title
+year
+plot
+budget
+Case sensitivity
+The property names are case-sensitive. Make sure to use the correct case when setting the properties.
+
+Here is the Cypher statement you used to create the Person nodes:
+
+Copy
+LOAD CSV WITH HEADERS FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = row.born,
+p.died = row.died
+Additional fields and data types
+Later in the course, you modify the import process to include the additional fields and cast relevant data types.
+
+The import should create 93 Movie nodes.
+
+It is a good idea to inspect the data after import. Run the following Cypher statement for return the first 25 Movie nodes:
+
+Run
+Copy
+MATCH (m:Movie) RETURN m LIMIT 25
+Check your understanding
+Verification
+Validate Results
+Completed
+Once you have created the constraint and imported the Movie nodes, click the Verify button to confirm that the task is complete.
+
+Solution
+Run this Cypher statement to create the constraint and Movie nodes:
+
+Run
+Copy
+// Create the Movie node constraint
+CREATE CONSTRAINT Movie_movieId
+FOR (x:Movie) 
+REQUIRE x.movieId IS UNIQUE;
+
+// Load the Movie nodes
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/movies.csv' AS row
+MERGE (m:Movie {movieId: toInteger(row.movieId)})
+SET
+m.tmdbId = toInteger(row.movie_tmdbId),
+m.imdbId = toInteger(row.movie_imdbId),
+m.released = row.released,
+m.title = row.title,
+
+
+Relationships
+Watch
+Read
+In this lesson, you will:
+
+Learn how to create relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. based on data in a CSV file
+Create ACTED_IN relationships between the Person and Movie nodesA vertex in a graph. In a property graph it can carry labels and properties..
+Creating relationships
+The acted_in.csv file contains the following data:
+
+movieId - the movieId propertyA named value stored on a node or a relationship. of the Movie node
+person_tmdbId - the tmbdId property of the Person node
+role - the role the person played in the movie
+To create the ACTED_IN relationship, you will need to:
+
+LOAD CSV data from the acted_in.csv file.
+MATCH the relevant Person and Movie nodes.
+Use MERGE to create the ACTED_IN relationship between the matched Person and Movie nodes.
+Review the CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement below, which creates the ACTED_IN relationships between the Person and Movie nodes.
+
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/acted_in.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[r:ACTED_IN]->(m)
+SET r.role = row.role
+Try to identify:
+
+The 2 MATCH clauses that find the appropriate Person and Movie nodes using the movieId and person_tmdbId properties.
+The MERGE clause that creates the ACTED_IN relationship between the matched p and m nodes
+The SET clause that sets the role property of the ACTED_IN relationship r.
+This approach of MATCHing 2 nodes and MERGEing a relationship between them is a typical Cypher patternA graph structure written in Cypher, such as a node joined to another node by a relationship..
+
+ACTED_IN relationship
+Run the Cypher statement to create the ACTED_IN relationships.
+
+Run
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/acted_in.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[r:ACTED_IN]->(m)
+SET r.role = row.role
+To verify that you created the ACTED_IN relationships successfully, run the following Cypher statement to find people who acted in movies:
+
+Run
+Copy
+MATCH (p:Person)-[r:ACTED_IN]->(m:Movie) RETURN p, r, m LIMIT 25
+Check your understanding
+Question 1
+Find or create relationships
+Completed
+Which Cypher clause would you use to find or create a relationship?
+
+
+MATCH
+
+LOAD
+
+SET
+
+MERGE
+Solution
+You would use MERGE to create a relationship. For example:
+
+Copy
+MERGE (startNode)-[:RELATIONSHIP]->(endNode)
+
+
+DIRECTED relationship
+To complete this challenge, you will need to create the DIRECTED relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. between the Person and Movie nodesA vertex in a graph. In a property graph it can carry labels and properties..
+
+DIRECTED relationships
+Your challenge is to write a CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement to create the DIRECTED relationship between the Person and Movie nodes.
+
+The directed.csv file contains just the movieId and person_tmdbId IDs.
+
+Unlike the ACTED_IN relationship, the DIRECTED relationship has no propertiesA named value stored on a node or a relationship. (e.g. role), so you will not need to use the SET clause.
+
+ACTED_IN relationship
+Here is the Cypher you used to create to the ACTED_IN relationship.
+
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/acted_in.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[r:ACTED_IN]->(m)
+SET r.role = row.role
+To verify that you created the DIRECTED relationship successfully, run the following Cypher statement:
+
+Run
+Copy
+MATCH (p:Person)-[r:DIRECTED]->(m:Movie) RETURN p, r, m LIMIT 25
+Directed and acted in
+Once you have created the ACTED_IN and DIRECTED relationships, you can use the data to find people who directed and acted in the same movie.
+
+Run
+Copy
+MATCH (p:Person)-[:ACTED_IN]->(m:Movie)<-[:DIRECTED]-(p:Person)
+RETURN p, m
+Check your understanding
+Verification
+Validate relationships
+Completed
+Once you have created DIRECTED relationships - Verify that the task is complete.
+
+Solution
+Run this Cypher statement to create the DIRECTED relationships:
+
+Run
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/directed.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[:DIRECTED]->(m)
+m.year = row.year,
+m.plot = row.plot,
+m.budget = row.budget;
+
+
+Quiz: Creating Nodes and Relationships
+Review the following CSV data files and answer the questions.
+
+airports.csv
+
+Copy
+airport_code|name|city|country
+SFO|San Francisco International Airport|San Francisco|United States
+NYC|John F. Kennedy International Airport|New York City|United States
+LHR|London Heathrow Airport|London|United Kingdom
+flights.csv
+
+Copy
+flight_number,airline,departure_airport,arrival_airport
+SF_4863,Swift Flights,SFO,NYC
+SF_4864,Swift Flights,NYC,SFO
+AA_9135,America Airways,SFO,LHR
+AA_9136,America Airways,LHR,SFO
+BA_2945,Britain Atlantic,LHR,NYC
+BA_2946,Britain Atlantic,NYC,LHR
+Check your understanding
+Question 1 of 4
+Load the CSV file
+Completed
+Select the correct Cypher statement to load the data from the airports.csv file.
+
+LOAD CSV WITH HEADERS FROM 'file:///airports.csv' AS row FIELDTERMINATOR '|'
+MERGE (a:Airport {airport_code: row.airport_code))
+SET a.name = row.name, a.city = row.city, a.country = row.country
+Solution
+As the CSV file contains headers, we need to use the LOAD CSV WITH HEADERS clause. The field terminator is | and should be specified.
+
+Copy
+LOAD CSV WITH HEADERS FROM 'file:///airports.csv' AS row FIELDTERMINATOR '|'
+Question 2 of 4
+Creating relationship properties
+Completed
+The flights.csv data file contains information about flights between airports. The following Cypher statement will create FLIGHT relationships between Airport nodes based on the data in the flights.csv file.
+
+Select the correct Cypher statement to add the airline property to the relationship.
+
+LOAD CSV WITH HEADERS 'file:///flights.csv' AS row
+MATCH (d:Airport {airport_code: row.departure_airport})
+MATCH (a:Airport {airport_code: row.arrival_airport})
+MERGE (d)-[f:FLIGHT {flight_number: row.flight_number}]->(a)
+SET f.airline = row.airline
+Solution
+The FLIGHT relationship is between the Airport nodes d and a, and the airline property should be set against the relationship f.
+
+Copy
+SET f.airline = row.airline
+Question 3 of 4
+Creating relationship properties
+Completed
+The airport_code property is unique. Select the correct Cypher statement to create the constraint.
+
+CREATE CONSTRAINT Airport_code
+FOR (x:Airport)
+REQUIRE x.airport_code IS UNIQUE
+Solution
+This is the correct syntax to create a unique property constraint on the airport_code property:
+
+Copy
+REQUIRE x.airport_code IS UNIQUE
+Question 4 of 4
+Why have a Unique property?
+Completed
+Select why having a unique property value for each node is a Neo4j best practice:
+
+Select all that apply.
+
+
+Make sure data is not accidentally deleted
+
+Help ensure duplicate data is not created
+
+Improve the performance of the data import
+
+Avoid potential problems when creating relationships between nodes
+Solution
+Unique property values:
+
+Help ensure duplicate data is not created
+Avoid problems when creating relationships between nodes.
+
+
+Data Types
+Watch
+Read
+In this lesson, you will explore how to cast data from a CSV file to different data types in Neo4j.
+
+Casting
+All data loaded using LOAD CSV will be returned as strings - you need to cast the data to an appropriate data type before being written to a propertyA named value stored on a node or a relationship..
+
+The types of data that you can store as properties in Neo4j include:
+
+String
+Integer
+Float (decimal values)
+Boolean
+Date/Datetime
+Point (spatial)
+Lists of values
+There are CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. functions to cast data to appropriate types. For example, when creating the Person nodesA vertex in a graph. In a property graph it can carry labels and properties., you used the toInteger() function to cast IDs to integers.
+
+Copy
+...
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId)
+Cypher functions to cast data include:
+
+Function	Description
+toBoolean()	Converts a string to a boolean value
+toFloat()	Converts a string to a float value
+toInteger()	Converts a string to an integer value
+toString()	Converts a value to a string
+date()	Converts a string to a date value
+datetime()	Converts a string to a date and time value
+You can use the apoc.meta.nodeTypeProperties() function to show the data types used in the graph:
+
+Run
+Copy
+CALL apoc.meta.nodeTypeProperties()
+YIELD nodeType, propertyName, propertyTypes
+Review the results and note, except for the IDs, that the data types for properties of Person are all strings.
+
+Node Type	Property	Data Type
+":Person"	"tmdbId"	["Long"]
+":Person"	"imdbId"	["Long"]
+":Person"	"bornIn"	["String"]
+":Person"	"born"	["String"]
+":Person"	"name"	["String"]
+":Person"	"bio"	["String"]
+":Person"	"died"	["String"]
+Integer data types
+Neo4j will return the data type Long for integer values.
+
+Person node dates
+The Person nodes born and died properties are both dates, not strings.
+
+You used this Cypher statement to create the Person nodes:
+
+Copy
+LOAD CSV WITH HEADERS FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = row.born,
+p.died = row.died
+It should be modified to use the date() function to convert the born and died properties to Date values.
+
+Correct the Person nodes
+Run this updated query to modify the born and died properties to be Date values.
+
+Run
+Copy
+LOAD CSV WITH HEADERS FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = date(row.born),
+p.died = date(row.died)
+Using MERGE not CREATE?
+As MERGE was used in this Cypher statement, you can run it multiple times without creating duplicate nodes. It will update the existing nodes with the new date values. If you used CREATE instead, you would create new nodes each time you ran the statement.
+
+Use the apoc.meta.nodeTypeProperties function again to check that the born and died properties are now Date values:
+
+Run
+Copy
+CALL apoc.meta.nodeTypeProperties()
+YIELD nodeType, propertyName, propertyTypes
+Advantages of using Date
+The Date data type allows you to extract the year, month, and day from the date. For example,
+
+Run
+Copy
+MATCH (p:Person)
+RETURN p.born.year as YearOfBirth
+The remaining properties are all string values, so casting them to a different data type is unnecessary.
+
+Check your understanding
+Question 1
+Casting strings
+Completed
+True or False - You must cast text data from a CSV file to a string.
+
+
+True
+
+False
+Solution
+The statement is False - all fields in CSV files are already strings, text fields do not need to be cast to a string.
+
+
+Adding Properties
+In this challenge, you will update the import to add new propertiesA named value stored on a node or a relationship. to the Movie nodesA vertex in a graph. In a property graph it can carry labels and properties. and cast them to the correct type.
+
+Previously, you used the following CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement to import the Movie nodes:
+
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/movies.csv'
+AS row
+MERGE (m:Movie {movieId: toInteger(row.movieId)})
+SET
+m.tmdbId = toInteger(row.movie_tmdbId),
+m.imdbId = toInteger(row.movie_imdbId),
+m.released = row.released,
+m.title = row.title,
+m.year = row.year,
+m.plot = row.plot,
+m.budget = row.budget
+The year and budget properties are not cast and therefore stored as strings.
+
+Update and run the existing import to cast the year and budget properties to integers using the toInteger() function.
+
+Run
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/movies.csv'
+AS row
+MERGE (m:Movie {movieId: toInteger(row.movieId)})
+SET
+m.tmdbId = toInteger(row.movie_tmdbId),
+m.imdbId = toInteger(row.movie_imdbId),
+m.released = row.released,
+m.title = row.title,
+m.year = toInteger(row.year),
+m.plot = row.plot,
+m.budget = toInteger(row.budget)
+The movies.csv file also contains the following additional properties:
+
+imdbRating
+poster
+runtime
+imdbVotes
+revenue
+url
+Review the data in the file and identify the data type and cast function for each property.
+
+Finally, update the import to add these properties to the Movie nodes and cast them to the correct type.
+
+Check your understanding
+Verification
+Validate Movie properties
+Completed
+Once you have updated the Movie properties to use the correct data type, click the Verify button to confirm that the task is complete.
+
+Solution
+Run this Cypher statement to update the Movie properties to use the correct data type.
+
+Run
+Copy
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/movies.csv' AS row
+MERGE (m:Movie {movieId: toInteger(row.movieId)})
+SET
+m.tmdbId = toInteger(row.movie_tmdbId),
+m.imdbId = toInteger(row.movie_imdbId),
+m.released = date(row.released),
+m.title = row.title,
+m.year = toInteger(row.year),
+m.plot = row.plot,
+m.budget = toInteger(row.budget),
+m.imdbRating = toFloat(row.imdbRating),
+m.poster = row.poster,
+m.runtime = toInteger(row.runtime),
+m.imdbVotes = toInteger(row.imdbVotes),
+m.revenue = toInteger(row.revenue),
+m.url = row.url
+← Data Types
+
+
+Labels
+Watch
+Read
+In this lesson, you will learn how to add additional labelsA tag on a node that groups it with other nodes of the same kind. A node can carry more than one. to existing nodesA vertex in a graph. In a property graph it can carry labels and properties..
+
+Add Labels to Existing Nodes
+Adding labels to existing nodes can make your graph more useful and performant.
+
+The Person nodes in the graph represent both actors and directors. To determine if a person is an actor or director, you need to query the ACTED_IN or DIRECTED relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node.. Alternatively, you could add labels to the existing nodes to distinguish between actors and directors.
+
+You can add labels to a node using SET, the syntax is:
+
+Run
+Copy
+MATCH (n)
+SET n:Label
+The following query would add the Actor label to all Person nodes that have acted in a movie:
+
+Run
+Copy
+MATCH (p:Person)-[:ACTED_IN]->()
+SET p:Actor
+The query:
+
+Finds all the Person nodes with an ACTED_IN relationship to a node
+Sets the Actor label to those nodes
+As there are people in the database who have acted in more than one movie, you can use WITH DISTINCT to ensure that each person is only labeled once. Although not essential, this will improve the performance of the statement.
+
+Run
+Copy
+MATCH (p:Person)-[:ACTED_IN]->()
+WITH DISTINCT p SET p:Actor
+Add Actor label
+Run the query to add the Actor label:
+
+Run
+Copy
+MATCH (p:Person)-[:ACTED_IN]->()
+WITH DISTINCT p SET p:Actor
+You can confirm it was successful by using the Actor label to find actors in the graph:
+
+Run
+Copy
+MATCH (a:Actor) RETURN a LIMIT 25
+Filtering by labels is faster
+By adding the Actor label to the graph, queries that use the label rather than the relationship will be quicker to return.
+
+Check your understanding
+Question 1
+Multiple labels?
+Completed
+True or False - A node can only have one label.
+
+
+True
+
+False
+Solution
+The statement is False - Nodes can have multiple labels such as Person and Actor.
+
+
+Add Director label
+Your challenge is to create a CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. statement that adds the Director labelA tag on a node that groups it with other nodes of the same kind. A node can carry more than one. to all Person nodesA vertex in a graph. In a property graph it can carry labels and properties. with a DIRECTED relationshipA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. to a Movie node.
+
+Previously, you used the following Cypher to add the Actor label to nodes with the ACTED_IN relationship.
+
+Copy
+MATCH (p:Person)-[:ACTED_IN]->()
+WITH DISTINCT p SET p:Actor
+Check your understanding
+Verification
+Actor and Director labels
+Completed
+Once you have added the Director labels, verify that the task is complete.
+
+Solution
+Run this Cypher statement to add Director labels to the graph.
+
+Run
+Copy
+MATCH (p:Person)-[:DIRECTED]->()
+WITH DISTINCT p SET p:Director;
+
+
+Quiz: Data Types and Labels
+Review the following data and answer the questions about how you would import it into Neo4j.
+
+id	title	author	publication_year	genre	rating	still_in_print	last_purchased
+19515	The Heights	Anne Conrad	2012	Comedy	5	true	2023/4/12 8:17:00
+39913	Starship Ghost	Michael Tyler	1985	Science Fiction|Horror	4.2	false	2022/01/16 17:15:56
+60980	The Death Proxy	Tim Brown	2002	Horror	2.1	true	2023/11/26 8:34:26
+18793	Chocolate Timeline	Mary R. Robb	1924	Romance	3.5	false	2022/9/17 14:23:45
+67162	Stories of Three	Eleanor Link	2022	Romance|Comedy	2	true	2023/03/12 16:01:23
+25987	Route Down Below	Tim Brown	2006	Horror	4.1	true	2023/09/24 15:34:18
+Check your understanding
+Question 1 of 4
+What cast function?
+Completed
+What function would you use to cast the id field?
+
+
+int()
+
+toLong()
+
+toInteger()
+
+set()
+Solution
+The toInteger() function casts strings to an integer data type.
+
+Question 2 of 4
+What data type?
+Completed
+What data type would you use for the last_purchased field?
+
+
+String
+
+Float
+
+DateTime
+
+Date
+Solution
+The last_purchased field should be cast as a DateTime because it holds a date and a time.
+
+Question 3 of 4
+Setting additional labels
+Completed
+Complete the following Cypher statement to set an InPrint label to all nodes that have a still_in_print property value of true.
+
+MATCH (n) 
+WHERE n.still_in_print = true 
+SET n:InPrint
+Solution
+You should use SET n:InPrint to set the InPrint label on the node.
+
+Question 4 of 4
+Multi-value property?
+Completed
+Which field in the data should be split into a multi-value property?
+
+
+still_in_print
+
+last_purchased
+
+genre
+
+rating
+Solution
+The genre field can contain multiple values, so it should be a multi-value property.
+
+
+Building an Import Process
+During this course, you have created queries which complete the following tasks:
+
+Create Person and Movie constraints
+Import data from persons.csv and create Person nodesA vertex in a graph. In a property graph it can carry labels and properties.
+Import data from movies.csv and create Movie nodes
+Create ACTED_IN and DIRECTED relationshipsA named, directed connection between two nodes. Every relationship has a type, a start node and an end node. between Person and Movie nodes
+Create additional ACTOR and DIRECTOR labelsA tag on a node that groups it with other nodes of the same kind. A node can carry more than one. on Person nodes
+All the queries are independent of each other and do not form a single process.
+
+In this lesson, you will build a single import process to rebuild the graph by:
+
+Deleting any existing data
+Dropping any existing constraints
+Run the queries to create the constraints, nodes, and relationships
+The benefit of this approach is that you can easily re-run and test a single repeatable process.
+
+Multiple Queries
+To run multiple queries together, you must put a semi-colon (;) at the end of each query.
+
+For example, this CypherNeo4j's implementation of GQL, the ISO standard query language for graph databases. It is declarative: you describe the pattern to find, and the database decides how to find it. code contains two separate queries which will run one after the other:
+
+Copy
+MATCH (p:Person) RETURN p;
+MATCH (m:Movie) RETURN m;
+Resetting the data
+Before you can re-run the import process, you must delete any existing data and drop any constraints.
+
+The nodes and relationships within the graph hold all of the data. You will need to delete the relationships before deleting the nodes.
+
+The following Cypher will delete the ACTED_IN and DIRECTED relationships:
+
+Run
+Copy
+MATCH (Person)-[r:ACTED_IN]->(Movie) DELETE r;
+MATCH (Person)-[r:DIRECTED]->(Movie) DELETE r;
+Once the relationships are deleted, you can delete the Person and Movie nodes:
+
+Run
+Copy
+MATCH (p:Person) DELETE p;
+MATCH (m:Movie) DELETE m;
+Alternatively, you can use DETACH DELETE to delete the nodes and relationships at the same time:
+
+Run
+Copy
+MATCH (p:Person) DETACH DELETE p;
+MATCH (m:Movie) DETACH DELETE m;
+You could also drop the constraints on the Person and Movie nodes if they exist:
+
+Run
+Copy
+DROP CONSTRAINT Person_tmdbId IF EXISTS;
+DROP CONSTRAINT Movie_movieId IF EXISTS;
+These queries reset the database and allow you to re-run the import process.
+
+Importing the data
+Combining the queries above with those from the previous lessons will create a single import process.
+
+Run
+Copy
+MATCH (p:Person) DETACH DELETE p;
+MATCH (m:Movie) DETACH DELETE m;
+ 
+DROP CONSTRAINT Person_tmdbId IF EXISTS;
+DROP CONSTRAINT Movie_movieId IF EXISTS;
+ 
+CREATE CONSTRAINT Person_tmdbId IF NOT EXISTS
+FOR (x:Person) 
+REQUIRE x.tmdbId IS UNIQUE;
+ 
+CREATE CONSTRAINT Movie_movieId IF NOT EXISTS
+FOR (x:Movie) 
+REQUIRE x.movieId IS UNIQUE;
+ 
+LOAD CSV WITH HEADERS 
+FROM 'https://data.neo4j.com/importing-cypher/persons.csv' AS row
+MERGE (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+SET
+p.imdbId = toInteger(row.person_imdbId),
+p.bornIn = row.bornIn,
+p.name = row.name,
+p.bio = row.bio,
+p.poster = row.poster,
+p.url = row.url,
+p.born = date(row.born),
+p.died = date(row.died);
+ 
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/movies.csv' AS row
+MERGE (m:Movie {movieId: toInteger(row.movieId)})
+SET
+m.tmdbId = toInteger(row.movie_tmdbId),
+m.imdbId = toInteger(row.movie_imdbId),
+m.released = date(row.released),
+m.title = row.title,
+m.year = toInteger(row.year),
+m.plot = row.plot,
+m.budget = toInteger(row.budget),
+m.imdbRating = toFloat(row.imdbRating),
+m.poster = row.poster,
+m.runtime = toInteger(row.runtime),
+m.imdbVotes = toInteger(row.imdbVotes),
+m.revenue = toInteger(row.revenue),
+m.url = row.url,
+m.countries = split(row.countries, '|'),
+m.languages = split(row.languages, '|');
+ 
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/acted_in.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[r:ACTED_IN]->(m)
+SET r.role = row.role;
+ 
+LOAD CSV WITH HEADERS
+FROM 'https://data.neo4j.com/importing-cypher/directed.csv' AS row
+MATCH (p:Person {tmdbId: toInteger(row.person_tmdbId)})
+MATCH (m:Movie {movieId: toInteger(row.movieId)})
+MERGE (p)-[r:DIRECTED]->(m);
+ 
+MATCH (p:Person)-[:ACTED_IN]->()
+WITH DISTINCT p SET p:Actor;
+ 
+MATCH (p:Person)-[:DIRECTED]->()
+WITH DISTINCT p SET p:Director;
+You can run this query at any point to refresh the database with the latest data.
+
+A single process to build your graph provides a consistent mechanism to test your import.
+

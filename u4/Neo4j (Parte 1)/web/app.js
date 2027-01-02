@@ -532,7 +532,7 @@
         <div class="exercise-head"><h3>${esc(exercise.title)}</h3>
           <span>${inEnv ? '<span class="badge badge-env">Entorno Neo4j</span> ' : ""}<span class="badge badge-source">${esc(course.title)} · ${esc(module.title)}</span></span>
         </div>
-        ${inEnv ? `<p class="env-note"><strong>Entorno Neo4j real:</strong> resuélvelo en tu Browser (<code>localhost:7474</code>) sobre el grafo de películas; instrucciones de instalación arriba.</p>` : ""}
+        ${inEnv ? `<p class="env-note"><strong>Entorno Neo4j real:</strong> resuélvelo en tu Browser (<code>localhost:7474</code>) sobre el grafo de películas; instrucciones de instalación en la página «Instalación» del menú.</p>` : ""}
         <p class="exercise-prompt">${md(exercise.prompt)}</p>
         ${bodyHtml}
         <details class="disclosure"><summary>Pista</summary><div class="disclosure-body">${md(exercise.hint)}</div></details>
@@ -1844,7 +1844,7 @@
     $$("[data-lightbox]", root).forEach(b => b.addEventListener("click", () => openLightbox(b.dataset.lightbox, b.dataset.caption, b)));
   }
 
-  const PAGES = ["inicio", "parte1", "parte2", "practica", "autoevaluacion", "recursos", "cierre"];
+  const PAGES = ["inicio", "parte1", "parte2", "instalacion", "practica", "autoevaluacion", "recursos", "cierre"];
 
   function syncNavActive(page) {
     $$("[data-page]").forEach(a => {
@@ -1988,6 +1988,8 @@
   function init() {
     if (!COURSES.length) { document.body.innerHTML = "<p style='padding:2rem'>No se pudo cargar data.js.</p>"; return; }
     setupNav();
+    // Imágenes estáticas del HTML (p. ej. el panel de instalación) también abren el lightbox.
+    bindLightboxButtons(document);
     renderAll();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

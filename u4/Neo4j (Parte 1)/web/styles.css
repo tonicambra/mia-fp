@@ -264,10 +264,15 @@ table.data-table th { background: rgba(29,78,216,.1); }
 .install-col h4 { margin: 0 0 6px; }
 .install-col ol { margin: 0; padding-left: 20px; font-size: .9rem; }
 .install-col li { margin-bottom: 8px; }
-.install-connect { margin-top: 14px; }
+.install-connect { margin-top: 26px; }
 .install-connect ol { margin: 6px 0 0; padding-left: 20px; font-size: .9rem; }
 .install-connect li { margin-bottom: 6px; }
-@media (min-width: 720px) { .install-grid { grid-template-columns: 1fr 1fr; } }
+.install-connect h4 { margin: 0 0 12px; }
+.install-shots-title { margin: 26px 0 12px; }
+.install-steps { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; }
+.install-steps li { margin-bottom: 16px; }
+.install-steps figure { margin: 8px 0 0; max-width: 640px; }
+@media (min-width: 720px) { .install-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .exercise-check { display: flex; align-items: center; gap: 8px; font-size: .86rem; color: var(--text-muted); margin-top: 12px; }
 .exercise-check input { accent-color: var(--accent); width: 16px; height: 16px; }
 .match-list { display: grid; gap: 8px; margin-top: 12px; }

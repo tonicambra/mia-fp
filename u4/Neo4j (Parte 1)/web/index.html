@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web interactiva de estudio de Neo4j Fundamentals y Cypher Fundamentals: lecciones fieles al material original con consultas Cypher ejecutables, ejercicios, 5 retos de Cypher para resolver en tu entorno Neo4j y autoevaluación.">
+  <title>Neo4j · Modelos de Inteligencia Artificial | MIA FP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-row">
+        <a class="brand" href="#inicio" aria-label="Inicio de la guía Neo4j">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="9" cy="12" r="4.5"/><circle cx="31" cy="9" r="4.5"/><circle cx="20" cy="30" r="5"/><line x1="12.5" y1="13.5" x2="27" y2="10"/><line x1="11" y1="16" x2="17.5" y2="26"/><line x1="28" y1="13" x2="22" y2="26"/></svg></span>
+          <span class="brand-text"><strong>Neo4j</strong><small>Modelos de Inteligencia Artificial</small></span>
+        </a>
+
+        <div class="top-progress" title="Progreso global · se guarda en este navegador">
+          <span class="progress-ring" id="progress-ring" aria-hidden="true"><span id="progress-ring-value">0%</span></span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav" aria-label="Páginas de la guía">
+        <a href="#inicio" data-page="inicio"><span class="nav-num">01</span>Inicio</a>
+        <a href="#parte1" data-page="parte1"><span class="nav-num">02</span>Parte 1 · Fundamentos</a>
+        <a href="#parte2" data-page="parte2"><span class="nav-num">03</span>Parte 2 · Cypher</a>
+        <a href="#instalacion" data-page="instalacion"><span class="nav-num">04</span>Instalación</a>
+        <a href="#practica" data-page="practica"><span class="nav-num">05</span>Para practicar</a>
+        <a href="#autoevaluacion" data-page="autoevaluacion"><span class="nav-num">06</span>Autoevaluación</a>
+        <a href="#recursos" data-page="recursos"><span class="nav-num">07</span>Recursos externos</a>
+        <a href="#cierre" data-page="cierre"><span class="nav-num">08</span>Cierre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-area" id="contenido">
+    <!-- INICIO -->
+    <section id="inicio" class="section hero" aria-labelledby="inicio-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Dos sesiones de aula · material introductorio de Neo4j</p>
+            <h1 id="inicio-title">Aprende <span class="accent">Neo4j</span> pensando en conexiones</h1>
+            <p class="lead">Introducción al bloque de Neo4j dentro del recorrido por <strong>GraphRAG</strong> de la unidad didáctica de <strong>automatización agéntica</strong> de la asignatura «Modelos de IA». Los grafos de conocimiento son la memoria que permite a los agentes razonar sobre conexiones reales: aquí aprendes a modelarlos y consultarlos en dos sesiones de aula —<strong>Parte 1: Fundamentos</strong> y <strong>Parte 2: Cypher</strong>— con lecturas guiadas, consultas Cypher ejecutables, ejercicios, autoevaluación y 5 retos de Cypher que resuelves en tu propia instalación de Neo4j.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#parte1">Empezar Parte 1 · Fundamentos <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#parte2">Ir a Parte 2 · Cypher <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#practica">Ver los retos de Cypher</a>
+            </div>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-head"><span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span><span>grafo de películas</span></div>
+            <svg class="hero-graph" viewBox="0 0 380 270" role="img">
+              <g class="edges">
+                <line x1="190" y1="90" x2="85" y2="175"/><line x1="190" y1="90" x2="295" y2="175"/>
+                <line x1="85" y1="175" x2="295" y2="175"/><line x1="190" y1="90" x2="190" y2="32"/>
+                <line x1="85" y1="175" x2="40" y2="80"/>
+              </g>
+              <g class="nodes">
+                <g transform="translate(190,90)"><circle r="26" class="n-movie"/><text y="4">Movie</text></g>
+                <g transform="translate(190,32)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(85,175)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(295,175)"><circle r="24" class="n-person"/><text y="4">Person</text></g>
+                <g transform="translate(40,80)"><circle r="20" class="n-genre"/><text y="4">Genre</text></g>
+              </g>
+            </svg>
+            <div class="hero-code"><code>MATCH (p:Person)-[:ACTED_IN]-&gt;(m:Movie)</code><br><code>RETURN p.name, m.title</code></div>
+          </div>
+        </div>
+
+        <div class="course-cards" id="course-cards"></div>
+
+        <div class="global-progress panel" id="global-progress"></div>
+      </div>
+    </section>
+
+    <!-- PARTES 1 Y 2 · MÓDULOS Y LECCIONES -->
+    <section id="modulos" class="section section-alt" aria-labelledby="modulos-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Parte 1 y Parte 2</p><h2 id="modulos-title">Módulos y lecciones</h2><p class="section-sub">Elige la Parte 1 (Fundamentos) o la Parte 2 (Cypher) y sigue sus lecciones con consultas ejecutables, práctica guiada y preguntas con feedback.</p></div>
+        </div>
+        <div id="course-overview" aria-live="polite"></div>
+        <div class="tabs" id="course-tabs" role="tablist" aria-label="Seleccionar parte"></div>
+        <div class="workspace">
+          <aside class="lesson-sidebar" aria-label="Índice de módulos y lecciones">
+            <div id="module-list"></div>
+          </aside>
+          <div class="lesson-area" id="lesson-area" aria-live="polite"></div>
+          <aside class="sim-panel" id="sim-panel" aria-label="Panel de consulta Cypher">
+            <div class="sim-panel-head">
+              <strong>Query panel</strong>
+              <span class="badge badge-source">Cypher</span>
+            </div>
+            <p class="sim-panel-hint" id="panel-hint">Pulsa «▶ Run» en los bloques Cypher de las lecciones o escribe tu propia consulta. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para ejecutar.</p>
+            <label class="sr-only" for="panel-query">Editor de Cypher del panel</label>
+            <textarea id="panel-query" spellcheck="false" rows="7" aria-describedby="panel-hint" placeholder="MATCH (p:Person)-[:ACTED_IN]->(m:Movie) RETURN p.name, m.title"></textarea>
+            <div class="sim-panel-actions">
+              <button class="btn btn-sm btn-primary" id="panel-run" type="button">▶ Run</button>
+              <button class="btn btn-sm btn-ghost" id="panel-reset" type="button">Restablecer dataset</button>
+            </div>
+            <p class="sim-feedback info" id="panel-status" aria-live="polite"></p>
+            <div class="sim-panel-out" id="panel-out">
+              <p class="muted">Ejecuta una consulta para ver los resultados en tabla.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÁCTICA -->
+    <!-- INSTALACIÓN DEL ENTORNO NEO4J -->
+    <section id="instalacion" class="section section-alt" aria-labelledby="instalacion-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Antes de empezar</p><h2 id="instalacion-title">Instala Neo4j y carga el grafo de películas</h2><p class="section-sub">Instala Neo4j en Windows, Linux o macOS (Neo4j Desktop recomendado), conecta el Browser, carga el dataset «Movies» y prepara tu entorno para los ejercicios y retos de Cypher.</p></div>
+        </div>
+
+        <div class="panel install-panel">
+          <p class="muted" style="margin:6px 0 0">Los ejercicios con la insignia <span class="badge badge-env">Entorno Neo4j</span> deben practicarse en una instalación real. <strong>La opción más sencilla —y la opción recomendada en Windows, Linux y macOS— es la versión Desktop:</strong> incluye el servidor, el Browser y un gestor de proyectos e instancias con un solo clic, sin necesidad de instalar Java por tu cuenta. Elige tu sistema operativo:</p>
+          <div class="install-grid">
+            <div class="install-col">
+              <h4>Windows</h4>
+              <ol>
+                <li><strong>Neo4j Desktop (recomendado):</strong> descarga el instalador Desktop (x86 exe) desde el <a href="https://neo4j.com/deployment-center/" target="_blank" rel="noopener noreferrer">Deployment Center</a> y ejecuta el instalador. Incluye el servidor, el Browser y un gestor de proyectos e instancias con un solo clic, sin necesidad de instalar Java por tu cuenta.</li>
+                <li><strong>Zip comunitario:</strong> descarga «Windows Executable (zip)» de Community Edition desde el <a href="https://neo4j.com/deployment-center/" target="_blank" rel="noopener noreferrer">Deployment Center</a>, extráelo (p. ej. en <code>C:\neo4j</code>), define la variable de entorno <code>NEO4J_HOME</code> y arranca con <code>%NEO4J_HOME%\bin\neo4j console</code>. Necesitas Java 21 instalado.</li>
+              </ol>
+            </div>
+            <div class="install-col">
+              <h4>Linux</h4>
+              <ol>
+                <li><strong>Neo4j Desktop (recomendado):</strong> descarga el instalador Desktop (AppImage x86) desde el <a href="https://neo4j.com/deployment-center/" target="_blank" rel="noopener noreferrer">Deployment Center</a>. Incluye el servidor, el Browser y un gestor de proyectos e instancias con un solo clic, sin necesidad de instalar Java por tu cuenta.</li>
+                <li><strong>Tarball comunitario:</strong> descarga «Linux / Mac Executable (tar)» del Deployment Center, extráelo (<code>tar zxf neo4j-community-*.tar.gz</code>) y arranca con <code>bin/neo4j console</code>. Necesitas OpenJDK 21.</li>
+                <li><strong>Paquete .deb/.rpm:</strong> en Debian/Ubuntu, tras añadir el repositorio <code>debian.neo4j.com</code>, <code>sudo apt-get install neo4j</code> gestiona Java y el servicio del sistema automáticamente.</li>
+              </ol>
+            </div>
+            <div class="install-col">
+              <h4>macOS</h4>
+              <ol>
+                <li><strong>Neo4j Desktop (recomendado):</strong> descarga el .dmg universal Desktop desde el <a href="https://neo4j.com/deployment-center/" target="_blank" rel="noopener noreferrer">Deployment Center</a> e instálalo arrastrando a «Aplicaciones». Incluye el servidor, el Browser y un gestor de proyectos e instancias con un solo clic, sin necesidad de instalar Java por tu cuenta.</li>
+                <li><strong>Tarball comunitario:</strong> descarga «Linux / Mac Executable (tar)» del Deployment Center, extráelo y arranca con <code>bin/neo4j console</code>. Necesitas un JDK 21.</li>
+              </ol>
+            </div>
+          </div>
+          <h4 class="install-shots-title">Neo4j Desktop · primer arranque</h4>
+          <ol class="install-steps">
+            <li>
+              Neo4j Desktop abre en la pantalla <strong>Projects</strong>: «Create your first instance» explica que crearás una instancia local de Neo4j y la asignarás a un proyecto; pulsa <strong>«Get started»</strong>.
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/create-first-instance-1.png" data-caption="Neo4j Desktop 2.x: la pantalla Projects da la bienvenida con «Create your first instance»; el botón «Get started» crea tu primera instancia local." aria-label="Ampliar imagen: pantalla Projects de Neo4j Desktop con el botón Get started"><img src="assets/images/instalacion/create-first-instance-1.png" alt="Pantalla Projects de Neo4j Desktop con la tarjeta «Create your first instance» y el botón «Get started»" loading="lazy"></button>
+              </figure>
+            </li>
+            <li>
+              Diálogo <strong>«Create Instance»</strong>: nombre único de la instancia, versión de Neo4j, proyecto y usuario de base de datos (contraseña de al menos 8 caracteres); pulsa <strong>«Create»</strong>.
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/create-first-instance-2.png" data-caption="Diálogo «Create Instance»: nombre de la instancia (único), versión de Neo4j, proyecto y usuario de base de datos con contraseña de al menos 8 caracteres." aria-label="Ampliar imagen: diálogo Create Instance de Neo4j Desktop"><img src="assets/images/instalacion/create-first-instance-2.png" alt="Diálogo Create Instance de Neo4j Desktop con los campos de nombre de instancia, versión, proyecto, usuario y contraseña" loading="lazy"></button>
+              </figure>
+            </li>
+            <li>
+              La instancia creada (p. ej. <strong>«mi-bd-local»</strong>) queda listada en el proyecto con su estado <strong>STOPPED</strong>, versión, <strong>Connection URI</strong> (<code>neo4j://127.0.0.1:7687</code>) y las acciones para iniciarla, abrir su carpeta de datos o crear bases de datos.
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/create-first-instance-3.png" data-caption="Instancia creada y listada en el proyecto: estado STOPPED, versión, Connection URI neo4j://127.0.0.1:7687 y acciones para iniciarla, abrir su carpeta o crear bases de datos." aria-label="Ampliar imagen: instancia creada listada en Neo4j Desktop"><img src="assets/images/instalacion/create-first-instance-3.png" alt="Neo4j Desktop con la instancia creada listada en el proyecto: estado, versión, Connection URI y botones de conexión" loading="lazy"></button>
+              </figure>
+            </li>
+          </ol>
+          <div class="install-connect">
+            <h4>Conectar y cargar el dataset «Movies» (cualquier sistema)</h4>
+            <ol>
+              <li><strong>Arranca tu instancia y conéctala.</strong> En Neo4j Desktop pulsa el botón de encendido de la instancia y espera a que el estado cambie de <code>STOPPED</code> a <code>running</code>; en la sección <strong>Studio → Query</strong> de Desktop, el selector <strong>«No instance connected»</strong> ofrece <strong>«Connect to instance»</strong> (captura siguiente). Inicia sesión con el usuario y la contraseña que definiste al crear la instancia (paso 2 de las capturas de «primer arranque»; el usuario habitual es <code>neo4j</code>). La <strong>Connection URI</strong> que muestra Desktop (<code>neo4j://127.0.0.1:7687</code>, equivalente a <code>neo4j://localhost:7687</code>) es la URI Bolt de tu base de datos; también puedes abrir el Browser en <a href="http://localhost:7474" target="_blank" rel="noopener noreferrer">http://localhost:7474</a>.
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/connect-to-instance-1.png" data-caption="Desktop, sección Studio → Query: el selector «No instance connected» muestra el estado de la conexión (disconnected); al abrirlo ofrece la acción «Connect to instance»." aria-label="Ampliar imagen: selector No instance connected con la acción Connect to instance en Neo4j Desktop"><img src="assets/images/instalacion/connect-to-instance-1.png" alt="Neo4j Desktop con el selector «No instance connected» abierto y la opción «Connect to instance»" loading="lazy"></button>
+              </figure>
+            </li>
+              <li><strong>Carga el dataset oficial «Movies».</strong> El Browser conectado muestra su pantalla de bienvenida (comando <code>:welcome</code>) con la tarjeta <strong>«Try Neo4j with the Movie Graph»</strong>: al pulsarla se abre un panel lateral (<strong>«Movie graph»</strong>) que te guía paso a paso —p. ej. <strong>«Step 2/8 · Create the data»</strong>— con sentencias Cypher ya escritas (<code>CREATE CONSTRAINT</code>, <code>MERGE</code>…); pulsa <strong>«Run»</strong> en ellas para ir cargando el dataset en tu base de datos (captura siguiente). Otra vía documentada es el comando del Browser <code>:guide movies</code> — con <code>:guide</code> sin argumentos se lista el catálogo completo de guías y datasets oficiales. Alternativa desde el repositorio oficial <a href="https://github.com/neo4j-graph-examples/movies" target="_blank" rel="noopener noreferrer">neo4j-graph-examples/movies</a>: descarga el volcado <code>data/movies-40.dump</code>, suéltalo en la sección <strong>Files</strong> de tu proyecto Desktop y elige <strong>«Create new DBMS from dump»</strong> — al ser un volcado de la época de Neo4j 3.5/4.0, las versiones actuales pueden pedir migrarlo con <code>neo4j-admin database migrate</code> — o pega el script <code>scripts/movies.cypher</code> del mismo repositorio en el Browser y ejecútalo.
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/connect-to-instance-2.png" data-caption="Browser ya conectado: la barra superior muestra la instancia (mi-bd-local), la base de datos (neo4j) y el usuario (neo4j); la pantalla de bienvenida (:welcome) incluye la tarjeta «Try Neo4j with the Movie Graph» para cargar el dataset." aria-label="Ampliar imagen: Browser conectado con la pantalla de bienvenida y la tarjeta Try Neo4j with the Movie Graph"><img src="assets/images/instalacion/connect-to-instance-2.png" alt="Browser conectado con la pantalla de bienvenida y las tarjetas Get to know, Try Neo4j with the Movie Graph y Share your feedback" loading="lazy"></button>
+              </figure>
+              <figure class="img-figure">
+                <button type="button" data-lightbox="assets/images/instalacion/load-movies-data.png" data-caption="Panel lateral «Movie graph» abierto al pulsar la tarjeta del dataset: guía paso a paso («Step 2/8 · Create the data») con sentencias Cypher sugeridas; al pulsa Run se cargan, y la barra central muestra los datos ya en la base (Nodes 171, etiquetas Movie y Person, Relationships 253)." aria-label="Ampliar imagen: panel Movie graph con las sentencias Cypher sugeridas para cargar el dataset"><img src="assets/images/instalacion/load-movies-data.png" alt="Neo4j Desktop con el panel Movie graph abierto: paso 2/8 Create the data, sentencias Cypher sugeridas y panel de información de la base de datos" loading="lazy"></button>
+              </figure>
+            </li>
+              <li><strong>¿Sin instalación?</strong> Usa el entorno online gratuito <a href="https://console.neo4j.io?attribution=graphacademy" target="_blank" rel="noopener noreferrer">Neo4j Console</a> o el servidor de demostración oficial <code>demo.neo4jlabs.com:7473</code> (acceso de solo lectura; usuario y contraseña: <code>movies</code>/<code>movies</code>).</li>
+            </ol>
+          </div>
+          <div class="install-connect">
+            <h4>Forma de trabajar el dataset «Movies»</h4>
+            <ol>
+              <li><strong>Descubre el esquema antes de consultar.</strong> Ejecuta en el Browser <code>CALL db.labels()</code> y <code>CALL db.propertyKeys()</code>: verás las etiquetas del grafo (p. ej. <code>Person</code>, <code>Movie</code>) y las propiedades disponibles. Haz clic sobre cualquier nodo de la vista de grafo para inspeccionar sus relaciones.</li>
+              <li><strong>Escribe una primera consulta de validación.</strong> <code>MATCH (p:Person)-[:ACTED_IN]->(m:Movie) RETURN p.name, m.title LIMIT 25</code> comprueba que el dataset se cargó y fija el patrón que usan los ejercicios: la relación <code>ACTED_IN</code> va <strong>de</strong> <code>Person</code> <strong>hacia</strong> <code>Movie</code>; invertirla no devuelve ninguna fila.</li>
+              <li><strong>Úsalo como hilo conductor de la práctica.</strong> Los 11 ejercicios con la insignia <span class="badge badge-env">Entorno Neo4j</span> y los 5 retos de Cypher se trabajan sobre este grafo de películas: ejecuta cada consulta en el Browser de tu instancia real y márcala como resuelta cuando funcione. Ten presente que el panel de consulta de esta web es un intérprete local que solo admite un subconjunto de Cypher; no sustituye a la base de datos real.</li>
+              <li><strong>Cuidado con las consultas de escritura.</strong> Los retos 4 y 5 crean y modifican datos (<code>MERGE</code>, <code>SET</code>, <code>DELETE</code>). Si quieres empezar de cero, restablece la instancia desde Desktop o vuelve a cargar el dataset.</li>
+              <li><strong>¿Una base de datos dedicada?</strong> Es buena práctica aislar la práctica en su propia bd, pero la edición <strong>Community</strong> —la licencia gratuita que usa Neo4j Desktop— solo admite <strong>una</strong> base de datos de usuario (además de <code>system</code>): <code>CREATE DATABASE</code> es una función de <strong>Enterprise</strong>, por eso el dataset se carga sobre la bd activa (<code>neo4j</code>). El equivalente en Community es crear en Desktop una <strong>instancia/DBMS aparte</strong> por cada tema (cada instancia tiene su propia bd única) o empezar de cero vaciando la bd con <code>MATCH (n) DETACH DELETE n</code>.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:18px"><a class="btn btn-primary" href="#practica">Ir a «Para practicar»: 19 ejercicios y 5 retos <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <!-- PRÁCTICA -->
+    <section id="practica" class="section" aria-labelledby="practica-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Práctica guiada</p><h2 id="practica-title">Para practicar</h2><p class="section-sub">Resuelve los 19 ejercicios guiados y completa los 5 retos de Cypher en tu entorno Neo4j real. ¿Aún sin entorno preparado? Sigue la guía <a href="#instalacion">«Instalación»</a> del menú superior.</p></div>
+          <div class="tabs compact" id="practice-tabs" role="tablist" aria-label="Filtrar ejercicios por sesión"></div>
+        </div>
+
+        <div id="exercise-list"></div>
+
+        <!-- Retos de Cypher -->
+        <div class="panel retos-panel" aria-labelledby="retos-title">
+          <div class="panel-head"><h3 id="retos-title">Retos de Cypher</h3><span class="muted" id="retos-count"></span></div>
+          <p class="muted retos-intro">Resuelve los 5 retos en tu <strong>entorno Neo4j real</strong>: abre el Browser en <a href="http://localhost:7474" target="_blank" rel="noopener noreferrer">http://localhost:7474</a>, conéctate a tu instancia (<code>neo4j://localhost:7687</code>) y ejecuta cada consulta sobre el grafo de películas que cargaste siguiendo la guía <a href="#instalacion">«Instalación»</a> del menú. Cuando tu consulta funcione en tu base de datos, márcala como resuelta.</p>
+          <div id="retos-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTOEVALUACIÓN -->
+    <section id="autoevaluacion" class="section" aria-labelledby="autoevaluacion-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Comprobar lo aprendido</p><h2 id="autoevaluacion-title">Autoevaluación</h2><p class="section-sub">Mini tests de repaso y checklist final por sesión. Las preguntas originales con feedback están dentro de cada lección.</p></div>
+        </div>
+        <div id="eval-content"></div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="section section-alt" aria-labelledby="recursos-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Enlaces del material original</p><h2 id="recursos-title">Recursos externos</h2><p class="section-sub">Herramientas y documentación oficial citadas en el material de GraphAcademy.</p></div>
+        </div>
+        <div class="resource-grid" id="resource-list"></div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="cierre" class="section" aria-labelledby="cierre-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow">Qué sigue</p><h2 id="cierre-title">Cierre y siguiente paso</h2><p class="section-sub">Resumen de progreso, descarga de tu trabajo para entregarlo y recomendaciones para continuar practicando con Neo4j.</p></div>
+        </div>
+        <div class="export-box">
+          <h3>Entrega del trabajo</h3>
+          <p class="muted">Descarga el informe en Markdown para subirlo a Moodle: incluye enunciados, tus respuestas, la solución de referencia y marcas que permiten a una IA revisarlo rápidamente. El archivo <code>.json</code> contiene los mismos datos estructurados.</p>
+          <div class="export-form">
+            <label for="student-name">Nombre y apellidos del alumno/a <span class="req" aria-hidden="true">*</span></label>
+            <input class="form-input" id="student-name" type="text" required maxlength="120" autocomplete="name" placeholder="Nombre y apellidos" aria-describedby="name-error">
+          </div>
+          <p class="form-error" id="name-error" aria-live="polite"></p>
+          <div class="section-actions">
+            <button class="btn btn-primary btn-sm" id="export-report" type="button">Descargar entrega (.md)</button>
+            <button class="btn btn-ghost btn-sm" id="export-json" type="button">Descargar datos (.json)</button>
+            <button class="btn btn-ghost btn-sm" id="reset-progress" type="button">Borrar progreso guardado</button>
+          </div>
+        </div>
+        <div class="closing-grid" id="closing-content"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Guía interactiva elaborada para las dos sesiones de aula de MIA FP a partir de los materiales introductorios de <strong>Neo4j Fundamentals</strong> y <strong>Cypher Fundamentals</strong> (GraphAcademy).</p>
+      </div>
+    </footer>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
