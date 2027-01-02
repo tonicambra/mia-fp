@@ -27,8 +27,8 @@ La portada (`index.html`) tiene dos secciones navegables mediante pestañas:
 
 ## Contenidos — Unidad 4 · Automatización agéntica de procesos
 
-- [GraphRAG con LightRAG, vLLM y n8n (clúster del centro)](u4/mia_u4_graphrag_con_lightrag_vllm_y_n8n.html)
-- [Neo4j: bases de datos de grafos](u4/Neo4j%20(Parte%201)/web/) (guía interactiva)
-- [Ampliación Neo4j - PARTE 2: GraphRAG con Neo4j, MCP, Open WebUI y vLLM en la intranet del aula](u4/Neo4j%20(Parte%202)/graphrag_con_neo4j_mcp_y_vllm_intranet_aula.html)
+- [GraphRAG con LightRAG, vLLM y n8n (clúster del centro)](u4/mia_u4_graphrag_con_lightrag_vllm_y_n8n.html) — inferencia acelerada en `ia5090:8000` con embeddings en `ia3060:11434`
+- [Neo4j: bases de datos de grafos y Cypher (Parte 1)](u4/Neo4j%20(Parte%201)/web/) — guía interactiva: pensar en grafos, consultar Cypher y explorar el ecosistema Neo4j
+- [GraphRAG con Neo4j, MCP y vLLM (Parte 2)](u4/Neo4j%20(Parte%202)/graphrag_con_neo4j_mcp_y_vllm_intranet_aula.html) — ampliación en la intranet del aula: Open WebUI, MCP y vLLM sobre el grafo
 
 Cada página es un fichero HTML autónomo (no requiere instalación). Algunas usan CDNs públicos (Tailwind, Google Fonts), por lo que necesitan conexión a internet.
